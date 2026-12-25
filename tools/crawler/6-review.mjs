@@ -1,7 +1,7 @@
 // Bước 6. "node 6-review.mjs export 2 4 8" ghi work/review/<lô>.prompt.txt cho các bài 2, 4, 8.
 // Dán prompt vào một đoạn chat Gemini mới, lưu câu trả lời thành <lô>.answer.txt, rồi chạy "node 6-review.mjs import".
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { hash, parseAnswers } from '../../core.js'
+import { hash, parseAnswers } from '../../js/core.js'
 import { isMain, pad, read, resolve, write } from './shared.mjs'
 
 const INTRO = `Check these grammar questions. Solve each one yourself.

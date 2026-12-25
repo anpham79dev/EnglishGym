@@ -1,9 +1,11 @@
 // Lấy từ mạng trước, mất mạng mới dùng bản đã lưu, để sửa web xong là điện thoại chạy bản mới.
-const CACHE = 'englishgym-5'
+const CACHE = 'englishgym-6'
 const pad = (n) => String(n).padStart(2, '0')
 const FILES = [
-    './', 'style.css', 'app.js', 'core.js', 'store.js', 'recorder.js', 'voice.js', 'grammar.js', 'alpine.js',
-    'schedule.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icons.svg', 'posters.svg', 'fonts/dela-latin.woff2', 'fonts/dela-vietnamese.woff2', 'fonts/lexend-latin.woff2', 'fonts/lexend-vietnamese.woff2',
+    './', 'manifest.webmanifest', 'css/style.css', 'content/schedule.json',
+    ...['app', 'core', 'store', 'recorder', 'voice', 'grammar', 'vendor/alpine'].map((f) => `js/${f}.js`),
+    ...['icon-192.png', 'icon-512.png', 'icons.svg', 'posters.svg'].map((f) => `assets/${f}`),
+    ...['dela-latin', 'dela-vietnamese', 'lexend-latin', 'lexend-vietnamese'].map((f) => `assets/fonts/${f}.woff2`),
     ...Array.from({ length: 24 }, (_, i) => `content/questions/${pad(i + 1)}.json`),
     ...Array.from({ length: 9 }, (_, i) => `content/lessons/${pad(i + 16)}.json`),
 ]

@@ -1,7 +1,7 @@
 // Bước 4: khoét một chỗ trong câu Tatoeba, sinh 3 lựa chọn sai. Luật nào cũng cần dấu hiệu để chỉ một đáp án đúng.
 import { readFileSync } from 'node:fs'
 import nlp from 'compromise'
-import { hash, questionId } from '../../core.js'
+import { hash, questionId } from '../../js/core.js'
 import { isMain, resolve, write } from './shared.mjs'
 
 // Chỉ nhận động từ trong danh sách này, để "barely" hay danh từ không bị nhầm thành động từ.

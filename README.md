@@ -6,7 +6,7 @@ Web tĩnh để luyện nói 15 đề trong 12 tuần, từ 4/1 đến 28/3/2027
 
 ```sh
 npx serve -l tcp://localhost:3000   # mở thử trên máy, đừng mở thẳng index.html
-node --test core.test.js           # test phần logic
+node --test tests/core.test.js           # test phần logic
 ```
 
 Đưa lên Vercel: tạo dự án từ repo này, Framework chọn Other, để trống Build Command và Output Directory.
@@ -16,16 +16,16 @@ Ghi âm trên điện thoại cần HTTPS nên phải thử qua bản trên Verc
 
 | File | Việc |
 | --- | --- |
-| `index.html`, `style.css` | 4 màn hình và các lớp phủ (nói, ôn câu, gửi Gemini, rảnh tay, cả lịch) |
-| `app.js` | Trạng thái và nút bấm (Alpine) |
-| `core.js` | Logic thuần: chọn buổi, lịch ôn, tiến độ, streak, tách kết quả Gemini, lọc câu, so từ, ghép bản sao |
-| `store.js` | IndexedDB, ghi âm, lưu và mở bản sao, chia sẻ file |
-| `recorder.js`, `voice.js` | Ghi âm. Đọc câu, nói để máy nghe, rảnh tay |
-| `grammar.js` | 15 thẻ và 60 câu luyện nói |
-| `schedule.json` | Lịch 84 ngày |
+| `index.html`, `css/style.css` | 4 màn hình và các lớp phủ (nói, ôn câu, gửi Gemini, rảnh tay, cả lịch) |
+| `js/app.js` | Trạng thái và nút bấm (Alpine) |
+| `js/core.js` | Logic thuần: chọn buổi, lịch ôn, tiến độ, streak, tách kết quả Gemini, lọc câu, so từ, ghép bản sao |
+| `js/store.js` | IndexedDB, ghi âm, lưu và mở bản sao, chia sẻ file |
+| `js/recorder.js`, `js/voice.js` | Ghi âm. Đọc câu, nói để máy nghe, rảnh tay |
+| `js/grammar.js` | 15 thẻ và 60 câu luyện nói |
+| `content/schedule.json` | Lịch 84 ngày |
 | `content/` | 9 thẻ còn lại (`lessons/`) và câu trắc nghiệm (`questions/`), web chỉ đọc |
-| `posters.svg` | Tranh áp phích của 15 đề, tự vẽ. Màu lấy từ `--a`, `--b`, `--c` của tấm đang chứa nó |
-| `icons.svg`, `fonts/` | Icon Lucide (ISC), font Lexend và Dela Gothic One (OFL), chép sẵn để chạy khi mất mạng |
+| `assets/posters.svg` | Tranh áp phích của 15 đề, tự vẽ. Màu lấy từ `--a`, `--b`, `--c` của tấm đang chứa nó |
+| `assets/icons.svg`, `assets/fonts/` | Icon Lucide (ISC), font Lexend và Dela Gothic One (OFL), chép sẵn để chạy khi mất mạng |
 | `sw.js` | Lấy từ mạng trước, mất mạng thì dùng bản đã lưu |
 
 ## Quy tắc dễ quên

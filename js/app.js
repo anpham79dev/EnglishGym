@@ -1,11 +1,11 @@
-import Alpine from './alpine.js'
+import Alpine from './vendor/alpine.js'
 import * as core from './core.js'
 import * as store from './store.js'
 import * as voice from './voice.js'
 import { recordAudio, audioFile } from './recorder.js'
 import { CARDS, CORE_RULES, WORD_TYPES, LESSON_GROUPS, EXTRA_LESSON_NAMES, SPARE_TOPICS } from './grammar.js'
 
-const schedule = await (await fetch('schedule.json')).json()
+const schedule = await (await fetch('content/schedule.json')).json()
 const STEP_KEYS = {
     1: ['review', 'card', 'speak', 'send', 'speakAgain'],
     2: ['review', 'listen', 'read', 'grammar', 'speak'],

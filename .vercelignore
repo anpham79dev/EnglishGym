@@ -8,4 +8,4 @@ node_modules/
 CLAUDE.md
 README.md
 skills-lock.json
-*.test.js
+tests/

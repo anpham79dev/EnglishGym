@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import * as c from './core.js'
+import * as c from '../js/core.js'
 
-const schedule = JSON.parse(readFileSync(new URL('schedule.json', import.meta.url)))
+const schedule = JSON.parse(readFileSync(new URL('../content/schedule.json', import.meta.url)))
 const take = (topicId, kind, date, extra = {}) => ({ topicId, kind, date, ...extra })
 const studiedUntil = (date) => schedule.sessions.filter((b) => b.plannedDate < date).map((b) => take(b.topicId, b.day, b.plannedDate))
 const isSession = (r, topicId, day) => assert.deepEqual([r.kind, r.session?.topicId, r.session?.day], ['session', topicId, day])
