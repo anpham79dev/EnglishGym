@@ -1,5 +1,5 @@
 // Lấy từ mạng trước, mất mạng mới dùng bản đã lưu, để sửa web xong là điện thoại chạy bản mới.
-const CACHE = 'englishgym-4'
+const CACHE = 'englishgym-5'
 const pad = (n) => String(n).padStart(2, '0')
 const FILES = [
     './', 'style.css', 'app.js', 'core.js', 'store.js', 'recorder.js', 'voice.js', 'grammar.js', 'alpine.js',
