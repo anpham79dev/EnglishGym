@@ -7,7 +7,7 @@ import type { LocalAudio } from '~/composables/useLocalDb'
 const { settings } = useSettings()
 const { data, error, refresh } = await useAsyncData(
     'today',
-    () => fetchToday(startOfToday(), localDayIndex(), settings.value.streakIncludeCheckins),
+    () => fetchToday(startOfToday(), appDayIndex(), settings.value.streakIncludeCheckins),
     { watch: [() => settings.value.streakIncludeCheckins] },
 )
 const { sending, failure, send } = useSpeakingSubmit()
@@ -22,7 +22,7 @@ onMounted(() => {
     }
 })
 const needBackup = computed(() => {
-    const isSunday = new Date().getDay() === 0
+    const isSunday = isAppSunday()
     return (
         (isSunday && lastBackup.value < startOfToday()) ||
         Date.now() - lastBackup.value > 8 * DAY_MS
@@ -64,9 +64,7 @@ const geminiLow = computed(
 )
 
 /** N6: remind on Sunday (with the backup reminder) until this week's quiz is done. */
-const quizDue = computed(
-    () => !!data.value && new Date().getDay() === 0 && !data.value.quizDoneThisWeek,
-)
+const quizDue = computed(() => !!data.value && isAppSunday() && !data.value.quizDoneThisWeek)
 
 /** N7: monthly benchmark not done yet for these kinds. */
 const benchmarkDue = computed(() => data.value?.benchmark.filter((b) => !b.done && b.topicId) ?? [])

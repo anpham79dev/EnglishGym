@@ -1,14 +1,16 @@
+import { APP_UTC_OFFSET_MIN } from '#shared/constants/app'
+import { dayKey, dayStart } from '#shared/utils/streak'
+
 export const DAY_MS = 24 * 60 * 60 * 1000
 
-export const startOfToday = () => {
-    const d = new Date()
-    d.setHours(0, 0, 0, 0)
-    return d.getTime()
-}
+/** Start (ms) of today in app time (Vietnam), whatever the device time zone. */
+export const startOfToday = () => dayStart(dayKey(Date.now()))
 
-/** Local day index for daily topic rotation. */
-export const localDayIndex = () =>
-    Math.floor((startOfToday() - new Date().getTimezoneOffset() * 60_000) / DAY_MS)
+/** App-time day index for daily topic rotation. */
+export const appDayIndex = () => Math.floor((Date.now() + APP_UTC_OFFSET_MIN * 60_000) / DAY_MS)
+
+/** Today is Sunday in app time (backup and weekly quiz reminders). */
+export const isAppSunday = () => new Date(`${dayKey(Date.now())}T00:00:00Z`).getUTCDay() === 0
 
 export const formatDateTime = (ms: number) =>
     new Date(ms).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })

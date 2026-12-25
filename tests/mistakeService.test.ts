@@ -63,6 +63,23 @@ describe('mistakeService', () => {
         expect((await byKey('new-key'))!.hitCount).toBe(2)
     })
 
+    it('tách hết hit khỏi lỗi trọng tâm: trọng tâm chuyển sang kiểu lỗi đích', async () => {
+        await confirmed('a-key')
+        const a = (await byKey('a-key'))!
+        await updateMistake(a.id, { isFocus: true })
+        const [hit] = await useDb()
+            .select()
+            .from(schema.mistakeHits)
+            .where(eq(schema.mistakeHits.mistakeId, a.id))
+
+        await splitMistake(a.id, { hitIds: [hit!.id], patternKey: 'b-key', labelVi: 'B' })
+        expect(await byKey('a-key')).toBeUndefined()
+        const b = (await byKey('b-key'))!
+        expect(b.isFocus).toBe(true)
+        const log = await useDb().select().from(schema.focusLog)
+        expect(log.filter((f) => f.endedAt === null).map((f) => f.mistakeId)).toEqual([b.id])
+    })
+
     it('đổi pattern_key trùng với lỗi khác trả 409', async () => {
         await confirmed('a-key', 'b-key')
         const b = (await byKey('b-key'))!

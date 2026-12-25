@@ -168,6 +168,12 @@ export const splitMistake = async (id: string, split: MistakeSplit) => {
         await recomputeMistake(tx, id)
         await rebalanceCards(tx, target!.id)
         await rebalanceCards(tx, id)
+        // Every hit moved out: the source row is gone. Like a merge, its focus moves along.
+        const emptied = !(await tx.query.mistakes.findFirst({ where: eq(m.id, id) }))
+        if (emptied && current.isFocus && target!.id !== id) {
+            await tx.update(m).set({ isFocus: true }).where(eq(m.id, target!.id))
+            await setFocusLog(tx, target!.id)
+        }
     })
     return findMistake(id)
 }

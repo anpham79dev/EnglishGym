@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { csvToObjects, parseCsv } from '../shared/utils/csv'
-import { extractJson, parsePastedResult } from '../shared/utils/pasted'
+import { extractJson, parsePastedResult, parseStoredAiJson } from '../shared/utils/pasted'
 import { addDays, dayKey, summarizeStreak, weekStart } from '../shared/utils/streak'
 
 describe('parsePastedResult', () => {
@@ -40,6 +40,28 @@ describe('parsePastedResult', () => {
     it('chuỗi không phải JSON báo lỗi dễ hiểu', () => {
         const r = parsePastedResult('xin chào', 'writing')
         expect(r.ok).toBe(false)
+    })
+})
+
+describe('parseStoredAiJson', () => {
+    const issue = {
+        original_quote: 'I go yesterday',
+        suggested_correction: 'I went yesterday',
+        reason_vi: 'Quá khứ',
+        category: 'weird',
+        pattern_key_suggestion: 'past-simple',
+    }
+    it('đọc được JSON dán có khối ```json và câu dẫn (lưu nguyên trong ai_json)', () => {
+        const raw = 'Here you go:\n```json\n' + JSON.stringify({ issues: [issue] }) + '\n```'
+        const ai = parseStoredAiJson(raw, 'writing', 'pasted')
+        expect(ai?.issues).toHaveLength(1)
+        expect(ai?.issues[0]?.category).toBe('other')
+    })
+    it('Gemini: JSON thường; rỗng hoặc hỏng thì null', () => {
+        const raw = JSON.stringify({ issues: [], focus_pattern_suggestion: '' })
+        expect(parseStoredAiJson(raw, 'writing', 'gemini')?.issues).toEqual([])
+        expect(parseStoredAiJson(null, 'writing', 'manual')).toBeNull()
+        expect(parseStoredAiJson('{oops', 'writing', 'gemini')).toBeNull()
     })
 })
 

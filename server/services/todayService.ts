@@ -34,7 +34,7 @@ export const estimateBackupBytes = async () => {
 
 /**
  * Data for the Today screen.
- * @param from start of the user's local day (ms)
+ * @param from start of today in app time (ms)
  * @param day day index for topic rotation
  */
 export const getTodaySummary = async (from: number, day: number, includeCheckins = true) => {
@@ -70,7 +70,8 @@ export const getTodaySummary = async (from: number, day: number, includeCheckins
         submittedToday: todays.length,
         focus: focus ?? null,
         pendingReview,
-        geminiUsedToday: await geminiUsedToday(),
+        // Rejected calls still bump the counter; never show more than the cap.
+        geminiUsedToday: Math.min(await geminiUsedToday(), geminiDailyLimit()),
         geminiDailyLimit: geminiDailyLimit(),
         model: geminiModel(),
         backupBytes: await estimateBackupBytes(),

@@ -15,6 +15,8 @@ const segments = computed(() =>
 )
 const checkedOf = (idx: number | null) =>
     props.issues.find((i) => i.index === idx)?.checked ?? false
+/** Number shown to the user: list position, since manual issues have issue_index 1000+. */
+const numberOf = (idx: number) => props.issues.findIndex((i) => i.index === idx) + 1
 </script>
 
 <template>
@@ -26,10 +28,10 @@ const checkedOf = (idx: number | null) =>
             <mark
                 v-if="s.issueIndex !== null"
                 :class="{ off: !checkedOf(s.issueIndex) }"
-                :title="`Lỗi #${s.issueIndex + 1}`"
+                :title="`Lỗi #${numberOf(s.issueIndex)}`"
             >
                 {{ s.text }}
-                <sup class="font-semibold text-warning">{{ s.issueIndex + 1 }}</sup>
+                <sup class="font-semibold text-warning">{{ numberOf(s.issueIndex) }}</sup>
             </mark>
             <template v-else>{{ s.text }}</template>
         </template>

@@ -1,5 +1,6 @@
-import type { AiResult, ConfirmBody, Mistake } from '#shared/types'
+import type { ConfirmBody, Mistake } from '#shared/types'
 import { countFillers } from '#shared/utils/kpi'
+import { parseStoredAiJson } from '#shared/utils/pasted'
 import { toPatternKey } from '#shared/utils/patternKey'
 import { assessIssue, quoteExists } from '#shared/utils/quote'
 import type { AttemptDetail } from '~/api/attemptApi'
@@ -23,15 +24,6 @@ export interface EditableIssue {
 /** Manual issues start here to avoid clashing with AI indexes. */
 const MANUAL_INDEX_BASE = 1000
 
-const parseAi = (raw: string | null): AiResult | null => {
-    if (!raw) return null
-    try {
-        return JSON.parse(raw) as AiResult
-    } catch {
-        return null
-    }
-}
-
 /**
  * Review screen state. Only matched, non-rewrite issues are pre-checked, unless the
  * "no pre-check" setting (N9) starts every AI issue unchecked.
@@ -42,7 +34,7 @@ export const useReviewForm = (
     opts: { noPrecheck?: boolean } = {},
 ) => {
     const { attempt } = detail
-    const ai = parseAi(attempt.aiJson)
+    const ai = parseStoredAiJson(attempt.aiJson, attempt.kind, attempt.source)
     const source = attempt.textOrTranscript ?? ''
     const knownByKey = new Map(known.map((m) => [m.patternKey, m]))
 
@@ -112,7 +104,8 @@ export const useReviewForm = (
 
     const validationError = computed(() => {
         const bad = checked.value.find((i) => !i.quote.trim() || !i.patternKey.trim())
-        return bad ? `Lỗi #${bad.index + 1} cần có đoạn sai và kiểu lỗi` : null
+        // Position in the list, not issue_index: manual issues start at 1000.
+        return bad ? `Lỗi #${issues.value.indexOf(bad) + 1} cần có đoạn sai và kiểu lỗi` : null
     })
 
     const toBody = (): ConfirmBody => ({

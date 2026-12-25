@@ -6,7 +6,8 @@ import type { EditableIssue } from '~/composables/useReviewForm'
  * Edits the review form's issue object in place (it is reactive and owned by useReviewForm).
  * This is deliberately not a two-way v-model: the parent never receives an update event.
  */
-const props = defineProps<{ issue: EditableIssue; knownKeys: string[] }>()
+/** `number` is the position shown to the user (manual issues have issue_index 1000+). */
+const props = defineProps<{ issue: EditableIssue; number: number; knownKeys: string[] }>()
 const emit = defineEmits<{ remove: [] }>()
 
 // A new manual issue opens straight into the editor.
@@ -30,14 +31,12 @@ const categoryLabel = computed(
         <div class="flex items-start gap-3">
             <USwitch
                 v-model="issue.checked"
-                :aria-label="`Giữ lỗi #${issue.index + 1}`"
+                :aria-label="`Giữ lỗi #${number}`"
                 class="mt-0.5"
             />
             <div class="min-w-0 flex-1 space-y-1.5">
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="text-sm font-semibold text-highlighted">
-                        #{{ issue.index + 1 }}
-                    </span>
+                    <span class="text-sm font-semibold text-highlighted">#{{ number }}</span>
                     <UBadge
                         color="neutral"
                         variant="soft"
@@ -93,14 +92,14 @@ const categoryLabel = computed(
                 color="neutral"
                 variant="ghost"
                 size="sm"
-                :aria-label="`Sửa lỗi #${issue.index + 1}`"
+                :aria-label="`Sửa lỗi #${number}`"
                 @click="editing = true"
             />
         </div>
 
         <USlideover
             v-model:open="editing"
-            :title="`Sửa lỗi #${issue.index + 1}`"
+            :title="`Sửa lỗi #${number}`"
             description="Bạn chốt đoạn sai, cách sửa và kiểu lỗi trước khi lưu vào sổ."
         >
             <template #body>

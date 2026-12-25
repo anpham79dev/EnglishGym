@@ -2,6 +2,7 @@
 import { QUIZ_SIZE } from '#shared/constants/app'
 import {
     createQuiz,
+    fetchQuiz,
     fetchQuizzes,
     finishQuiz,
     reviewCard,
@@ -30,6 +31,20 @@ const start = async () => {
     starting.value = true
     try {
         quiz.value = await createQuiz()
+    } catch (e) {
+        notify.error(toApiFailure(e).message)
+    } finally {
+        starting.value = false
+    }
+}
+
+/** Pick up an unfinished quiz; if every card was already rated, just finish it. */
+const resume = async (id: string) => {
+    starting.value = true
+    try {
+        const q = await fetchQuiz(id)
+        quiz.value = q.cards.every((c) => q.answered[c.id]) ? await finishQuiz(id) : q
+        await refreshHistory()
     } catch (e) {
         notify.error(toApiFailure(e).message)
     } finally {
@@ -88,7 +103,17 @@ const percent = (s: number | null) => (s === null ? '–' : `${Math.round(s * 10
                         class="flex items-center justify-between py-2 text-sm"
                     >
                         <span>{{ formatDateTime(q.createdAt) }}</span>
+                        <UButton
+                            v-if="!q.finishedAt"
+                            size="sm"
+                            variant="soft"
+                            icon="i-lucide-play"
+                            label="Làm tiếp"
+                            :loading="starting"
+                            @click="resume(q.id)"
+                        />
                         <UBadge
+                            v-else
                             :color="
                                 q.score === null
                                     ? 'neutral'
@@ -97,7 +122,7 @@ const percent = (s: number | null) => (s === null ? '–' : `${Math.round(s * 10
                                       : 'warning'
                             "
                             variant="subtle"
-                            :label="q.finishedAt ? percent(q.score) : 'Chưa xong'"
+                            :label="percent(q.score)"
                         />
                     </li>
                 </ul>

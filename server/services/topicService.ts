@@ -98,9 +98,30 @@ export const deleteTopic = async (id: string) => {
     await db.delete(t).where(eq(t.id, id))
 }
 
+/** Column/field aliases: CSV headers are lower-cased, and snake_case is accepted too. */
+const IMPORT_ALIASES: Record<string, string> = {
+    prep_s: 'prepS',
+    preps: 'prepS',
+    response_s: 'responseS',
+    responses: 'responseS',
+}
+
+/** CSV cells are strings: drop empty ones (so defaults apply) and read "active" as a boolean. */
+const normalizeImportRow = (row: unknown, fromCsv: boolean) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) return row
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(row)) {
+        if (fromCsv && v === '') continue
+        const key = IMPORT_ALIASES[k] ?? k
+        out[key] = fromCsv && key === 'active' ? !/^(0|false|no|off)$/i.test(String(v).trim()) : v
+    }
+    return out
+}
+
 /**
  * Import topics from JSON (array, or { topics: [...] }) or CSV with columns
- * kind,title,prompt,level,tags. Rows that duplicate an existing (kind, title) are skipped.
+ * kind,title,prompt,level,tags (optional prep_s,response_s,active).
+ * Rows that duplicate an existing (kind, title) are skipped.
  */
 export const importTopics = async (format: 'json' | 'csv', content: string) => {
     let rows: unknown[]
@@ -117,7 +138,7 @@ export const importTopics = async (format: 'json' | 'csv', content: string) => {
     const valid: TopicInput[] = []
     const invalid: string[] = []
     rows.forEach((row, i) => {
-        const parsed = topicInputSchema.safeParse(row)
+        const parsed = topicInputSchema.safeParse(normalizeImportRow(row, format === 'csv'))
         if (parsed.success) valid.push(parsed.data)
         else invalid.push(`Dòng ${i + 1}: ${parsed.error.issues[0]?.path.join('.')} không hợp lệ`)
     })

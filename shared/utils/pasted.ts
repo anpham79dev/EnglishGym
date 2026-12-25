@@ -1,5 +1,5 @@
 import { ISSUE_CATEGORIES } from '../constants/app'
-import type { AiResult, AttemptKind } from '../types'
+import type { AiResult, AttemptKind, AttemptSource } from '../types'
 import { speakingResultSchema, writingResultSchema } from './aiSchema'
 
 export type PastedResult = { ok: true; result: AiResult } | { ok: false; errors: string[] }
@@ -43,4 +43,26 @@ export const parsePastedResult = (raw: string, kind: AttemptKind): PastedResult 
                 .map((i) => `${i.path.join('.') || '(gốc)'}: ${i.message}`),
         }
     return { ok: true, result: parsed.data as AiResult }
+}
+
+/**
+ * Read `attempts.ai_json` for the review screen. Gemini output is plain JSON; a pasted result
+ * is stored verbatim (fences, leading sentence, odd categories), so it goes through the same
+ * lenient parser that accepted it on submit.
+ */
+export const parseStoredAiJson = (
+    raw: string | null,
+    kind: AttemptKind,
+    source: AttemptSource,
+): AiResult | null => {
+    if (!raw) return null
+    if (source === 'pasted') {
+        const parsed = parsePastedResult(raw, kind)
+        return parsed.ok ? parsed.result : null
+    }
+    try {
+        return JSON.parse(raw) as AiResult
+    } catch {
+        return null
+    }
 }

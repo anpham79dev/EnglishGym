@@ -79,6 +79,23 @@ describe('N3: kho đề', () => {
         expect(intro?.tags).toBe('work')
     })
 
+    it('import CSV đọc được thời gian TOEIC và cột active, ô trống thì bỏ qua', async () => {
+        const csv =
+            'kind,title,prompt,level,tags,prep_s,response_s,active\n' +
+            'speaking,Describe a picture,"Describe it",,toeic-sw,45,30,\n' +
+            'speaking,Untimed,"Talk",B2,,,,false\n'
+        const res = await importTopics('csv', csv)
+        expect(res).toMatchObject({ added: 2, skipped: 0, invalid: [] })
+        const timed = await useDb().query.topics.findFirst({
+            where: eq(schema.topics.title, 'Describe a picture'),
+        })
+        expect(timed).toMatchObject({ prepS: 45, responseS: 30, level: 'B1', active: true })
+        const untimed = await useDb().query.topics.findFirst({
+            where: eq(schema.topics.title, 'Untimed'),
+        })
+        expect(untimed).toMatchObject({ prepS: null, responseS: null, active: false })
+    })
+
     it('đề đã có bài nộp chỉ tắt được, không xoá được', async () => {
         const topic = await createTopic({ kind: 'writing', title: 'T', prompt: 'p', level: 'B1' })
         await submitAttempt({ ...writing(), topicId: topic.id }, fakeGrade())

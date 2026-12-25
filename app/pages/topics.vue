@@ -298,9 +298,13 @@ const onImport = async (ev: Event) => {
                         <code>level</code>
                         ,
                         <code>tags</code>
-                        . CSV: dòng đầu là
-                        <code>kind,title,prompt,level,tags</code>
-                        ; ô có dấu phẩy thì đặt trong ngoặc kép.
+                        ,
+                        <code>prepS</code>
+                        ,
+                        <code>responseS</code>
+                        (giây, cho đề bấm giờ TOEIC). CSV: dòng đầu là
+                        <code>kind,title,prompt,level,tags,prep_s,response_s</code>
+                        (ba cột cuối tuỳ chọn); ô có dấu phẩy thì đặt trong ngoặc kép.
                     </p>
                     <p>Đề trùng loại và tiêu đề với đề đã có sẽ được bỏ qua.</p>
                 </div>

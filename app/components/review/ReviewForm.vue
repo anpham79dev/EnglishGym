@@ -215,9 +215,10 @@ const save = async () => {
                     description="Tự thêm lỗi nếu bạn thấy chỗ sai."
                 />
                 <ReviewIssueEditor
-                    v-for="issue in issues"
+                    v-for="(issue, n) in issues"
                     :key="issue.index"
                     :issue="issue"
+                    :number="n + 1"
                     :known-keys="knownKeys"
                     @remove="form.removeIssue(issue.index)"
                 />

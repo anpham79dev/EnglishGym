@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { getTodaySummary } from '../services/todayService'
 
 const querySchema = z.object({
-    /** Start of the user's local day (ms). */
+    /** Start of today in app time (ms). */
     from: z.coerce.number().int().positive(),
     /** Day index for topic rotation. */
     day: z.coerce.number().int().nonnegative(),
