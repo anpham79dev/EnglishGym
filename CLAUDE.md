@@ -19,6 +19,7 @@ Node 24+. Deploy as a plain static site (Vercel: framework "Other", no build com
 The file map, data rules and quiz-crawling steps are in `README.md`. Key points:
 
 - `js/core.js` is pure logic and the only file with unit tests; put new rules there. `js/app.js` is the single Alpine component (state and actions), `index.html` holds all screens and overlays, `js/store.js` wraps IndexedDB.
+- The home button always runs `nextStep`; finished steps of the day live in localStorage (`stepsDone`), not in backups.
 - Topic status, pass date and streak are derived from `takes` records, never stored.
 - Removing a take or question sets `discarded`; nothing is deleted, so importing an old backup can't revive it.
 - The app never calls an AI. The user shares the recording to the Gemini app and pastes the answer back; `parseFeedback` in `js/core.js` parses it and nothing is saved if a section is missing.

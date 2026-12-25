@@ -45,6 +45,12 @@ export function todayPlan(schedule, takes, date, choice) {
     return session ? { kind: 'session', session, done: !!spoken, lateCount: r.lateCount ?? 0, extras: session.extras } : r
 }
 
+/** Bước kế là bước chưa xong đầu tiên sau bước đã xong gần nhất, nên bước đã bỏ qua không bị nhắc lại. -1 là hết. */
+export const nextStepIndex = (done) => {
+    const i = done.lastIndexOf(true) + 1
+    return i < done.length ? i : -1
+}
+
 // passedDates: { 1: '2027-01-06' } là ngày đạt của từng đề
 export function topicToRecheck(takes, passedDates, date) {
     const cutoff = addDays(date, -14)

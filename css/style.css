@@ -93,6 +93,8 @@ a.link-row span, button.link-row span { text-decoration: underline var(--line) 2
 .hero h1 + p { margin: 10px 0 14px; }
 .hero .row { margin-top: 18px; }
 .hero .btn.large { flex: 1 1 auto; min-height: 60px; font-size: 1.15rem; }
+.hero .next-step { margin-top: 16px; }
+.hero .btn.skip { flex: 0 0 auto; }
 .hero .passed { font-weight: 600; margin-top: 14px; }
 .side { padding: 24px 20px 0; }
 
@@ -128,6 +130,8 @@ a.link-row span, button.link-row span { text-decoration: underline var(--line) 2
 .step-body { position: relative; padding: 4px 0 24px 60px; }
 .step-body > div > .row:first-child, .step-body > .row { margin-top: 0; }
 .step-body p + .btn { margin-top: 12px; }
+.step-body .finish { margin-top: 18px; }
+.how { margin-top: 0; }
 .correction { display: grid; gap: 2px; margin-bottom: 14px; }
 .correction s { color: var(--ink-soft); text-decoration: line-through 2px var(--alert); }
 .correction b { color: var(--alert); }

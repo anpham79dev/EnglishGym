@@ -158,6 +158,11 @@ She [...] in a bank. => A work / B works / C working / D to work => B => lặp`,
     assert.equal(c.keepMatching(good, '1 B X\n').length, 0)
     assert.equal(c.parseQuiz('She [...] in a bank. => A work / B works / C working / D to work => B => x', 2, [good[0].id]).skipped, 1)
 })
+test('bước kế: bỏ qua bước nào thì không quay lại bước đó', () => {
+    assert.equal(c.nextStepIndex([false, false]), 0)
+    assert.equal(c.nextStepIndex([true, false, true, false]), 3)
+    assert.equal(c.nextStepIndex([false, true]), -1)
+})
 test('câu vừa sai quay lại trước', () => {
     const items = [{ id: 1, attempts: 1, lastCorrect: true }, { id: 2 }, { id: 3, attempts: 2, lastCorrect: false }, { id: 4, discarded: true }]
     assert.deepEqual(c.pickQuestions(items).map((x) => x.id), [3, 2, 1])
