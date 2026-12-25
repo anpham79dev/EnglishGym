@@ -1,8 +1,8 @@
 {
-    "goc": "https://learningenglish.voanews.com",
-    "chuDe": ["9393", "9394", "9395", "9403", "9404", "9413", "9414", "9425"],
-    "cauAnhViet": "https://www.manythings.org/anki/vie-eng.zip",
-    "bai": {
+    "baseUrl": "https://learningenglish.voanews.com",
+    "topicPages": ["9393", "9394", "9395", "9403", "9404", "9413", "9414", "9425"],
+    "sentencePairs": "https://www.manythings.org/anki/vie-eng.zip",
+    "lessons": {
         "1": ["/a/an-introduction-to-verb-tenses/3123576.html"],
         "2": ["/a/forming-questions-part-2-yes-no-questions/4565799.html"],
         "3": ["/a/everyday-grammar-understanding-noncount-nouns/3193621.html"],

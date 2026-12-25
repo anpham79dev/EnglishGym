@@ -1,7 +1,7 @@
 {
-    "name": "cao",
+    "name": "crawler",
     "private": true,
     "type": "module",
-    "scripts": { "test": "node --test test/" },
+    "scripts": { "test": "node --test" },
     "dependencies": { "cheerio": "^1.0.0", "compromise": "^14.14.0" }
 }
