@@ -11,3 +11,7 @@ golden_samples/*
 
 # Local JSON backups (npm run db:backup)
 backups/
+
+# Dữ liệu thô khi cào bài
+tools/cao/raw/
+tools/cao/lam/

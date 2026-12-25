@@ -1,0 +1,1660 @@
+[
+ {
+  "id": "02-10740a7c",
+  "bai": 2,
+  "cau": "Tom [...] a lot.",
+  "chon": [
+   "lies",
+   "to lie",
+   "lying",
+   "lie"
+  ],
+  "dung": 0,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom toàn nói dối",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5902863 (CK) & #13249745 (leucammieuvu)",
+  "tu": "lies"
+ },
+ {
+  "id": "02-2c6e9950",
+  "bai": 2,
+  "cau": "Tom [...] a bit tired.",
+  "chon": [
+   "looks",
+   "to look",
+   "looking",
+   "look"
+  ],
+  "dung": 0,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom trông có vẻ hơi mệt.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2807334 (patgfisher) & #3320938 (trieuho)",
+  "tu": "looks"
+ },
+ {
+  "id": "02-2d4bddbe",
+  "bai": 2,
+  "cau": "She [...] very young.",
+  "chon": [
+   "look",
+   "looking",
+   "looks",
+   "to look"
+  ],
+  "dung": 2,
+  "giaiThich": "Chủ ngữ là she nên động từ thêm s hoặc es.",
+  "viet": "Cô ấy trông rất trẻ.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #311754 (CK) & #9765416 (dotheduyet1999)",
+  "tu": "looks"
+ },
+ {
+  "id": "02-37a7d4e5",
+  "bai": 2,
+  "cau": "Tom [...] a wig.",
+  "chon": [
+   "to wear",
+   "wear",
+   "wearing",
+   "wears"
+  ],
+  "dung": 3,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom đội tóc giả.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5428621 (CK) & #13666168 (leucammieuvu)",
+  "tu": "wears"
+ },
+ {
+  "id": "02-37bccafb",
+  "bai": 2,
+  "cau": "He [...] a lot.",
+  "chon": [
+   "to eat",
+   "eats",
+   "eat",
+   "eating"
+  ],
+  "dung": 1,
+  "giaiThich": "Chủ ngữ là he nên động từ thêm s hoặc es.",
+  "viet": "Anh ấy ăn nhiều.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #291622 (CK) & #10669116 (quoctrong018)",
+  "tu": "eats"
+ },
+ {
+  "id": "02-38c08548",
+  "bai": 2,
+  "cau": "Tom [...] to drink.",
+  "chon": [
+   "liking",
+   "to like",
+   "like",
+   "likes"
+  ],
+  "dung": 3,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom thích uống.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5441774 (CK) & #9013910 (dotheduyet1999)",
+  "tu": "likes"
+ },
+ {
+  "id": "02-56ef3a4b",
+  "bai": 2,
+  "cau": "He [...] in comfort.",
+  "chon": [
+   "living",
+   "live",
+   "to live",
+   "lives"
+  ],
+  "dung": 3,
+  "giaiThich": "Chủ ngữ là he nên động từ thêm s hoặc es.",
+  "viet": "Anh ta sống trong nhung lụa.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #293496 (CM) & #1542193 (Aomori)",
+  "tu": "lives"
+ },
+ {
+  "id": "02-5a3c3e44",
+  "bai": 2,
+  "cau": "She [...] to read.",
+  "chon": [
+   "like",
+   "likes",
+   "liking",
+   "to like"
+  ],
+  "dung": 1,
+  "giaiThich": "Chủ ngữ là she nên động từ thêm s hoặc es.",
+  "viet": "Cô ấy thích đọc sách báo.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #456731 (lukaszpp) & #6618642 (pokokichi)",
+  "tu": "likes"
+ },
+ {
+  "id": "02-610bbec7",
+  "bai": 2,
+  "cau": "Tom [...] the rain.",
+  "chon": [
+   "like",
+   "liking",
+   "to like",
+   "likes"
+  ],
+  "dung": 3,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom thích mưa.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #6663299 (CK) & #13376850 (leucammieuvu)",
+  "tu": "likes"
+ },
+ {
+  "id": "02-63563c33",
+  "bai": 2,
+  "cau": "She [...] me mad.",
+  "chon": [
+   "to drive",
+   "drives",
+   "driving",
+   "drive"
+  ],
+  "dung": 1,
+  "giaiThich": "Chủ ngữ là she nên động từ thêm s hoặc es.",
+  "viet": "Cô ấy làm tôi phát điên.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #308506 (CK) & #9764548 (dotheduyet1999)",
+  "tu": "drives"
+ },
+ {
+  "id": "02-69a31a98",
+  "bai": 2,
+  "cau": "It [...] no sense.",
+  "chon": [
+   "making",
+   "makes",
+   "to make",
+   "make"
+  ],
+  "dung": 1,
+  "giaiThich": "Chủ ngữ là it nên động từ thêm s hoặc es.",
+  "viet": "Nó chẳng có ý nghĩa gì cả.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2912750 (astyng) & #3543983 (trieuho)",
+  "tu": "makes"
+ },
+ {
+  "id": "02-6ce70f2e",
+  "bai": 2,
+  "cau": "He [...] by himself.",
+  "chon": [
+   "to live",
+   "lives",
+   "living",
+   "live"
+  ],
+  "dung": 1,
+  "giaiThich": "Chủ ngữ là he nên động từ thêm s hoặc es.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #293723 (CK) & #1554945 (trieuho)",
+  "tu": "lives"
+ },
+ {
+  "id": "02-6e9b9303",
+  "bai": 2,
+  "cau": "She [...] a new hat.",
+  "chon": [
+   "wanting",
+   "wants",
+   "to want",
+   "want"
+  ],
+  "dung": 1,
+  "giaiThich": "Chủ ngữ là she nên động từ thêm s hoặc es.",
+  "viet": "Cô ấy muốn một chiếc mũ mới.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #315155 (CK) & #10266661 (Alex_do)",
+  "tu": "wants"
+ },
+ {
+  "id": "02-7a1511d4",
+  "bai": 2,
+  "cau": "Tom [...] to swim.",
+  "chon": [
+   "wants",
+   "to want",
+   "wanting",
+   "want"
+  ],
+  "dung": 0,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom muốn đi bơi.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2958482 (CK) & #4789641 (tucm)",
+  "tu": "wants"
+ },
+ {
+  "id": "02-7d266773",
+  "bai": 2,
+  "cau": "Tom [...] a pencil.",
+  "chon": [
+   "need",
+   "to need",
+   "needs",
+   "needing"
+  ],
+  "dung": 2,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom cần một cái bút chì.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #10097813 (CK) & #13380631 (leucammieuvu)",
+  "tu": "needs"
+ },
+ {
+  "id": "02-80940447",
+  "bai": 2,
+  "cau": "It [...] really nice.",
+  "chon": [
+   "looks",
+   "to look",
+   "look",
+   "looking"
+  ],
+  "dung": 0,
+  "giaiThich": "Chủ ngữ là it nên động từ thêm s hoặc es.",
+  "viet": "Nó trông thật đẹp.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #4500785 (CK) & #4786140 (tucm)",
+  "tu": "looks"
+ },
+ {
+  "id": "02-8632535f",
+  "bai": 2,
+  "cau": "He [...] a new car.",
+  "chon": [
+   "wanting",
+   "wants",
+   "to want",
+   "want"
+  ],
+  "dung": 1,
+  "giaiThich": "Chủ ngữ là he nên động từ thêm s hoặc es.",
+  "viet": "Anh ấy muốn một chiếc xe mới",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #299901 (CK) & #10266635 (Alex_do)",
+  "tu": "wants"
+ },
+ {
+  "id": "02-96603196",
+  "bai": 2,
+  "cau": "He [...] a camera.",
+  "chon": [
+   "have",
+   "having",
+   "to have",
+   "has"
+  ],
+  "dung": 3,
+  "giaiThich": "Chủ ngữ là he nên động từ thêm s hoặc es.",
+  "viet": "Nó có một máy ảnh.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #289578 (CK) & #1558401 (trieuho)",
+  "tu": "has"
+ },
+ {
+  "id": "02-be2494c2",
+  "bai": 2,
+  "cau": "Tom [...] good work.",
+  "chon": [
+   "to do",
+   "do",
+   "doing",
+   "does"
+  ],
+  "dung": 3,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom làm việc tốt.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1094572 (CK) & #3467905 (tucm)",
+  "tu": "does"
+ },
+ {
+  "id": "02-c7530adb",
+  "bai": 2,
+  "cau": "Tom [...] he's busy.",
+  "chon": [
+   "say",
+   "says",
+   "to say",
+   "saying"
+  ],
+  "dung": 1,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom nói anh ấy bận.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2647882 (CK) & #9039520 (dotheduyet1999)",
+  "tu": "says"
+ },
+ {
+  "id": "02-cb090b63",
+  "bai": 2,
+  "cau": "He [...] ten cows.",
+  "chon": [
+   "have",
+   "having",
+   "to have",
+   "has"
+  ],
+  "dung": 3,
+  "giaiThich": "Chủ ngữ là he nên động từ thêm s hoặc es.",
+  "viet": "Anh ấy đang nuôi mười con bò.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #295256 (CK) & #9011000 (dotheduyet1999)",
+  "tu": "has"
+ },
+ {
+  "id": "02-d0c31592",
+  "bai": 2,
+  "cau": "Tom [...] a piano.",
+  "chon": [
+   "having",
+   "have",
+   "has",
+   "to have"
+  ],
+  "dung": 2,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom có một cây đàn piano.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #4493764 (CK) & #13666223 (leucammieuvu)",
+  "tu": "has"
+ },
+ {
+  "id": "02-d8b6ce4c",
+  "bai": 2,
+  "cau": "My father [...] here.",
+  "chon": [
+   "works",
+   "to work",
+   "work",
+   "working"
+  ],
+  "dung": 0,
+  "giaiThich": "Chủ ngữ là my father nên động từ thêm s hoặc es.",
+  "viet": "Bố tôi làm việc ở đây.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1503007 (CK) & #518574 (autuno)",
+  "tu": "works"
+ },
+ {
+  "id": "02-e41db36c",
+  "bai": 2,
+  "cau": "Tom [...] that word.",
+  "chon": [
+   "to hate",
+   "hate",
+   "hates",
+   "hating"
+  ],
+  "dung": 2,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom rất ghét từ đó.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #4499255 (CK) & #8966884 (dotheduyet1999)",
+  "tu": "hates"
+ },
+ {
+  "id": "02-e6ebe2ad",
+  "bai": 2,
+  "cau": "Tom [...] like a pig.",
+  "chon": [
+   "eating",
+   "eats",
+   "to eat",
+   "eat"
+  ],
+  "dung": 1,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom ăn như lợn vậy.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1025851 (CK) & #9010615 (dotheduyet1999)",
+  "tu": "eats"
+ },
+ {
+  "id": "02-fea75527",
+  "bai": 2,
+  "cau": "Tom [...] a haircut.",
+  "chon": [
+   "needing",
+   "to need",
+   "needs",
+   "need"
+  ],
+  "dung": 2,
+  "giaiThich": "Chủ ngữ là Tom nên động từ thêm s hoặc es.",
+  "viet": "Tom cần phải đi cắt tóc.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1164401 (CK) & #9035527 (dotheduyet1999)",
+  "tu": "needs"
+ },
+ {
+  "id": "04-05f77b1c",
+  "bai": 4,
+  "cau": "I need [...] to Tom.",
+  "chon": [
+   "speaking",
+   "to speak",
+   "spoke",
+   "speak"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau need là to + động từ gốc.",
+  "viet": "Tôi có chuyện cần nói với Tom.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2387736 (CK) & #9715139 (dotheduyet1999)",
+  "tu": "to speak"
+ },
+ {
+  "id": "04-17041d9c",
+  "bai": 4,
+  "cau": "I don't want [...] TV.",
+  "chon": [
+   "watching",
+   "watch",
+   "watched",
+   "to watch"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi không muốn xem TV.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #4394697 (beeccy) & #13726787 (leucammieuvu)",
+  "tu": "to watch"
+ },
+ {
+  "id": "04-2a30bfac",
+  "bai": 4,
+  "cau": "I wanted [...] pizza.",
+  "chon": [
+   "to eat",
+   "eating",
+   "eat",
+   "ate"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau wanted là to + động từ gốc.",
+  "viet": "Tui muốn ăn pizza.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #8071454 (CK) & #11475765 (OneJanuary)",
+  "tu": "to eat"
+ },
+ {
+  "id": "04-37c9d63f",
+  "bai": 4,
+  "cau": "We need [...] big.",
+  "chon": [
+   "think",
+   "to think",
+   "thought",
+   "thinking"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau need là to + động từ gốc.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5008963 (CK) & #6285770 (moriole)",
+  "tu": "to think"
+ },
+ {
+  "id": "04-4f073681",
+  "bai": 4,
+  "cau": "I wanted [...] more.",
+  "chon": [
+   "said",
+   "say",
+   "to say",
+   "saying"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau wanted là to + động từ gốc.",
+  "viet": "Mình vẫn muốn nói tiếp.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5938360 (CK) & #6275369 (moriole)",
+  "tu": "to say"
+ },
+ {
+  "id": "04-510b17b8",
+  "bai": 4,
+  "cau": "I want [...] you.",
+  "chon": [
+   "met",
+   "meeting",
+   "to meet",
+   "meet"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn gặp bạn.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #8040698 (CK) & #8964479 (dotheduyet1999)",
+  "tu": "to meet"
+ },
+ {
+  "id": "04-63952e12",
+  "bai": 4,
+  "cau": "I want [...] to her.",
+  "chon": [
+   "to talk",
+   "talking",
+   "talk",
+   "talked"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn nói chuyện với cô.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #261129 (CK) & #3015492 (tucm)",
+  "tu": "to talk"
+ },
+ {
+  "id": "04-648314cb",
+  "bai": 4,
+  "cau": "I want [...] the world.",
+  "chon": [
+   "change",
+   "to change",
+   "changed",
+   "changing"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn thay đổi thế giới.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1814749 (sysko) & #9031479 (dotheduyet1999)",
+  "tu": "to change"
+ },
+ {
+  "id": "04-6f2f1bdf",
+  "bai": 4,
+  "cau": "We need [...] to you.",
+  "chon": [
+   "to talk",
+   "talking",
+   "talked",
+   "talk"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau need là to + động từ gốc.",
+  "viet": "Chúng tôi cần nói chuyện với bạn.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3181203 (CK) & #8995670 (dotheduyet1999)",
+  "tu": "to talk"
+ },
+ {
+  "id": "04-75b95038",
+  "bai": 4,
+  "cau": "I want [...] her.",
+  "chon": [
+   "marry",
+   "marrying",
+   "married",
+   "to marry"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn lấy cô ấy.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #321937 (CK) & #8975275 (dotheduyet1999)",
+  "tu": "to marry"
+ },
+ {
+  "id": "04-873d0dc3",
+  "bai": 4,
+  "cau": "We hope [...] on time.",
+  "chon": [
+   "arriving",
+   "arrive",
+   "arrived",
+   "to arrive"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau hope là to + động từ gốc.",
+  "viet": "Chúng tôi hy vọng là sẽ đến đúng giờ.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1098803 (CM) & #3467879 (tucm)",
+  "tu": "to arrive"
+ },
+ {
+  "id": "04-8878fa5c",
+  "bai": 4,
+  "cau": "I need [...] now.",
+  "chon": [
+   "to sleep",
+   "sleeping",
+   "slept",
+   "sleep"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau need là to + động từ gốc.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3290766 (CM) & #6275457 (moriole)",
+  "tu": "to sleep"
+ },
+ {
+  "id": "04-89ce3b48",
+  "bai": 4,
+  "cau": "We need [...] bigger.",
+  "chon": [
+   "thinking",
+   "think",
+   "thought",
+   "to think"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau need là to + động từ gốc.",
+  "viet": "Bọn mình cần nghĩ lớn hơn.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #10459896 (cheesr) & #6285770 (moriole)",
+  "tu": "to think"
+ },
+ {
+  "id": "04-8bf264be",
+  "bai": 4,
+  "cau": "I want [...] you again.",
+  "chon": [
+   "to see",
+   "see",
+   "seeing",
+   "saw"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn được gặp lại bạn thêm một lần nữa.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #17494 (CK) & #8978236 (dotheduyet1999)",
+  "tu": "to see"
+ },
+ {
+  "id": "04-8ff94c46",
+  "bai": 4,
+  "cau": "I want [...] forever.",
+  "chon": [
+   "living",
+   "to live",
+   "lived",
+   "live"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn sống mãi mãi.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #256167 (CK) & #11291151 (chaule3)",
+  "tu": "to live"
+ },
+ {
+  "id": "04-94a169e1",
+  "bai": 4,
+  "cau": "Do you enjoy [...]?",
+  "chon": [
+   "studying",
+   "study",
+   "to study",
+   "studied"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau enjoy là động từ thêm ing.",
+  "viet": "Bạn có thích học không?",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #4109712 (CK) & #13666268 (leucammieuvu)",
+  "tu": "studying"
+ },
+ {
+  "id": "04-9c3e4c11",
+  "bai": 4,
+  "cau": "We want [...] going.",
+  "chon": [
+   "to keep",
+   "kept",
+   "keeping",
+   "keep"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Chúng tôi muốn đi tiếp.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5747920 (CM) & #9000346 (dotheduyet1999)",
+  "tu": "to keep"
+ },
+ {
+  "id": "04-a4765ef4",
+  "bai": 4,
+  "cau": "I want [...] a story.",
+  "chon": [
+   "to hear",
+   "hear",
+   "heard",
+   "hearing"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn nghe một câu chuyện.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #4829387 (Hybrid) & #11264957 (chaule3)",
+  "tu": "to hear"
+ },
+ {
+  "id": "04-a9479aea",
+  "bai": 4,
+  "cau": "I want [...] ahead.",
+  "chon": [
+   "to move",
+   "move",
+   "moving",
+   "moved"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn tiến về phía trước.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5753325 (CM) & #11445141 (chaule3)",
+  "tu": "to move"
+ },
+ {
+  "id": "04-ae2ea809",
+  "bai": 4,
+  "cau": "I wanted [...] golf.",
+  "chon": [
+   "to play",
+   "play",
+   "playing",
+   "played"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau wanted là to + động từ gốc.",
+  "viet": "Tôi đã muốn chơi gôn.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #8071473 (CK) & #9013905 (dotheduyet1999)",
+  "tu": "to play"
+ },
+ {
+  "id": "04-b89e6611",
+  "bai": 4,
+  "cau": "I want [...] my hair.",
+  "chon": [
+   "washed",
+   "wash",
+   "washing",
+   "to wash"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn gội đầu.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #656800 (janmato) & #8997690 (dotheduyet1999)",
+  "tu": "to wash"
+ },
+ {
+  "id": "04-c435859e",
+  "bai": 4,
+  "cau": "I want [...] with you.",
+  "chon": [
+   "go",
+   "going",
+   "to go",
+   "went"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn đi cùng với bạn.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #28972 (CK) & #510221 (autuno)",
+  "tu": "to go"
+ },
+ {
+  "id": "04-d2354ff6",
+  "bai": 4,
+  "cau": "I wanted [...] it.",
+  "chon": [
+   "buying",
+   "buy",
+   "to buy",
+   "bought"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau wanted là to + động từ gốc.",
+  "viet": "Tôi đã muốn mua nó.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5858310 (CK) & #11412653 (chaule3)",
+  "tu": "to buy"
+ },
+ {
+  "id": "04-d301c3f1",
+  "bai": 4,
+  "cau": "I want [...] checkers.",
+  "chon": [
+   "playing",
+   "to play",
+   "play",
+   "played"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tôi muốn chơi cờ đam.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #8045299 (CK) & #8956041 (dotheduyet1999)",
+  "tu": "to play"
+ },
+ {
+  "id": "04-d476bb0a",
+  "bai": 4,
+  "cau": "I want [...] you, Tom.",
+  "chon": [
+   "thanked",
+   "thank",
+   "thanking",
+   "to thank"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Tớ muốn cảm ơn cậu, Tom.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2012147 (CK) & #6275743 (moriole)",
+  "tu": "to thank"
+ },
+ {
+  "id": "04-ee511a7d",
+  "bai": 4,
+  "cau": "Do you want [...] out?",
+  "chon": [
+   "to go",
+   "went",
+   "going",
+   "go"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau want là to + động từ gốc.",
+  "viet": "Bạn có muốn đi ra ngoài không?",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3333927 (CK) & #10703684 (quoctrong018)",
+  "tu": "to go"
+ },
+ {
+  "id": "08-22a05681",
+  "bai": 8,
+  "cau": "I'm [...] my weight.",
+  "chon": [
+   "will watch",
+   "watches",
+   "watching",
+   "watch"
+  ],
+  "dung": 2,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tôi đang theo dõi cân nặng của mình.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2546481 (CK) & #5526715 (truongap)",
+  "tu": "watching"
+ },
+ {
+  "id": "08-2b2353d6",
+  "bai": 8,
+  "cau": "I was [...] here.",
+  "chon": [
+   "play",
+   "will play",
+   "playing",
+   "plays"
+  ],
+  "dung": 2,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tôi đã chơi ở đây.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2050558 (CK) & #3309263 (trieuho)",
+  "tu": "playing"
+ },
+ {
+  "id": "08-3433a970",
+  "bai": 8,
+  "cau": "It's [...] to rain.",
+  "chon": [
+   "beginning",
+   "will begin",
+   "begin",
+   "begins"
+  ],
+  "dung": 0,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Trời bắt đầu mưa.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #6356238 (CK) & #13376149 (leucammieuvu)",
+  "tu": "beginning"
+ },
+ {
+  "id": "08-36d9b0d1",
+  "bai": 8,
+  "cau": "Tom is [...] Mary.",
+  "chon": [
+   "follow",
+   "following",
+   "will follow",
+   "follows"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tom đang đi theo Mary.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1662449 (Amastan) & #9006266 (dotheduyet1999)",
+  "tu": "following"
+ },
+ {
+  "id": "08-3d76545e",
+  "bai": 8,
+  "cau": "I'm [...] to run.",
+  "chon": [
+   "going",
+   "go",
+   "goes",
+   "will go"
+  ],
+  "dung": 0,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tớ chuẩn bị chạy.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3024170 (CK) & #6285774 (moriole)",
+  "tu": "going"
+ },
+ {
+  "id": "08-456cce6e",
+  "bai": 8,
+  "cau": "I am [...] an apple.",
+  "chon": [
+   "eats",
+   "eating",
+   "eat",
+   "will eat"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tôi đang ăn một quả táo.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #29612 (CK) & #8991260 (dotheduyet1999)",
+  "tu": "eating"
+ },
+ {
+  "id": "08-48212698",
+  "bai": 8,
+  "cau": "She's [...] to swim.",
+  "chon": [
+   "learn",
+   "learning",
+   "will learn",
+   "learns"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Cô ấy đang học bơi.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #722747 (szaby78) & #8943124 (dotheduyet1999)",
+  "tu": "learning"
+ },
+ {
+  "id": "08-51927e5e",
+  "bai": 8,
+  "cau": "You're [...] me sick.",
+  "chon": [
+   "make",
+   "will make",
+   "making",
+   "makes"
+  ],
+  "dung": 2,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Bạn đang làm tôi phát ốm đấy.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3185581 (CK) & #11266536 (chaule3)",
+  "tu": "making"
+ },
+ {
+  "id": "08-58dd1a9c",
+  "bai": 8,
+  "cau": "Tom was [...] for it.",
+  "chon": [
+   "asks",
+   "asking",
+   "will ask",
+   "ask"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3439524 (CK) & #5148893 (truongap)",
+  "tu": "asking"
+ },
+ {
+  "id": "08-5aaedb95",
+  "bai": 8,
+  "cau": "I wasn't [...] a hat.",
+  "chon": [
+   "wears",
+   "wearing",
+   "wear",
+   "will wear"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Lúc đó tôi không đội mũ.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5916647 (CK) & #9715732 (dotheduyet1999)",
+  "tu": "wearing"
+ },
+ {
+  "id": "08-64c55ab7",
+  "bai": 8,
+  "cau": "He's [...] cold feet.",
+  "chon": [
+   "get",
+   "will get",
+   "gets",
+   "getting"
+  ],
+  "dung": 3,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #303271 (CK) & #8997695 (dotheduyet1999)",
+  "tu": "getting"
+ },
+ {
+  "id": "08-684f0314",
+  "bai": 8,
+  "cau": "I'm [...] a letter.",
+  "chon": [
+   "write",
+   "writes",
+   "writing",
+   "will write"
+  ],
+  "dung": 2,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tôi đang viết một bức thư.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #258458 (CK) & #8981764 (dotheduyet1999)",
+  "tu": "writing"
+ },
+ {
+  "id": "08-75ca2083",
+  "bai": 8,
+  "cau": "Tom is [...] bananas.",
+  "chon": [
+   "buying",
+   "buy",
+   "buys",
+   "will buy"
+  ],
+  "dung": 0,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tom đang mua chuối.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5466722 (CK) & #13666164 (leucammieuvu)",
+  "tu": "buying"
+ },
+ {
+  "id": "08-7ec21d16",
+  "bai": 8,
+  "cau": "It's [...] me crazy.",
+  "chon": [
+   "driving",
+   "will drive",
+   "drive",
+   "drives"
+  ],
+  "dung": 0,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Cái này làm tôi phát điên mất!",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2046 (CK) & #5890 (khoaharp)",
+  "tu": "driving"
+ },
+ {
+  "id": "08-8b48dad3",
+  "bai": 8,
+  "cau": "He's [...] to cry.",
+  "chon": [
+   "begin",
+   "will begin",
+   "beginning",
+   "begins"
+  ],
+  "dung": 2,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Anh ấy bắt đầu khóc.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #296497 (CK) & #10266651 (Alex_do)",
+  "tu": "beginning"
+ },
+ {
+  "id": "08-8ff2172a",
+  "bai": 8,
+  "cau": "I'm [...] to try.",
+  "chon": [
+   "go",
+   "going",
+   "goes",
+   "will go"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tôi sẽ thử.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1890995 (CK) & #3606826 (khoaharp)",
+  "tu": "going"
+ },
+ {
+  "id": "08-909a9e46",
+  "bai": 8,
+  "cau": "We are [...] TV.",
+  "chon": [
+   "will watch",
+   "watch",
+   "watching",
+   "watches"
+  ],
+  "dung": 2,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Chúng tôi đang xem TV.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #248212 (CK) & #13608445 (leucammieuvu)",
+  "tu": "watching"
+ },
+ {
+  "id": "08-946ad60b",
+  "bai": 8,
+  "cau": "We are [...] Arabic.",
+  "chon": [
+   "will learn",
+   "learns",
+   "learn",
+   "learning"
+  ],
+  "dung": 3,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Chúng tôi đang học tiếng Ả rập.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1134279 (CK) & #1554965 (trieuho)",
+  "tu": "learning"
+ },
+ {
+  "id": "08-9fc3c646",
+  "bai": 8,
+  "cau": "Tom is [...] golf.",
+  "chon": [
+   "will play",
+   "plays",
+   "play",
+   "playing"
+  ],
+  "dung": 3,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tom đang chơi golf.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5583090 (CK) & #13666146 (leucammieuvu)",
+  "tu": "playing"
+ },
+ {
+  "id": "08-a69cf51b",
+  "bai": 8,
+  "cau": "I am not [...] you.",
+  "chon": [
+   "leaves",
+   "leaving",
+   "will leave",
+   "leave"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tôi không bỏ bạn mà đi đâu.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #852220 (piksea) & #1542934 (Aomori)",
+  "tu": "leaving"
+ },
+ {
+  "id": "08-aa192a8f",
+  "bai": 8,
+  "cau": "I'm [...] a book.",
+  "chon": [
+   "will write",
+   "writes",
+   "write",
+   "writing"
+  ],
+  "dung": 3,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tôi đang viết một cuốn sách.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2297251 (Hybrid) & #3606388 (khoaharp)",
+  "tu": "writing"
+ },
+ {
+  "id": "08-adca2707",
+  "bai": 8,
+  "cau": "I'm [...] to go.",
+  "chon": [
+   "go",
+   "going",
+   "goes",
+   "will go"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1312 (axcutul) & #12528571 (thanhcona40)",
+  "tu": "going"
+ },
+ {
+  "id": "08-cea98263",
+  "bai": 8,
+  "cau": "I am [...] fruit.",
+  "chon": [
+   "will eat",
+   "eating",
+   "eats",
+   "eat"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tôi đang ăn hoa quả.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1484061 (Citrine) & #5772436 (yippe)",
+  "tu": "eating"
+ },
+ {
+  "id": "08-dff7ba73",
+  "bai": 8,
+  "cau": "I'm [...] rice now.",
+  "chon": [
+   "eat",
+   "will eat",
+   "eating",
+   "eats"
+  ],
+  "dung": 2,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tôi đang ăn cơm.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1550010 (miflhanc) & #1550791 (trieuho)",
+  "tu": "eating"
+ },
+ {
+  "id": "08-e169fa14",
+  "bai": 8,
+  "cau": "He is [...] cookies.",
+  "chon": [
+   "will make",
+   "making",
+   "make",
+   "makes"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Anh ta đang làm bánh quy.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #289712 (CK) & #4789688 (tucm)",
+  "tu": "making"
+ },
+ {
+  "id": "08-ff7af7f2",
+  "bai": 8,
+  "cau": "Tom is [...] milk.",
+  "chon": [
+   "drinks",
+   "drinking",
+   "drink",
+   "will drink"
+  ],
+  "dung": 1,
+  "giaiThich": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "viet": "Tom đang uống sữa.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5586246 (CK) & #13666143 (leucammieuvu)",
+  "tu": "drinking"
+ },
+ {
+  "id": "09-082e1fbc",
+  "bai": 9,
+  "cau": "I must [...] here.",
+  "chon": [
+   "leaving",
+   "leave",
+   "to leave",
+   "leaves"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau must dùng động từ gốc, không có to.",
+  "viet": "Tôi phải rời khỏi đây.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2387283 (CK) & #5767734 (yippe)",
+  "tu": "leave"
+ },
+ {
+  "id": "09-0cd7dd6a",
+  "bai": 9,
+  "cau": "I won't [...] today.",
+  "chon": [
+   "coming",
+   "to come",
+   "comes",
+   "come"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau won't dùng động từ gốc, không có to.",
+  "viet": "Hôm nay tôi sẽ không đến.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5859538 (CK) & #9012846 (dotheduyet1999)",
+  "tu": "come"
+ },
+ {
+  "id": "09-18c1bc4a",
+  "bai": 9,
+  "cau": "I can't [...] it!",
+  "chon": [
+   "to believe",
+   "believing",
+   "believe",
+   "believes"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau can't dùng động từ gốc, không có to.",
+  "viet": "Tôi không tin!",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2076 (Swift) & #5898 (khoaharp)",
+  "tu": "believe"
+ },
+ {
+  "id": "09-1d28a51e",
+  "bai": 9,
+  "cau": "I can't [...] it.",
+  "chon": [
+   "believing",
+   "believes",
+   "to believe",
+   "believe"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau can't dùng động từ gốc, không có to.",
+  "viet": "Tôi không thể tin được.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1887115 (CK) & #4608446 (khoaharp)",
+  "tu": "believe"
+ },
+ {
+  "id": "09-2c6679b9",
+  "bai": 9,
+  "cau": "We can't [...] here.",
+  "chon": [
+   "stays",
+   "staying",
+   "to stay",
+   "stay"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau can't dùng động từ gốc, không có to.",
+  "viet": "Chúng ta không thể ở đây.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1658060 (Spamster) & #8962128 (dotheduyet1999)",
+  "tu": "stay"
+ },
+ {
+  "id": "09-2d5bbb95",
+  "bai": 9,
+  "cau": "We can't [...] up.",
+  "chon": [
+   "give",
+   "gives",
+   "giving",
+   "to give"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau can't dùng động từ gốc, không có to.",
+  "viet": "Chúng ta không thể bỏ cuộc.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1654037 (Spamster) & #4950211 (ChinesePoster)",
+  "tu": "give"
+ },
+ {
+  "id": "09-3c741e1f",
+  "bai": 9,
+  "cau": "I can [...] a call.",
+  "chon": [
+   "make",
+   "to make",
+   "makes",
+   "making"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau can dùng động từ gốc, không có to.",
+  "viet": "Tôi có thể gọi một cuộc.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3724631 (CM) & #9773953 (dotheduyet1999)",
+  "tu": "make"
+ },
+ {
+  "id": "09-4de6e512",
+  "bai": 9,
+  "cau": "Tom can't [...] yet.",
+  "chon": [
+   "to go",
+   "going",
+   "go",
+   "goes"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau can't dùng động từ gốc, không có to.",
+  "viet": "Tom chưa đi được.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #4667239 (CK) & #11584762 (dotheduyet1999)",
+  "tu": "go"
+ },
+ {
+  "id": "09-4fe56a0a",
+  "bai": 9,
+  "cau": "I will [...] you.",
+  "chon": [
+   "to miss",
+   "miss",
+   "misses",
+   "missing"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau will dùng động từ gốc, không có to.",
+  "viet": "Anh sẽ nhớ em.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1550027 (miflhanc) & #1550777 (trieuho)",
+  "tu": "miss"
+ },
+ {
+  "id": "09-57906953",
+  "bai": 9,
+  "cau": "I can't [...] Tom.",
+  "chon": [
+   "believe",
+   "believing",
+   "believes",
+   "to believe"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau can't dùng động từ gốc, không có to.",
+  "viet": "Tôi không thể tin Tom.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1950895 (CK) & #9028119 (dotheduyet1999)",
+  "tu": "believe"
+ },
+ {
+  "id": "09-590b165f",
+  "bai": 9,
+  "cau": "You can [...] here.",
+  "chon": [
+   "sleeping",
+   "to sleep",
+   "sleep",
+   "sleeps"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau can dùng động từ gốc, không có to.",
+  "viet": "Bạn có thể ngủ ở đây.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #13522794 (rul) & #13522882 (leucammieuvu)",
+  "tu": "sleep"
+ },
+ {
+  "id": "09-6ad53642",
+  "bai": 9,
+  "cau": "You can [...] it.",
+  "chon": [
+   "do",
+   "does",
+   "doing",
+   "to do"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau can dùng động từ gốc, không có to.",
+  "viet": "bạn có thể làm được",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1391 (brauliobezerra) & #9555117 (Alex_do)",
+  "tu": "do"
+ },
+ {
+  "id": "09-71e568e0",
+  "bai": 9,
+  "cau": "You should [...] it.",
+  "chon": [
+   "try",
+   "tries",
+   "trying",
+   "to try"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau should dùng động từ gốc, không có to.",
+  "viet": "Bạn nên thử nó.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3331049 (CK) & #3346187 (ngbaanh)",
+  "tu": "try"
+ },
+ {
+  "id": "09-7a405608",
+  "bai": 9,
+  "cau": "He can [...] fast.",
+  "chon": [
+   "to swim",
+   "swims",
+   "swim",
+   "swimming"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau can dùng động từ gốc, không có to.",
+  "viet": "Anh ta có thể bơi nhanh.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #301020 (CK) & #1759678 (dreznovk)",
+  "tu": "swim"
+ },
+ {
+  "id": "09-7c89d041",
+  "bai": 9,
+  "cau": "I can't [...] him.",
+  "chon": [
+   "standing",
+   "stand",
+   "to stand",
+   "stands"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau can't dùng động từ gốc, không có to.",
+  "viet": "Tôi không thể chịu được anh ta.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #395036 (CK) & #515415 (autuno)",
+  "tu": "stand"
+ },
+ {
+  "id": "09-90af6e83",
+  "bai": 9,
+  "cau": "You could [...] me.",
+  "chon": [
+   "help",
+   "helps",
+   "helping",
+   "to help"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau could dùng động từ gốc, không có to.",
+  "viet": "Bạn có thể giúp tôi.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3331020 (CK) & #3346192 (ngbaanh)",
+  "tu": "help"
+ },
+ {
+  "id": "09-99bb4cc6",
+  "bai": 9,
+  "cau": "I can't [...] well.",
+  "chon": [
+   "swimming",
+   "to swim",
+   "swims",
+   "swim"
+  ],
+  "dung": 3,
+  "giaiThich": "Sau can't dùng động từ gốc, không có to.",
+  "viet": "Tôi bơi không giỏi.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5441232 (pixelka) & #8963519 (dotheduyet1999)",
+  "tu": "swim"
+ },
+ {
+  "id": "09-acb18371",
+  "bai": 9,
+  "cau": "I can [...] a horse.",
+  "chon": [
+   "to ride",
+   "ride",
+   "rides",
+   "riding"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau can dùng động từ gốc, không có to.",
+  "viet": "Tôi có thể cưỡi ngựa.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #259905 (CK) & #620649 (autuno)",
+  "tu": "ride"
+ },
+ {
+  "id": "09-b12d414e",
+  "bai": 9,
+  "cau": "You must [...] home.",
+  "chon": [
+   "coming",
+   "to come",
+   "come",
+   "comes"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau must dùng động từ gốc, không có to.",
+  "viet": "Bạn phải về nhà.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #3178371 (CK) & #9741695 (dotheduyet1999)",
+  "tu": "come"
+ },
+ {
+  "id": "09-b322cc6a",
+  "bai": 9,
+  "cau": "He won't [...] this.",
+  "chon": [
+   "like",
+   "liking",
+   "likes",
+   "to like"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau won't dùng động từ gốc, không có to.",
+  "viet": "Nó sẽ không thích cái này.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1547504 (CK) & #1552431 (trieuho)",
+  "tu": "like"
+ },
+ {
+  "id": "09-cb26e8a3",
+  "bai": 9,
+  "cau": "No one will [...].",
+  "chon": [
+   "knows",
+   "know",
+   "knowing",
+   "to know"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau will dùng động từ gốc, không có to.",
+  "viet": "Không 1 ai sẽ biết",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1421 (CK) & #12538148 (thanhcona40)",
+  "tu": "know"
+ },
+ {
+  "id": "09-d358c3f2",
+  "bai": 9,
+  "cau": "I won't [...] you.",
+  "chon": [
+   "helping",
+   "help",
+   "helps",
+   "to help"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau won't dùng động từ gốc, không có to.",
+  "viet": "Tôi không giúp bạn đâu.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #2549363 (CK) & #8795439 (dotheduyet1999)",
+  "tu": "help"
+ },
+ {
+  "id": "09-da5985f3",
+  "bai": 9,
+  "cau": "I can't [...] on.",
+  "chon": [
+   "going",
+   "to go",
+   "go",
+   "goes"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau can't dùng động từ gốc, không có to.",
+  "viet": "Tôi không thể tiếp tục.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #1951723 (CK) & #5159942 (truongap)",
+  "tu": "go"
+ },
+ {
+  "id": "09-ddac4a67",
+  "bai": 9,
+  "cau": "I could [...] it.",
+  "chon": [
+   "does",
+   "do",
+   "to do",
+   "doing"
+  ],
+  "dung": 1,
+  "giaiThich": "Sau could dùng động từ gốc, không có to.",
+  "viet": "Tôi đã có thể làm điều này.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #5840511 (CK) & #6546689 (duythanh)",
+  "tu": "do"
+ },
+ {
+  "id": "09-e0d49a7b",
+  "bai": 9,
+  "cau": "He must [...] you.",
+  "chon": [
+   "loves",
+   "to love",
+   "love",
+   "loving"
+  ],
+  "dung": 2,
+  "giaiThich": "Sau must dùng động từ gốc, không có to.",
+  "viet": "Anh ấy hẳn là rất yêu bạn.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #63365 (CK) & #13608601 (leucammieuvu)",
+  "tu": "love"
+ },
+ {
+  "id": "09-f9da4de7",
+  "bai": 9,
+  "cau": "I won't [...] meat.",
+  "chon": [
+   "eat",
+   "eating",
+   "to eat",
+   "eats"
+  ],
+  "dung": 0,
+  "giaiThich": "Sau won't dùng động từ gốc, không có to.",
+  "viet": "Tôi sẽ không ăn thịt đâu.",
+  "nguon": "CC-BY 2.0 (France) Attribution: tatoeba.org #8412505 (CK) & #12543119 (leucammieuvu)",
+  "tu": "eat"
+ }
+]

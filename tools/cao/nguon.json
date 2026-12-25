@@ -1,0 +1,31 @@
+{
+    "goc": "https://learningenglish.voanews.com",
+    "chuDe": ["9393", "9394", "9395", "9403", "9404", "9413", "9414", "9425"],
+    "cauAnhViet": "https://www.manythings.org/anki/vie-eng.zip",
+    "bai": {
+        "1": ["/a/an-introduction-to-verb-tenses/3123576.html"],
+        "2": ["/a/forming-questions-part-2-yes-no-questions/4565799.html"],
+        "3": ["/a/everyday-grammar-understanding-noncount-nouns/3193621.html"],
+        "4": ["/a/everyday-grammar-gerunds-infinitives/2722827.html"],
+        "5": ["/a/everyday-grammar-simple-past-and-present-perfect/2752310.html"],
+        "6": ["/a/learn-prepositions-in-on-at/3073690.html"],
+        "7": ["/a/are-you-learning-the-progressive-tenses/3628468.html"],
+        "8": ["/a/everyday-grammar-fun-with-future-tenses/2935173.html"],
+        "9": ["/a/you-really-should-learn-modals-everyday-gramamr/3355517.html"],
+        "10": ["/a/common-ways-to-express-purpose/3836668.html"],
+        "11": [
+            "/a/a-journey-with-the-present-perfect-part-one-/5752780.html",
+            "/a/for-or-since-what-is-the-difference/3097366.html"
+        ],
+        "12": ["/a/everyday-grammar-comparatives-superlatives/2989386.html"],
+        "13": ["/a/everyday-grammar-relative-pronouns/2793920.html"],
+        "14": ["/a/if-you-learn-conditionals-you-ll-be-glad-you-did-/3173342.html"],
+        "15": ["/a/using-the-passive-voice/3247545.html"],
+        "17": ["/a/which-pronoun-is-correct-i-or-me/3472933.html"],
+        "18": ["/a/everyday-grammar-question-words/5513164.html"],
+        "20": ["/a/learn-prepositions-in-on-at/3073690.html"],
+        "21": ["/a/lets-learn-english-level-2-lesson-16/4198066.html"],
+        "22": ["/a/everyday-grammar/3597426.html"],
+        "24": ["/a/lets-learn-english-level-2-lesson-20/4254704.html"]
+    }
+}

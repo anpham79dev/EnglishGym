@@ -1,0 +1,7 @@
+{
+    "name": "cao",
+    "private": true,
+    "type": "module",
+    "scripts": { "test": "node --test test/" },
+    "dependencies": { "cheerio": "^1.0.0", "compromise": "^14.14.0" }
+}
