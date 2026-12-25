@@ -104,18 +104,6 @@ export function topicProgress(takes, topicId) {
     }
 }
 
-/**
- * Dải nói: [trái, rộng] theo phần trăm của đủ giờ, mỗi chỗ bí là một chỗ đứt.
- * Có stuckAt (giây lúc bấm Bí) thì đứt đúng chỗ. Gemini chỉ cho số lượng nên khi đó chia đều.
- */
-export function speechSegments(t, gap = 2.4) {
-    const spoken = Math.min(1, t.seconds / targetSeconds(t.topicId, t.kind)) * 100
-    const positions = t.stuckAt?.map((g) => (g / targetSeconds(t.topicId, t.kind)) * 100)
-    const breaks = positions ?? Array.from({ length: Math.min(t.stuckCount, 12) }, (_, i) => ((i + 1) / (Math.min(t.stuckCount, 12) + 1)) * spoken)
-    const marks = [-gap / 2, ...breaks, spoken + gap / 2]
-    return marks.slice(1).map((m, i) => [marks[i] + gap / 2, m - marks[i] - gap]).filter(([, width]) => width > 0.5)
-}
-
 /** Con số của cửa 2 và cửa 3. */
 export function gateStats(schedule, takes, grammarSentences, date) {
     const inWindow = takes.filter((t) => t.date >= schedule.start && t.date <= addDays(schedule.start, 13))

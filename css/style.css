@@ -85,18 +85,28 @@ a.link-row span, button.link-row span { text-decoration: underline var(--line) 2
 
 /* Áp phích của hôm nay */
 .home { max-width: none; padding: 0 0 calc(104px + env(safe-area-inset-bottom)); }
-.hero { display: flex; flex-direction: column; min-height: calc(100svh - 104px); padding: max(14px, env(safe-area-inset-top)) 20px 26px; overflow: hidden; }
+.hero { display: flex; flex-direction: column; padding: max(14px, env(safe-area-inset-top)) 20px 24px; }
 .hero .page-head p { font-weight: 550; }
-.hero > .art { flex: 1 0 clamp(90px, 100svh - 600px, 300px); height: 0; max-height: 340px; margin: 14px 0 20px; }
-.hero h1 { font-size: clamp(2.1rem, 10.4vw, 3.2rem); line-height: 1.12; }
-.hero h1.long { font-size: clamp(1.7rem, 8.2vw, 2.7rem); }
-.hero h1 + p { margin: 10px 0 14px; }
-.hero .row { margin-top: 18px; }
-.hero .btn.large { flex: 1 1 auto; min-height: 60px; font-size: 1.15rem; }
-.hero .next-step { margin-top: 16px; }
-.hero .btn.skip { flex: 0 0 auto; }
-.hero .passed { font-weight: 600; margin-top: 14px; }
-.side { padding: 24px 20px 0; }
+.hero > .art { height: clamp(130px, 27svh, 240px); margin: 10px 0 18px; }
+.hero h1 { font-size: clamp(1.9rem, 9vw, 2.8rem); line-height: 1.12; }
+.hero h1.long { font-size: clamp(1.6rem, 7.4vw, 2.4rem); }
+.hero h1 + p { margin-top: 10px; }
+.side { padding: 20px 20px 0; }
+.btn.start { width: 100%; min-height: 64px; font-size: 1.2rem; }
+.start small { color: inherit; font-weight: 400; }
+.stack { display: grid; gap: 10px; }
+.all-done { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 1.2rem; font-weight: 600; }
+.list-title { font: 600 1.05rem Lexend, sans-serif; letter-spacing: 0; margin: 0 0 10px; }
+.start + .all-done + .list-title { margin-top: 26px; }
+
+/* Việc của hôm nay */
+.todo button { display: grid; grid-template-columns: 36px 1fr auto; gap: 14px; align-items: start; width: 100%; padding: 12px 0; border-top: 1px solid var(--line); }
+.todo li:first-child button { border-top: 0; }
+.todo i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--tint); font-style: normal; font-weight: 600; }
+.todo .next i, .todo .done i { background: var(--poster-bg); color: var(--poster-ink); }
+.todo button > span { display: grid; gap: 2px; }
+.todo button > small { padding-top: 3px; }
+.todo .done b { color: var(--ink-soft); font-weight: 500; }
 
 /* Tuần này */
 .week { margin-bottom: 20px; }
@@ -108,30 +118,6 @@ a.link-row span, button.link-row span { text-decoration: underline var(--line) 2
 .week li.today:not(.spoken) i { box-shadow: inset 0 0 0 4px var(--poster-bg); }
 .week p { margin-top: 12px; }
 
-/* Dải nói: đủ giờ thì dài hết, mỗi chỗ đứt là một chỗ bí */
-.strip-row { display: grid; grid-template-columns: 72px 1fr 52px; gap: 10px; align-items: center; font-size: 0.84rem; min-height: 32px; }
-.strip-row b { text-align: right; font-weight: 550; white-space: nowrap; }
-.strip { position: relative; display: block; height: 20px; background: linear-gradient(var(--alert), var(--alert)) 0 50% / var(--spoken) 6px no-repeat, linear-gradient(var(--line), var(--line)) center / 100% 3px no-repeat; }
-.strip i { position: absolute; top: 0; height: 100%; background: var(--accent); border-radius: 3px; }
-.strip-empty { background: none; border: 2px dashed var(--ink-soft); border-radius: 3px; }
-
-/* Các bước của buổi */
-.steps { margin-top: 12px; }
-.steps li { position: relative; }
-.steps li:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 32px; bottom: -32px; width: 4px; background: var(--tint); }
-.steps li.done::before { background: var(--poster-bg) !important; }
-.steps .step-head { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 0; font-weight: 550; font-size: 1.05rem; }
-.steps .step-head > .icon:first-child { position: relative; width: 46px; height: 46px; padding: 12px; border-radius: 50%; background: var(--poster-bg); color: var(--poster-ink); }
-.steps .step-head span { flex: 1; }
-.steps .step-head small { flex: none; font-weight: 400; }
-.steps .done .step-head span { color: var(--ink-soft); text-decoration: line-through 2px; }
-.step-head .icon:last-child, summary .icon { width: 18px; color: var(--ink-soft); transition: rotate 0.18s; }
-[aria-expanded='true'] > .icon:last-child, [open] > summary .icon { rotate: 180deg; }
-.step-body { position: relative; padding: 4px 0 24px 60px; }
-.step-body > div > .row:first-child, .step-body > .row { margin-top: 0; }
-.step-body p + .btn { margin-top: 12px; }
-.step-body .finish { margin-top: 18px; }
-.how { margin-top: 0; }
 .correction { display: grid; gap: 2px; margin-bottom: 14px; }
 .correction s { color: var(--ink-soft); text-decoration: line-through 2px var(--alert); }
 .correction b { color: var(--alert); }
@@ -236,8 +222,35 @@ nav [aria-current] .icon { background: #ffc629; color: #1a1f4b; }
 .overlay .narrow { padding-top: 8px; }
 .overlay .narrow > h2 { padding-right: 48px; }
 .overlay .narrow > h2 + p { margin: 10px 0 18px; }
-.overlay:is(.speak, .review, .handsFree, .topic) { display: flex; }
-.stage { flex: 1; min-width: 0; min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.overlay { display: flex; flex-direction: column; }
+.overlay > .narrow { width: 100%; }
+/* Tiến độ của buổi học, nằm trên cùng mọi bước */
+.progress { margin-right: 48px; margin-bottom: 20px; }
+.segments { display: flex; gap: 5px; padding-top: 8px; }
+.segments i { flex: 1; height: 8px; border-radius: 4px; background: var(--tint); }
+.segments .done { background: var(--accent); }
+.segments .now { background: linear-gradient(90deg, var(--accent) 50%, var(--tint) 50%); }
+.progress p { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 0.92rem; }
+.progress button { min-height: 44px; padding: 0 4px; text-decoration: underline; text-underline-offset: 4px; }
+.progress ~ .stage > :first-child:not(.art) { padding-right: 0; }
+.progress ~ .stage > .art:first-child { margin-top: 0; }
+.overlay .progress ~ .narrow { padding-top: 0; }
+.step-page { flex: 1; display: flex; flex-direction: column; }
+.step-content { flex: 1; margin-top: 12px; }
+.listen-question .btn { margin-top: 10px; }
+.step-content h3 { margin: 24px 0 8px; }
+.step-content .rules { margin-top: 8px; }
+.step-foot { position: sticky; bottom: calc(-1 * max(24px, env(safe-area-inset-bottom))); margin-top: 24px; padding: 12px 0 max(24px, env(safe-area-inset-bottom)); margin-bottom: calc(-1 * max(24px, env(safe-area-inset-bottom))); background: var(--page); }
+.step-foot .btn, .wide { width: 100%; }
+.wide { margin-top: 10px; }
+.overlay.send h2 + p { margin: 10px 0 18px; }
+.overlay.send .numbered > li { padding-bottom: 18px; }
+.overlay.send details { margin-top: 24px; }
+.say-again { margin: 0; padding-left: 20px; font-size: 1.1rem; font-weight: 550; }
+.say-again li { margin-bottom: 8px; }
+.history { margin: 16px 0; }
+.history li { display: grid; grid-template-columns: 5em 3em 1fr auto; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.stage { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .stage > :first-child:not(.art) { padding: 8px 48px 0 0; }
 .stage > .art:first-child { margin-top: 36px; }
 .stage h2 + p { margin: 10px 0 14px; }
@@ -300,11 +313,10 @@ details .btn { margin-top: 12px; }
     main { max-width: 1240px; padding: 40px 48px 64px 152px; margin: 0; }
     .home { padding: 0 0 0 104px; }
     .split { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
-    .hero { position: sticky; top: 0; height: 100vh; min-height: 640px; padding: 28px 48px 44px; }
-    .hero > .art { max-height: none; }
+    .hero { position: sticky; top: 0; height: 100vh; padding: 28px 48px 44px; }
+    .hero > .art { flex: 1; min-height: 0; height: 0; }
     .hero h1 { font-size: clamp(2.6rem, 4.3vw, 4.4rem); }
     .hero h1.long { font-size: clamp(2.2rem, 3.3vw, 3.4rem); }
-    .hero .btn.large { flex: none; padding-inline: 36px; }
     .side { max-width: 640px; padding: 40px 48px 64px; }
     h1 { font-size: 2.6rem; }
     .topics { padding: 0 0 0 104px; }

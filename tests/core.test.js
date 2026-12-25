@@ -57,15 +57,6 @@ test('tiến độ: đạt phải đủ giờ và nhiều nhất 1 chỗ bí', (
     assert.equal(c.topicProgress([take(6, 3, '2027-01-28', { stuckCount: 0, seconds: 60 })], 6).status, 'retry')
 })
 
-test('dải nói: đứt đúng số chỗ bí, dài theo số giây', () => {
-    const segments = (cells) => c.speechSegments(take(1, 1, '2027-01-04', cells))
-    assert.deepEqual(segments({ stuckCount: 0, seconds: 60 }), [[0, 100]])
-    assert.equal(segments({ stuckCount: 5, seconds: 60 }).length, 6)
-    const [last] = segments({ stuckCount: 1, seconds: 30 }).slice(-1)
-    assert.ok(Math.abs(last[0] + last[1] - 50) < 0.01)
-    assert.ok(Math.abs(segments({ stuckCount: 1, seconds: 60, stuckAt: [15] })[1][0] - 26.2) < 0.01)
-})
-
 test('streak theo tuần: nghỉ một tuần mỗi tháng, Tết không tính', () => {
     const weekOf = (monday, n = 4) => Array.from({ length: n }, (_, i) => take(1, 1, c.addDays(monday, i)))
     const threeWeeks = [...weekOf('2027-01-04'), ...weekOf('2027-01-11', 2), ...weekOf('2027-01-18')]

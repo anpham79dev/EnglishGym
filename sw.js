@@ -1,5 +1,5 @@
 // Lấy từ mạng trước, mất mạng mới dùng bản đã lưu, để sửa web xong là điện thoại chạy bản mới.
-const CACHE = 'englishgym-6'
+const CACHE = 'englishgym-7'
 const pad = (n) => String(n).padStart(2, '0')
 const FILES = [
     './', 'manifest.webmanifest', 'css/style.css', 'content/schedule.json',

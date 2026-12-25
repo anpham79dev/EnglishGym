@@ -27,120 +27,53 @@
 <template x-if="screen === 'home'">
 <section class="split">
     <div class="poster hero" :class="todayTone">
-        <header class="page-head"><p x-text="longDate(today)"></p><button class="btn soft" @click="openCalendar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar-days"></use></svg>Cả lịch</button></header>
+        <header class="page-head"><p x-text="longDate(today)"></p><button class="btn soft" @click="openCalendar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar-days"></use></svg>Lịch</button></header>
         <svg class="art" aria-hidden="true"><use :href="'assets/posters.svg#poster-' + todayArt"></use></svg>
-        <template x-if="plan.kind === 'session'">
-        <div>
+        <template x-if="plan.kind === 'session'"><div>
             <h1 x-text="topicOf(plan.session.topicId).name" :class="{ long: topicOf(plan.session.topicId).name.length > 30 }"></h1>
-            <p x-text="'Đề ' + plan.session.topicId + ', ngày ' + plan.session.day + '. ' + (plan.lateCount ? 'Trễ ' + plan.lateCount + ' buổi' : 'Đúng lịch') + (plan.catchUp ? ', học bù.' : '.')"></p>
-            <template x-for="t in stripsOf(plan.session.topicId)" :key="t.label">
-                <div class="strip-row"><span x-text="t.label"></span><div class="strip" :style="`--spoken:${t.spoken}%`"><template x-for="m in t.segments"><i :style="`left:${m[0]}%;width:${m[1]}%`"></i></template></div><b x-text="t.stuckCount + ' bí'"></b></div>
-            </template>
-            <template x-if="!todayTake"><div class="strip-row"><span>Hôm nay</span><div class="strip strip-empty"></div><b x-text="targetSeconds(plan.session.topicId, plan.session.day) / 60 + ' phút'"></b></div></template>
-            <p class="next-step" x-text="nextStep ? 'Bước ' + (steps.findIndex((b) => b.key === nextStep.key) + 1) + ' trên ' + steps.length + ': ' + nextStep.name : 'Xong buổi hôm nay.'"></p>
-            <p class="passed" x-show="justPassed" x-text="'Đạt đề ' + justPassed?.id + '. Nghe lại để thấy mình khác ngày đầu.'"></p>
-            <div class="row">
-                <button class="btn large" x-show="nextStep" @click="runStep(nextStep.key)"><svg class="icon" aria-hidden="true"><use :href="'assets/icons.svg#' + STEP_ICONS[nextStep?.key]"></use></svg><span x-text="nextStepLabel"></span></button>
-                <button class="btn large soft skip" x-show="nextStep && nextStep.key !== 'speak'" @click="markStepDone(nextStep.key)">Bỏ qua</button>
-                <button class="btn soft" x-show="justPassed" @click="playTake(justPassed.id, true)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Ngày đầu</button><button class="btn soft" x-show="justPassed" @click="playTake(justPassed.id, false)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Mới nhất</button>
-            </div>
-        </div>
-        </template>
-        <template x-if="plan.kind !== 'session'">
-        <div>
-            <h1 x-text="plan.kind === 'notStarted' ? 'Lịch bắt đầu ngày 4/1' : plan.kind === 'finished' ? 'Đã học hết 45 buổi' : plan.name"></h1>
-            <p x-show="plan.lateCount" x-text="'Trễ ' + plan.lateCount + ' buổi.'"></p>
-            <div class="row">
-                <button class="btn large" x-show="dueToday.length" @click="openReview(dueToday, true)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"></use></svg><span x-text="'Ôn ' + dueToday.length + ' câu'"></span></button>
-                <button class="btn large" :class="{ soft: dueToday.length }" x-show="hasSessionsLeft" @click="studyNow()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mic"></use></svg><span x-text="spokenTakes.length ? 'Học luôn buổi kế' : 'Học thử buổi đầu'"></span></button>
-                <button class="btn large soft" x-show="hasVietVoice && handsFreeSentences.length" @click="startHandsFree()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#headphones"></use></svg>Rảnh tay</button>
-            </div>
-        </div>
-        </template>
+            <p x-text="'Đề ' + plan.session.topicId + ' trên 15. Ngày ' + plan.session.day + ' trong 3 ngày.' + (plan.lateCount ? ' Trễ ' + plan.lateCount + ' buổi.' : '')"></p></div></template>
+        <template x-if="plan.kind !== 'session'"><div>
+            <h1 x-text="plan.kind === 'notStarted' ? 'Luyện nói tiếng Anh' : plan.kind === 'finished' ? 'Đã học hết 45 buổi' : plan.name"></h1>
+            <p x-text="plan.kind === 'notStarted' ? '15 đề, mỗi đề nói trong 3 ngày. Lịch bắt đầu ngày 4/1.' : plan.lateCount ? 'Trễ ' + plan.lateCount + ' buổi.' : ''"></p></div></template>
     </div>
 
     <div class="side" :class="todayTone">
-    <div class="week">
+    <template x-if="plan.kind === 'session'"><div>
+        <button class="btn large start" x-show="nextStep" @click="startSession()"><span x-text="steps.some((b) => b.key !== 'review' && isStepDone(b.key)) ? 'Học tiếp' : 'Bắt đầu học'"></span><small x-text="minutesLeft + ' phút'"></small></button>
+        <p class="all-done" x-show="!nextStep"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg>Xong buổi hôm nay</p>
+        <h2 class="list-title">Hôm nay làm gì</h2>
+        <ol class="todo"><template x-for="(b, i) in steps" :key="plan.session.topicId + '-' + plan.session.day + b.key">
+            <li><button :class="{ done: isStepDone(b.key), next: nextStep?.key === b.key }" @click="startSession(b.key)">
+                <i><svg class="icon" x-show="isStepDone(b.key)" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg><span x-show="!isStepDone(b.key)" x-text="i + 1"></span></i>
+                <span><b x-text="b.name"></b><small x-text="b.hint"></small></span><small x-text="b.minutes + ' phút'"></small></button></li></template></ol>
+    </div></template>
+    <template x-if="plan.kind !== 'session'"><div class="stack">
+        <button class="btn large start" x-show="dueToday.length" @click="openReview(dueToday, true)"><span x-text="'Ôn ' + dueToday.length + ' câu'"></span></button>
+        <button class="btn large start" :class="{ soft: dueToday.length }" x-show="hasSessionsLeft" @click="studyNow()"><span x-text="spokenTakes.length ? 'Học trước buổi kế' : 'Học thử buổi đầu'"></span></button>
+        <button class="btn soft" x-show="hasVietVoice && handsFreeSentences.length" @click="startHandsFree()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#headphones"></use></svg>Nghe câu, không cần chạm máy</button>
+    </div></template>
+    <template x-if="!spokenTakes.length && plan.kind !== 'session'">
+        <div class="section"><h2 class="list-title">Mỗi buổi diễn ra thế này</h2><ol class="numbered">
+            <li><h3>Nói 1 đến 2 phút</h3><p>Quên từ nào thì nói từ đó bằng tiếng Việt.</p></li>
+            <li><h3>Nhờ Gemini sửa</h3><p>Web chuẩn bị sẵn bản ghi và lời nhắn, bạn chỉ gửi rồi dán câu trả lời về.</p></li>
+            <li><h3>Nói lại cho đúng</h3><p>Các câu được sửa sẽ thành thẻ ôn cho những ngày sau.</p></li></ol></div>
+    </template>
+    <div class="week section">
+        <h2 class="list-title">Tuần này</h2>
         <ol :aria-label="'Tuần này đã nói ' + streak.daysThisWeek + ' ngày'">
             <template x-for="d in week" :key="d.date"><li :class="{ spoken: d.spoken, today: d.date === today }"><i><svg class="icon" x-show="d.spoken" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></i><span x-text="d.weekday"></span></li></template>
         </ol>
-        <p x-text="(streak.weeks ? streak.weeks + ' tuần liên tiếp. ' : '') + (streak.daysThisWeek >= 4 ? 'Tuần này đã đủ 4 ngày.' : 'Nói ' + (4 - streak.daysThisWeek) + ' ngày nữa là đủ tuần này.')"></p>
+        <p x-text="'Đã nói ' + streak.daysThisWeek + ' ngày, mục tiêu là 4.' + (streak.weeks ? ' Đạt ' + streak.weeks + ' tuần liên tiếp.' : '')"></p>
     </div>
-    <template x-if="!spokenTakes.length">
-        <div class="section how"><h3>Mỗi buổi làm gì</h3><ol class="numbered">
-            <li><h3>Nói 1 đến 2 phút</h3><p>Bí thì chen tiếng Việt, đừng dừng.</p></li>
-            <li><h3>Nhờ Gemini sửa</h3><p>Gửi bản ghi sang app Gemini, chép câu trả lời rồi dán về đây.</p></li>
-            <li><h3>Ôn và nói lại</h3><p>Câu bí của bạn thành thẻ ôn. Mỗi đề nói trong 3 ngày.</p></li></ol>
-            <p class="muted">Cứ bấm nút lớn ở màn hình Hôm nay, nó luôn mở bước kế tiếp.</p></div>
-    </template>
     <template x-if="draft">
         <div class="notice"><p>Còn bản ghi dở của đề <span x-text="draft.topicId"></span>, dài <span x-text="clock(Math.round(draft.seconds))"></span>.</p>
             <div class="row"><button class="btn" @click="resolveDraft(true)">Giữ lại</button><button class="btn plain" @click="resolveDraft(false)">Bỏ</button></div></div>
     </template>
     <template x-if="awaitingFeedback">
-        <div class="notice"><p x-text="'Đề ' + awaitingFeedback.topicId + ', ngày ' + awaitingFeedback.kind + ' chưa có kết quả Gemini.'"></p><button class="btn" @click="openSend(awaitingFeedback)">Gửi hoặc dán kết quả</button></div>
+        <div class="notice"><p x-text="'Bài nói đề ' + awaitingFeedback.topicId + ', ngày ' + awaitingFeedback.kind + ' chưa được Gemini sửa.'"></p><button class="btn" @click="openSend(awaitingFeedback)">Nhờ Gemini sửa</button></div>
     </template>
     <template x-if="backupDue">
         <p class="hint">Đã một tuần chưa lưu bản sao. <button @click="goTo('sentences')">Đi lưu</button></p>
-    </template>
-
-    <template x-if="plan.kind === 'session'">
-    <ol class="steps">
-        <template x-for="b in steps" :key="plan.session.topicId + '-' + plan.session.day + b.key">
-        <li :class="{ done: isStepDone(b.key) }">
-            <button class="step-head" :aria-expanded="shownStep === b.key" @click="openStep = shownStep === b.key ? null : b.key">
-                <svg class="icon" aria-hidden="true"><use :href="'assets/icons.svg#' + (isStepDone(b.key) ? 'check' : STEP_ICONS[b.key])"></use></svg><span x-text="b.name"></span><small x-text="b.minutes"></small><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg></button>
-            <template x-if="shownStep === b.key">
-            <div class="step-body">
-                <template x-if="b.key === 'review'"><div class="row">
-                    <button class="btn" x-show="dueToday.length" @click="runStep('review')" x-text="'Ôn ' + dueToday.length + ' câu'"></button>
-                    <p class="muted" x-show="!dueToday.length">Hôm nay không còn câu nào đến hạn.</p>
-                    <button class="btn soft" x-show="hasVietVoice && handsFreeSentences.length" @click="startHandsFree()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#headphones"></use></svg>Rảnh tay</button></div>
-                </template>
-                <template x-if="b.key === 'card'"><div x-html="template('card-template')" x-data="{ t: cardOf(plan.session.topicId) }"></div></template>
-                <template x-if="b.key === 'speak'"><div>
-                    <template x-if="todayTake"><div>
-                        <p x-text="'Đã nói ' + clock(todayTake.seconds) + (todayTake.stuckCount != null ? ', ' + todayTake.stuckCount + ' chỗ bí.' : '.')"></p>
-                        <div class="row"><button class="btn soft" @click="playTake(plan.session.topicId, false)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Nghe lại</button><button class="btn plain" @click="discardTake(todayTake)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trash-2"></use></svg>Bỏ lần nói này</button></div></div></template>
-                    <button class="btn" x-show="!todayTake" @click="openSpeak(plan.session.topicId, plan.session.day)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mic"></use></svg>Bắt đầu nói</button></div>
-                </template>
-                <template x-if="b.key === 'send'"><div>
-                    <p x-show="!todayTake" class="muted">Nói xong thì mới có file để gửi.</p>
-                    <template x-if="todayTake && todayTake.stuckCount == null"><button class="btn" @click="openSend(todayTake)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#send"></use></svg>Gửi Gemini hoặc dán kết quả</button></template>
-                    <template x-if="todayTake?.stuckCount != null"><div>
-                        <template x-for="l in todayTake.mistakes"><div class="correction" lang="en"><s x-text="l.wrong"></s><b x-text="l.right"></b><small lang="vi" x-text="l.vi"></small></div></template>
-                        <template x-for="x in todayTake.sentences"><button class="pair" @click="speakSentence(x.en)"><span><small x-text="x.vi"></small><b lang="en" x-text="x.en"></b></span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#volume-2"></use></svg></button></template>
-                        <button class="btn plain" @click="openSend(todayTake)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-paste"></use></svg>Dán lại kết quả khác</button></div></template></div>
-                </template>
-                <template x-if="b.key === 'speakAgain'"><div>
-                    <p>Xem lại các câu vừa sửa rồi nói lại. Lần này không tính chỗ bí.</p>
-                    <button class="btn" @click="openSpeak(plan.session.topicId, plan.session.day, false)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#repeat"></use></svg>Nói lại</button></div>
-                </template>
-                <template x-if="b.key === 'listen' || b.key === 'read'"><div>
-                    <p x-show="!passageOf(plan.session.topicId).length" class="muted">Đề này chưa có bài nghe. Dán kết quả Gemini của ngày 1 thì bài sẽ hiện ở đây.</p>
-                    <div x-show="passageOf(plan.session.topicId).length">
-                        <div class="row"><button class="btn" x-show="readingIndex < 0" @click="playPassage(plan.session.topicId)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Nghe bài</button><button class="btn" x-show="readingIndex >= 0" @click="silence(); readingIndex = -1"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#square"></use></svg>Dừng</button>
-                            <button class="btn plain" x-show="b.key === 'listen'" @click="showText = !showText"><svg class="icon" aria-hidden="true"><use :href="'assets/icons.svg#' + (showText ? 'eye-off' : 'eye')"></use></svg><span x-text="showText ? 'Giấu chữ' : 'Hiện chữ'"></span></button></div>
-                        <p class="passage" lang="en" x-show="b.key === 'read' || showText"><template x-for="(sentence, k) in passageOf(plan.session.topicId)"><span :class="{ reading: k === readingIndex }" @click="playPassage(plan.session.topicId, k)" x-text="sentence + ' '"></span></template></p>
-                        <template x-if="b.key === 'listen' && plan.session.day === 2"><div>
-                            <template x-for="(h, k) in topicOf(plan.session.topicId).questions" :key="k">
-                            <div x-data="{ revealed: topicOf(plan.session.topicId).listenAnswers?.[k] != null }" class="listen-question">
-                                <p><b x-text="h.question"></b></p><button class="btn soft" x-show="!revealed" @click="revealed = true">Xem đáp án</button>
-                                <div x-show="revealed"><p x-text="h.answer"></p>
-                                    <div class="choices"><button :aria-pressed="topicOf(plan.session.topicId).listenAnswers?.[k] === true" @click="gradeListening(plan.session.topicId, k, true)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg>Mình đúng</button><button :aria-pressed="topicOf(plan.session.topicId).listenAnswers?.[k] === false" @click="gradeListening(plan.session.topicId, k, false)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg>Mình sai</button></div></div>
-                            </div></template></div>
-                        </template>
-                        <template x-if="b.key === 'read'"><div><template x-for="x in topicOf(plan.session.topicId).words"><button class="pair" @click="speakSentence(x.en)"><span><small x-text="x.vi"></small><b lang="en" x-text="x.en"></b><small lang="en" x-text="x.family"></small></span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#volume-2"></use></svg></button></template></div></template>
-                    </div></div>
-                </template>
-                <template x-if="b.key === 'grammar'"><button class="btn" @click="runStep('grammar')"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pencil-line"></use></svg>Luyện 4 câu</button></template>
-                <template x-if="b.key === 'reviewTopic'"><div><button class="btn" x-show="sentencesOf(plan.session.topicId).length" @click="runStep('reviewTopic')" x-text="'Ôn nhanh ' + sentencesOf(plan.session.topicId).length + ' câu'"></button><p class="muted" x-show="!sentencesOf(plan.session.topicId).length">Đề này chưa có câu nào.</p></div></template>
-                <button class="btn finish" x-show="['card', 'listen', 'read'].includes(b.key) && !isStepDone(b.key)" @click="markStepDone(b.key)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg>Xong bước này</button>
-            </div>
-            </template>
-        </li>
-        </template>
-    </ol>
     </template>
 
     <aside>
@@ -161,10 +94,10 @@
         <div class="section"><h3>Kiểm lại đề cũ, 2 phút</h3><p class="line"><span x-text="recheck.topicId + '. ' + topicOf(recheck.topicId).name"></span><b x-show="recheck.done" x-text="recheck.done?.stuckCount + ' chỗ bí'"></b><button class="btn" x-show="!recheck.done" @click="openSpeak(recheck.topicId, 'recheck')"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mic"></use></svg>Nói</button></p></div>
     </template>
     <template x-if="plan.extras?.length || plan.session?.day === 3">
-        <div class="section"><h3>Rảnh thì thêm</h3>
+        <details class="section"><summary>Còn thời gian thì học thêm<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg></summary>
             <template x-for="t in (plan.extras ?? []).filter((t) => t.name !== 'Gemini Live')" :key="t.name"><div>
                 <a class="link-row" x-show="t.link" :href="t.link" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use :href="'assets/icons.svg#' + (t.name.startsWith('Nghe') ? 'headphones' : 'book-open')"></use></svg><span x-text="t.name"></span></a><p class="link-row" x-show="!t.link"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#book-text"></use></svg><span x-text="t.name"></span></p></div></template>
-            <button class="link-row" x-show="plan.session?.day === 3" @click="copyLivePrompt(plan.session.topicId)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"></use></svg><span>Chép prompt hỏi đáp 5 phút với Gemini Live</span></button></div>
+            <button class="link-row" x-show="plan.session?.day === 3" @click="copyLivePrompt(plan.session.topicId)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"></use></svg><span>Chép lời nhắn để hỏi đáp 5 phút với Gemini Live</span></button></details>
     </template>
     </aside>
     </div>
@@ -174,12 +107,12 @@
 <!-- ==================== ĐỀ ==================== -->
 <template x-if="screen === 'topics'">
 <section>
-    <header class="page-head"><h1>15 đề</h1><p x-text="passedCount < 15 ? passedCount + ' đề đã đạt. Còn ' + (5 - passedCount % 5) + ' đề tới huy hiệu ' + (passedCount - passedCount % 5 + 5) + '.' : 'Đạt cả 15 đề.'"></p></header>
+    <header class="page-head"><h1>15 đề</h1><p x-text="'Đã đạt ' + passedCount + ' đề. Một đề đạt khi nói đủ giờ ở ngày 3 mà bí tối đa 1 chỗ.'"></p></header>
     <div class="poster-wall"><template x-for="d in allTopics" :key="d.id">
         <button class="poster tile" :class="[topicTone(d.id), d.status]" @click="openTopic(d.id)">
             <svg class="art" aria-hidden="true"><use :href="'assets/posters.svg#poster-' + d.id"></use></svg>
             <span class="stamp" x-show="d.status === 'passed'">Đạt</span>
-            <b x-text="d.name"></b><span class="status" x-text="STATUS_LABELS[d.status]"></span></button>
+            <b x-text="d.id + '. ' + d.name"></b><span class="status" x-text="STATUS_LABELS[d.status]"></span></button>
     </template></div>
 </section>
 </template>
@@ -218,8 +151,8 @@
         </div>
         <template x-if="quizDraft && quizDraft.lesson === openedLesson.id && !quizLocked"><div class="section">
             <h3 x-text="quizDraft.questions ? 'Bước 2: nhờ Gemini giải lại' : 'Bước 1: nhờ Gemini ra đề'"></h3>
-            <p x-text="quizDraft.questions ? 'Còn ' + quizDraft.questions.length + ' câu sau khi lọc. Dán prompt vào một đoạn chat mới để Gemini giải lại từ đầu.' : 'Dán prompt vào Gemini, rồi dán câu trả lời vào đây.'"></p>
-            <button class="btn soft" @click="quizDraft.questions ? copySolveQuiz() : copyMakeQuiz()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-copy"></use></svg>Chép prompt</button>
+            <p x-text="quizDraft.questions ? 'Còn ' + quizDraft.questions.length + ' câu sau khi lọc. Dán lời nhắn vào một đoạn chat mới để Gemini giải lại từ đầu.' : 'Dán lời nhắn vào Gemini, rồi dán câu trả lời vào đây.'"></p>
+            <button class="btn soft" @click="quizDraft.questions ? copySolveQuiz() : copyMakeQuiz()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-copy"></use></svg>Chép lời nhắn</button>
             <textarea rows="6" x-model="quizPaste" name="quiz-answer" placeholder="Câu trả lời của Gemini" aria-label="Câu trả lời của Gemini"></textarea>
             <p class="error" role="alert" x-show="quizError" x-text="quizError"></p>
             <div class="row"><button class="btn" @click="quizDraft.questions ? compareQuiz() : filterQuiz()" x-text="quizDraft.questions ? 'So và lưu' : 'Lọc câu'"></button><button class="btn plain" @click="setQuizDraft(null)">Huỷ</button></div>
@@ -231,8 +164,10 @@
 <!-- ==================== CÂU ==================== -->
 <template x-if="screen === 'sentences'">
 <section>
-    <header class="page-head"><h1 x-text="sentences.length ? sentences.length + ' câu của mình' : 'Câu của mình'"></h1></header>
-    <div class="poster tone1 empty" x-show="!sentences.length"><svg class="art" aria-hidden="true"><use href="assets/posters.svg#poster-1"></use></svg><h2>Chưa có câu nào</h2><p>Nói đề đầu tiên rồi dán kết quả Gemini, 4 câu đầu sẽ vào đây.</p><button class="btn" @click="goTo('home')">Về Hôm nay</button></div>
+    <header class="page-head"><h1>Câu đã lưu</h1></header>
+    <p class="muted" x-show="sentences.length">Câu Gemini sửa cho bạn và câu ngữ pháp đã luyện. Web tự nhắc ôn đúng ngày.</p>
+    <div class="row" x-show="sentences.length"><button class="btn" x-show="dueToday.length" @click="openReview(dueToday, true)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"></use></svg><span x-text="'Ôn ' + dueToday.length + ' câu hôm nay'"></span></button><button class="btn soft" x-show="hasVietVoice && handsFreeSentences.length" @click="startHandsFree()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#headphones"></use></svg>Nghe, không cần chạm máy</button></div>
+    <div class="poster tone1 empty" x-show="!sentences.length"><svg class="art" aria-hidden="true"><use href="assets/posters.svg#poster-1"></use></svg><h2>Chưa có câu nào</h2><p>Học xong buổi đầu thì các câu Gemini sửa cho bạn sẽ nằm ở đây.</p><button class="btn" @click="goTo('home')">Về Hôm nay</button></div>
     <label class="search" x-show="sentences.length"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><input type="search" name="search" placeholder="Tìm tiếng Việt hoặc tiếng Anh" x-model.debounce="query" aria-label="Tìm câu" /></label>
     <p x-show="sentences.length && !foundSentences.length">Không có câu nào khớp.</p>
     <div class="sentence-list"><template x-for="s in foundSentences" :key="s.id">
@@ -242,13 +177,13 @@
             <p class="en" lang="en"><template x-for="t in wordsOf(s.en)"><a :href="youglish(t.lookup)" target="_blank" rel="noopener" title="Nghe người thật nói từ này" x-text="t.word"></a></template></p>
             <p x-text="s.vi"></p>
             <footer><small x-text="SENTENCE_KINDS[s.kind] + '. ' + dueLabel(s) + (s.family ? '. ' + s.family : '')"></small>
-                <button class="assets/icon-btn" aria-label="Nghe" @click="speakSentence(s.en)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#volume-2"></use></svg></button><button class="assets/icon-btn" aria-label="Sửa" @click="editing = { id: s.id, vi: s.vi, en: s.en }"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pencil"></use></svg></button><button class="assets/icon-btn" :aria-label="s.hidden ? 'Hiện lại' : 'Ẩn'" @click="updateSentence(s, { hidden: !s.hidden })"><svg class="icon" aria-hidden="true"><use :href="'assets/icons.svg#' + (s.hidden ? 'eye' : 'eye-off')"></use></svg></button></footer>
+                <button class="icon-btn" aria-label="Nghe" @click="speakSentence(s.en)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#volume-2"></use></svg></button><button class="icon-btn" aria-label="Sửa" @click="editing = { id: s.id, vi: s.vi, en: s.en }"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pencil"></use></svg></button><button class="icon-btn" :aria-label="s.hidden ? 'Hiện lại' : 'Ẩn'" @click="updateSentence(s, { hidden: !s.hidden })"><svg class="icon" aria-hidden="true"><use :href="'assets/icons.svg#' + (s.hidden ? 'eye' : 'eye-off')"></use></svg></button></footer>
         </div></template>
         <template x-if="editing?.id === s.id"><form @submit.prevent="updateSentence(s, { vi: editing.vi.trim(), en: editing.en.trim() })">
             <label>Tiếng Anh <input name="en" x-model="editing.en" required /></label><label>Tiếng Việt <input name="vi" x-model="editing.vi" required /></label>
             <div class="row"><button class="btn">Lưu</button><button type="button" class="btn plain" @click="editing = null">Huỷ</button></div></form></template>
     </article></template></div>
-    <div class="section"><h3>Bản sao</h3><p>Mỗi tuần lưu một file vào Drive. File không kèm ghi âm.</p>
+    <div class="section"><h3>Sao lưu</h3><p>Dữ liệu chỉ nằm trên máy này. Mỗi tuần nên lưu một file vào Drive, file không kèm ghi âm.</p>
         <div class="row"><button class="btn" x-show="!backupFile" @click="prepareBackup()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg>Lưu bản sao</button><button class="btn" x-show="backupFile" @click="saveBackup()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#send"></use></svg>Chọn chỗ cất file</button>
             <label class="btn soft"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#upload"></use></svg>Mở bản sao<input type="file" name="backup" accept=".txt,.json,text/plain" @change="openBackup($event)" /></label></div></div>
 </section>
@@ -258,45 +193,102 @@
 <!-- ==================== LỚP PHỦ ==================== -->
 <template x-if="overlay">
 <div class="overlay" :class="[overlay, overlayTone]" role="dialog" aria-modal="true" x-init="$nextTick(() => $el.focus())" tabindex="-1">
-    <button class="assets/icon-btn close" aria-label="Đóng" x-show="!isRecording" @click="dismiss()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
+    <button class="icon-btn close" aria-label="Đóng" x-show="!isRecording" @click="dismiss()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
+    <template x-if="inSession && overlay !== 'finished'"><div class="progress">
+        <div class="segments" aria-hidden="true"><template x-for="b in steps" :key="b.key"><i :class="{ done: isStepDone(b.key), now: b.key === stepKey }"></i></template></div>
+        <p><span x-text="'Bước ' + stepNumber + ' trên ' + steps.length"></span><button x-show="canSkip" @click="finishStep()">Bỏ qua</button></p>
+    </div></template>
+
+    <template x-if="overlay === 'step'"><div class="narrow step-page">
+        <h2 x-text="stepKey === 'send' ? 'Gemini sửa cho bạn' : stepKey === 'speak' ? 'Bài nói hôm nay' : currentStep?.name"></h2>
+        <p x-show="!['send', 'speak'].includes(stepKey)" x-text="currentStep?.hint"></p>
+        <div class="step-content">
+            <template x-if="stepKey === 'review' || stepKey === 'reviewTopic'"><p class="notice">Hiện chưa có câu nào để ôn.</p></template>
+            <template x-if="stepKey === 'card'"><div x-html="template('card-template')" x-data="{ t: cardOf(plan.session.topicId) }"></div></template>
+            <template x-if="stepKey === 'speak' && todayTake"><div>
+                <p x-text="'Đã nói ' + clock(todayTake.seconds) + (todayTake.stuckCount != null ? ', bí ' + todayTake.stuckCount + ' chỗ.' : '.')"></p>
+                <div class="row"><button class="btn soft" @click="playTake(plan.session.topicId, false)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Nghe lại</button><button class="btn plain" @click="discardTake(todayTake)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trash-2"></use></svg>Xoá để nói lại</button></div></div></template>
+            <template x-if="stepKey === 'send' && savedTake"><div>
+                <p x-text="savedTake.stuckCount ? 'Bạn bí ' + savedTake.stuckCount + ' chỗ. Xem kỹ các câu dưới đây, bấm vào câu để nghe.' : 'Bạn không bí chỗ nào.'"></p>
+                <h3 x-show="savedTake.mistakes?.length">Lỗi ngữ pháp</h3>
+                <template x-for="l in savedTake.mistakes"><div class="correction" lang="en"><s x-text="l.wrong"></s><b x-text="l.right"></b><small lang="vi" x-text="l.vi"></small></div></template>
+                <h3 x-show="savedTake.sentences?.length">Câu bạn đã bí</h3>
+                <template x-for="x in savedTake.sentences"><button class="pair" @click="speakSentence(x.en)"><span><small x-text="x.vi"></small><b lang="en" x-text="x.en"></b></span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#volume-2"></use></svg></button></template>
+                <button class="btn plain" @click="openSend(savedTake)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-paste"></use></svg>Dán lại câu trả lời khác</button></div></template>
+            <template x-if="stepKey === 'listen' || stepKey === 'read'"><div>
+                <p x-show="!passageOf(plan.session.topicId).length" class="notice">Chưa có bài mẫu. Bài này do Gemini viết ở ngày 1, khi bạn dán câu trả lời của Gemini vào.</p>
+                <div x-show="passageOf(plan.session.topicId).length">
+                    <div class="row"><button class="btn" x-show="readingIndex < 0" @click="playPassage(plan.session.topicId)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Nghe bài</button><button class="btn" x-show="readingIndex >= 0" @click="silence(); readingIndex = -1"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#square"></use></svg>Dừng</button>
+                        <button class="btn plain" x-show="stepKey === 'listen'" @click="showText = !showText"><svg class="icon" aria-hidden="true"><use :href="'assets/icons.svg#' + (showText ? 'eye-off' : 'eye')"></use></svg><span x-text="showText ? 'Giấu chữ' : 'Hiện chữ'"></span></button></div>
+                    <p class="passage" lang="en" x-show="stepKey === 'read' || showText"><template x-for="(sentence, k) in passageOf(plan.session.topicId)"><span :class="{ reading: k === readingIndex }" @click="playPassage(plan.session.topicId, k)" x-text="sentence + ' '"></span></template></p>
+                    <template x-if="stepKey === 'listen' && plan.session.day === 2"><div>
+                        <template x-for="(h, k) in topicOf(plan.session.topicId).questions" :key="k">
+                        <div x-data="{ revealed: topicOf(plan.session.topicId).listenAnswers?.[k] != null }" class="listen-question">
+                            <h3 x-text="'Câu hỏi ' + (k + 1)"></h3><p lang="en" x-text="h.question"></p><button class="btn soft" x-show="!revealed" @click="revealed = true">Xem đáp án</button>
+                            <div x-show="revealed"><p><b lang="en" x-text="h.answer"></b></p><p class="muted">Bạn trả lời đúng không?</p>
+                                <div class="choices"><button :aria-pressed="topicOf(plan.session.topicId).listenAnswers?.[k] === true" @click="gradeListening(plan.session.topicId, k, true)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg>Đúng</button><button :aria-pressed="topicOf(plan.session.topicId).listenAnswers?.[k] === false" @click="gradeListening(plan.session.topicId, k, false)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg>Sai</button></div></div>
+                        </div></template></div></template>
+                    <template x-if="stepKey === 'read'"><div><h3>4 từ mới</h3><template x-for="x in topicOf(plan.session.topicId).words"><button class="pair" @click="speakSentence(x.en)"><span><small x-text="x.vi"></small><b lang="en" x-text="x.en"></b><small lang="en" x-text="x.family"></small></span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#volume-2"></use></svg></button></template></div></template>
+                </div></div></template>
+        </div>
+        <div class="step-foot"><button class="btn large" @click="inSession ? finishStep() : close()" x-text="inSession ? 'Tiếp tục' : 'Xong'"></button></div>
+    </div></template>
+
+    <template x-if="overlay === 'finished'"><div class="stage">
+        <svg class="art" aria-hidden="true"><use :href="'assets/posters.svg#poster-' + plan.session.topicId"></use></svg>
+        <div><h2>Xong buổi hôm nay</h2>
+            <p x-show="todayTake" x-text="'Bạn đã nói ' + clock(todayTake?.seconds ?? 0) + (todayTake?.stuckCount != null ? ', bí ' + todayTake.stuckCount + ' chỗ.' : '. Bài này chưa được Gemini sửa.') + (plan.session.day > 1 && progressOf(plan.session.topicId).first != null ? ' Ngày đầu bí ' + progressOf(plan.session.topicId).first + ' chỗ.' : '')"></p>
+            <p x-show="justPassed" x-text="'Đã đạt đề ' + justPassed?.id + '. Nghe thử hai bản để thấy mình khác ngày đầu.'"></p>
+            <div class="row" x-show="justPassed"><button class="btn soft" @click="playTake(justPassed.id, true)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Ngày đầu</button><button class="btn soft" @click="playTake(justPassed.id, false)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Hôm nay</button></div>
+            <p x-show="upcomingSession" x-text="'Buổi sau: ' + topicOf(upcomingSession?.topicId ?? 1).name + ', ngày ' + upcomingSession?.day + '.'"></p></div>
+        <div class="actions"><button class="btn large" @click="close()">Về màn hình Hôm nay</button></div>
+    </div></template>
 
     <template x-if="overlay === 'speak'"><div class="stage" :class="{ 'in-progress': recording.active || recording.seconds }">
         <div><h2 x-text="topicOf(recording.topicId).name"></h2>
-            <p x-text="(!recording.persist ? 'Nói lại, lần này không lưu. ' : '') + (recording.kind === 1 ? 'Bí thì chen tiếng Việt, đừng dừng.' : 'Không nhìn gì. Nói cho hết giờ.')"></p></div>
-        <svg class="art" x-show="!recording.active && !recording.seconds" aria-hidden="true"><use :href="'assets/posters.svg#poster-' + recording.topicId"></use></svg>
+            <p x-text="!recording.persist ? 'Nói lại đề này bằng các câu vừa sửa. Chỉ để luyện, không lưu.' : recording.kind === 1 ? 'Nói tiếng Anh về đề này. Quên từ nào thì nói từ đó bằng tiếng Việt, đừng dừng lại.' : recording.kind === 3 ? 'Nói cho hết giờ, không nhìn bài. Cố bí ít hơn ngày đầu.' : 'Nói lại đề này, không nhìn bài. Mỗi lần quên từ thì bấm nút Bí.'"></p>
+            <ul class="say-again" lang="en" x-show="!recording.persist && !recording.active"><template x-for="x in todayTake?.sentences ?? []"><li x-text="x.en"></li></template></ul></div>
+        <svg class="art" x-show="!recording.active && !recording.seconds && (recording.persist || !todayTake?.sentences?.length)" aria-hidden="true"><use :href="'assets/posters.svg#poster-' + recording.topicId"></use></svg>
         <div><p class="clock" x-text="clock(recording.maxSeconds - recording.seconds)"></p>
             <div class="wave" aria-hidden="true" x-show="recording.active || recording.seconds"><template x-for="(m, i) in recording.bars" :key="i"><i :class="{ stuck: m.stuck }" :style="`height:${m.height}%`"></i></template></div>
             <p class="error" role="alert" x-show="recording.error" x-text="recording.error"></p></div>
         <div class="actions">
-            <button class="btn large" x-show="!recording.active" @click="startRecording()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mic"></use></svg>Bắt đầu</button>
-            <button class="stuck" x-show="recording.active && recording.persist && (recording.kind === 2 || recording.kind === 'recheck')" @click="markStuck()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hand"></use></svg><span x-text="recording.stuckCount ? 'Bí ' + recording.stuckCount + ' chỗ' : 'Bấm khi bí'"></span></button>
-            <button class="btn large soft" x-show="recording.active" @click="stopRecording()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#square"></use></svg>Dừng</button></div>
+            <button class="btn large" x-show="!recording.active" @click="startRecording()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mic"></use></svg>Bấm để nói</button>
+            <button class="stuck" x-show="recording.active && recording.persist && (recording.kind === 2 || recording.kind === 'recheck')" @click="markStuck()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hand"></use></svg><span x-text="recording.stuckCount ? 'Bí ' + recording.stuckCount + ' chỗ' : 'Bí, bấm vào đây'"></span></button>
+            <button class="btn large soft" x-show="recording.active" @click="stopRecording()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#square"></use></svg>Nói xong</button></div>
     </div></template>
 
     <template x-if="overlay === 'topic'"><div class="stage">
         <svg class="art" aria-hidden="true"><use :href="'assets/posters.svg#poster-' + openTopicId"></use></svg>
         <template x-for="d in [allTopics[openTopicId - 1]]" :key="d.id + d.name"><div>
             <h2 x-text="d.name"></h2><p x-text="'Đề ' + d.id + '. ' + STATUS_LABELS[d.status] + '. Ngữ pháp: ' + cardOf(d.id).name + '.'"></p>
-            <template x-for="t in stripsOf(d.id)" :key="t.label"><div class="strip-row"><span x-text="t.label"></span><div class="strip" :style="`--spoken:${t.spoken}%`"><template x-for="m in t.segments"><i :style="`left:${m[0]}%;width:${m[1]}%`"></i></template></div><b x-text="t.stuckCount + ' bí'"></b></div></template>
-            <div class="row" x-show="d.status !== 'new'"><button class="btn large" @click="playTake(d.id, true)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Bản đầu</button><button class="btn large soft" @click="playTake(d.id, false)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Bản mới nhất</button></div>
+            <ol class="history"><template x-for="t in historyOf(d.id)" :key="t.id"><li><b x-text="t.label"></b><span x-text="t.date"></span><span x-text="'nói ' + t.length"></span><span x-text="t.stuck"></span></li></template></ol>
+            <div class="row" x-show="d.status !== 'new'"><button class="btn large" @click="playTake(d.id, true)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Nghe lần đầu</button><button class="btn large soft" @click="playTake(d.id, false)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Nghe lần mới nhất</button></div>
             <label x-show="d.status === 'new'">Không có chuyện để kể thì đổi đề, ngữ pháp giữ nguyên.
                 <select name="spare-topic" @change="swapTopic(d.id, $event.target.value)"><option value="">Đề gốc</option><template x-for="x in SPARE_TOPICS"><option :value="x[0]" :selected="x[0] === d.name" x-text="x[0]"></option></template></select></label>
         </div></template>
     </div></template>
 
     <template x-if="overlay === 'send'"><div class="narrow">
-        <h2>Nhờ Gemini nghe</h2>
-        <ol class="numbered">
-            <li><h3>Gửi bản ghi</h3><p>Chọn app Gemini, dán prompt đã chép sẵn rồi gửi.</p>
-                <p class="error" x-show="!feedback.hasFile">Máy này không có file ghi âm của lần nói này. Dùng cách tự gõ chỗ bí ở dưới.</p>
-                <div class="row"><button class="btn" x-show="feedback.hasFile" @click="sendToGemini()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#send"></use></svg>Gửi Gemini</button><button class="btn soft" @click="copyPrompt(feedbackPrompt())"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-copy"></use></svg>Chép prompt</button></div></li>
-            <li><h3>Dán câu trả lời</h3><p x-text="'Chép cả câu trả lời của Gemini.' + (feedback.take.kind === 1 ? ' Đừng đọc trước phần BAI.' : '')"></p>
-                <button class="btn" @click="pasteFeedback()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-paste"></use></svg>Dán kết quả</button>
-                <p class="error" role="alert" x-show="feedback.error" x-text="feedback.error"></p>
-                <textarea rows="6" x-model="feedback.text" name="feedback" placeholder="Hoặc dán vào ô này" aria-label="Câu trả lời của Gemini"></textarea>
-                <button class="btn" x-show="feedback.text" @click="saveFeedback()">Lưu kết quả</button></li></ol>
+        <div x-show="feedback.phase === 1">
+            <h2>Nhờ Gemini sửa bài nói</h2><p>Web đã soạn sẵn lời nhắn cho Gemini. Bạn làm 3 việc:</p>
+            <ol class="numbered">
+                <li><h3 x-text="feedback.canShare ? 'Bấm nút dưới, chọn app Gemini' : 'Bấm nút dưới để tải bản ghi về máy'"></h3></li>
+                <li><h3 x-text="feedback.canShare ? 'Dán lời nhắn vào Gemini rồi gửi' : 'Mở Gemini, gắn file đó, dán lời nhắn rồi gửi'"></h3><p>Lời nhắn được chép sẵn khi bạn bấm nút.</p></li>
+                <li><h3>Chép câu trả lời, quay lại đây</h3></li></ol>
+            <p class="error" x-show="!feedback.hasFile">Máy này không có bản ghi của lần nói này. Dùng cách tự gõ ở dưới.</p>
+            <button class="btn large wide" x-show="feedback.hasFile" @click="sendToGemini()"><svg class="icon" aria-hidden="true"><use :href="'assets/icons.svg#' + (feedback.canShare ? 'send' : 'download')"></use></svg><span x-text="feedback.canShare ? 'Gửi cho Gemini' : 'Tải bản ghi và chép lời nhắn'"></span></button>
+            <button class="btn plain wide" @click="feedback.phase = 2">Tôi đã có câu trả lời</button></div>
+        <div x-show="feedback.phase === 2">
+            <h2>Dán câu trả lời của Gemini</h2><p x-text="'Trong Gemini, chép cả câu trả lời rồi quay lại đây bấm nút dưới.' + (feedback.take.kind === 1 ? ' Đừng đọc trước phần BAI, mai bạn sẽ nghe bài đó.' : '')"></p>
+            <a class="link-row" x-show="!feedback.canShare" href="https://gemini.google.com/app" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external-link"></use></svg><span>Mở Gemini</span></a>
+            <button class="btn large wide" @click="pasteFeedback()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-paste"></use></svg>Dán câu trả lời</button>
+            <p class="error" role="alert" x-show="feedback.error" x-text="feedback.error"></p>
+            <textarea rows="5" x-model="feedback.text" name="feedback" placeholder="Hoặc tự dán vào ô này" aria-label="Câu trả lời của Gemini"></textarea>
+            <button class="btn" x-show="feedback.text" @click="saveFeedback()">Lưu</button>
+            <div class="row"><button class="btn plain" @click="feedback.phase = 1"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left"></use></svg>Gửi lại bản ghi</button><button class="btn plain" @click="copyPrompt(feedbackPrompt())"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-copy"></use></svg>Chép lại lời nhắn</button></div></div>
         <details><summary>Gemini không nghe được file<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg></summary><p>Gõ các ý chưa nói được bằng tiếng Việt, mỗi dòng một ý. Gemini sẽ viết câu tiếng Anh.</p>
-            <textarea rows="4" x-model="feedback.ideas" name="stuck-ideas" aria-label="Các chỗ bí"></textarea><button class="btn soft" @click="copyTypedPrompt()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-copy"></use></svg>Chép prompt không cần file</button></details>
+            <textarea rows="4" x-model="feedback.ideas" name="stuck-ideas" aria-label="Các chỗ bí"></textarea><button class="btn soft" @click="copyTypedPrompt(); if (feedback.ideas.trim()) feedback.phase = 2"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-copy"></use></svg>Chép lời nhắn không cần file</button></details>
     </div></template>
 
     <template x-if="overlay === 'review'"><div class="stage">
@@ -310,11 +302,11 @@
                 <button class="btn plain" @click="speakSentence(reviewCard.en)"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#volume-2"></use></svg>Nghe</button></div>
             <p class="error" role="alert" x-show="review.error" x-text="review.error"></p></div></template>
         <template x-if="reviewCard"><div class="actions">
-            <button class="btn large soft" x-show="!review.flipped && canListen" :disabled="review.listening" @click="trySpeaking()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#ear"></use></svg><span x-text="review.listening ? 'Đang nghe' : 'Nói thử'"></span></button><button class="btn large" x-show="!review.flipped" @click="review.flipped = true; speakSentence(reviewCard.en)">Lật đáp án</button>
-            <button class="btn large soft" x-show="review.flipped && review.graded" @click="gradeCard(false)">Chưa</button><button class="btn large" x-show="review.flipped && review.graded" @click="gradeCard(true)">Bật ra ngay</button>
+            <button class="btn large soft" x-show="!review.flipped && canListen" :disabled="review.listening" @click="trySpeaking()"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#ear"></use></svg><span x-text="review.listening ? 'Đang nghe' : 'Nói thử'"></span></button><button class="btn large" x-show="!review.flipped" @click="review.flipped = true; speakSentence(reviewCard.en)">Xem đáp án</button>
+            <button class="btn large soft" x-show="review.flipped && review.graded" @click="gradeCard(false)">Chưa nói được</button><button class="btn large" x-show="review.flipped && review.graded" @click="gradeCard(true)">Nói được</button>
             <button class="btn large" x-show="review.flipped && !review.graded" @click="review.i++; review.flipped = false; review.heard = null">Câu kế</button></div></template>
         <template x-if="!reviewCard"><svg class="art" aria-hidden="true"><use href="assets/posters.svg#poster-5"></use></svg></template>
-        <template x-if="!reviewCard"><div class="card"><h2 x-text="'Xong ' + review.cards.length + ' câu'"></h2><button class="btn large" @click="close()">Quay lại</button></div></template>
+        <template x-if="!reviewCard"><div class="card"><h2 x-text="'Xong ' + review.cards.length + ' câu'"></h2><button class="btn large" @click="inSession ? finishStep(review.step) : close()" x-text="inSession ? 'Tiếp tục' : 'Xong'"></button></div></template>
     </div></template>
 
     <template x-if="overlay === 'handsFree'"><div class="stage">

@@ -30,14 +30,11 @@ Alpine.data('app', () => ({
     // ---------- Dữ liệu ----------
     topics: [], takes: [], sentences: [], questions: [],
     screen: 'home', today: core.localToday(), ready: false, toast: '', choice: null,
-    openStep: undefined, stepsDone: {}, overlay: null, // overlay: speak, review, send, calendar, handsFree, topic
+    overlay: null, // overlay: speak, review, send, step, finished, calendar, handsFree, topic
+    stepsDone: {}, inSession: false, stepKey: null, // stepKey: bước đang mở trong buổi học
     CORE_RULES, WORD_TYPES, LESSON_GROUPS, SPARE_TOPICS, canListen: voice.canListen, hasVietVoice: voice.hasVietVoice(),
 
-    SCREENS: [['home', 'Hôm nay', 'house'], ['topics', 'Đề', 'target'], ['grammar', 'Ngữ pháp', 'book-open'], ['sentences', 'Câu', 'library']],
-    STEP_ICONS: {
-        review: 'layers', card: 'book-open', speak: 'mic', send: 'send', speakAgain: 'repeat',
-        listen: 'headphones', read: 'book-text', grammar: 'pencil-line', reviewTopic: 'layers',
-    },
+    SCREENS: [['home', 'Hôm nay', 'house'], ['topics', '15 đề', 'target'], ['grammar', 'Ngữ pháp', 'book-open'], ['sentences', 'Câu đã lưu', 'library']],
     CALENDAR_LEGEND: { done: 'Đã học', upcoming: 'Sắp tới', rest: 'Nghỉ', missed: 'Lỡ' },
 
     async init() {
@@ -82,6 +79,8 @@ Alpine.data('app', () => ({
         voice.silence()
         if (this.overlay === 'review' && this.review.step && !this.reviewCard) this.markStepDone(this.review.step)
         this.overlay = null
+        this.inSession = false
+        this.readingIndex = -1
         this.today = core.localToday()
     },
 
@@ -93,15 +92,27 @@ Alpine.data('app', () => ({
         return core.todayPlan(schedule, this.spokenTakes, this.today, this.choice)
     },
     get steps() {
+        if (!this.plan.session) return []
         const { topicId, day } = this.plan.session
-        return schedule.steps[day].map((name, i) => ({
-            key: STEP_KEYS[day][i],
-            name: name.replace(/, [^,]*phút$/, ''),
-            minutes: (day === 3 && topicId < 6 ? name.replace('2 phút', '1 phút') : name).match(/[^,]*phút$/)?.[0].trim(),
-        }))
+        const talk = core.targetSeconds(topicId, day) / 60
+        const info = {
+            review: ['Ôn câu cũ', 'Nhìn tiếng Việt, tự nói tiếng Anh, rồi lật xem đáp án.'],
+            card: ['Xem ngữ pháp', 'Đọc một lượt để lát nữa dùng khi nói.'],
+            speak: [`Nói ${talk} phút`, { 1: 'Quên từ nào thì nói từ đó bằng tiếng Việt, đừng dừng lại.', 2: 'Nói lại đề này, không nhìn bài. Quên từ thì bấm nút Bí.', 3: 'Nói hết giờ, không nhìn bài. Cố bí ít hơn ngày đầu.' }[day]],
+            send: ['Nhờ Gemini sửa', 'Gửi bản ghi cho Gemini rồi dán câu trả lời về đây.'],
+            speakAgain: ['Nói lại', 'Nói lại đề này bằng các câu vừa sửa. Chỉ để luyện, không lưu.'],
+            listen: ['Nghe bài mẫu', day === 2 ? 'Nghe trước khi xem chữ, rồi trả lời 2 câu hỏi.' : 'Nghe và nói theo từng câu.'],
+            read: ['Đọc bài mẫu', 'Đọc to cả bài. Bấm vào câu nào thì nghe câu đó.'],
+            grammar: ['Luyện 4 câu ngữ pháp', 'Nhìn tiếng Việt, tự nói tiếng Anh, rồi lật xem đáp án.'],
+            reviewTopic: ['Ôn câu của đề', 'Xem lại các câu đã sửa trước khi nói lần cuối.'],
+        }
+        return schedule.steps[day].map((name, i) => {
+            const key = STEP_KEYS[day][i]
+            return { key, name: info[key][0], hint: info[key][1], minutes: key === 'speak' ? talk : Number(name.match(/(\d+) phút$/)[1]) }
+        })
     },
     get todayTake() {
-        const { topicId, day } = this.plan.session
+        const { topicId, day } = this.plan.session ?? {}
         return this.spokenTakes.filter((t) => t.date === this.today && t.topicId === topicId && t.kind === day).at(-1)
     },
     isStepDone(step) {
@@ -109,45 +120,69 @@ Alpine.data('app', () => ({
         if (step === 'review') return !this.dueToday.length
         if (step === 'speak') return !!this.todayTake
         if (step === 'send') return this.todayTake?.stuckCount != null
-        if (step === 'listen') return this.plan.session.day === 2 && this.topicOf(this.plan.session.topicId).listenAnswers?.length === 2
+        if (step === 'listen') return this.plan.session?.day === 2 && this.topicOf(this.plan.session.topicId).listenAnswers?.length === 2
         return false
     },
     // Bước nào đã xong chỉ cần nhớ trong ngày, nên để ở localStorage, không vào bản sao.
     get stepsKey() {
-        return [this.today, this.plan.session.topicId, this.plan.session.day].join(' ')
+        return [this.today, this.plan.session?.topicId, this.plan.session?.day].join(' ')
     },
     /** Bước nên làm tiếp, null là đã xong cả buổi. */
     get nextStep() {
         return this.steps[core.nextStepIndex(this.steps.map((b) => this.isStepDone(b.key)))] ?? null
     },
-    /** Bước đang mở. openStep là undefined thì tự mở bước kế, null là người dùng đã gập lại. */
-    get shownStep() {
-        return this.openStep === undefined ? this.nextStep?.key : this.openStep
-    },
     markStepDone(step) {
         const keys = this.stepsDone.key === this.stepsKey ? this.stepsDone.keys : []
         this.stepsDone = { key: this.stepsKey, keys: [...new Set([...keys, step])] }
         local.set('stepsDone', this.stepsDone)
-        this.openStep = undefined
     },
-    get nextStepLabel() {
-        return {
-            review: `Ôn ${this.dueToday.length} câu`, card: 'Đọc thẻ ngữ pháp', speak: 'Bắt đầu nói', send: 'Gửi Gemini', speakAgain: 'Nói lại',
-            listen: 'Nghe bài', read: 'Đọc bài', grammar: 'Luyện 4 câu', reviewTopic: 'Ôn câu của đề',
-        }[this.nextStep?.key]
+
+    // Buổi học: mỗi bước là một lớp phủ, xong bước này thì tự mở bước sau.
+    get minutesLeft() {
+        return this.steps.reduce((s, b) => s + (this.isStepDone(b.key) ? 0 : b.minutes), 0)
     },
-    /** Bước có lớp phủ riêng thì mở luôn, bước để đọc và nghe thì cuộn tới chỗ của nó. */
+    get currentStep() {
+        return this.steps.find((b) => b.key === this.stepKey)
+    },
+    get stepNumber() {
+        return this.steps.findIndex((b) => b.key === this.stepKey) + 1
+    },
+    get canSkip() {
+        return this.stepKey !== 'speak' && !this.isRecording && !this.isStepDone(this.stepKey)
+    },
+    startSession(step = this.nextStep?.key) {
+        this.inSession = true
+        this.runStep(step)
+    },
     runStep(step) {
         const { topicId, day } = this.plan.session
         const sentences = this.sentencesOf(topicId)
-        if (step === 'review' && this.dueToday.length) return this.openReview(this.dueToday, true, step)
-        if (step === 'speak') return this.openSpeak(topicId, day)
-        if (step === 'send' && this.todayTake) return this.openSend(this.todayTake)
-        if (step === 'speakAgain') return this.openSpeak(topicId, day, false)
-        if (step === 'grammar') return this.openGrammarDrill(topicId, step)
-        if (step === 'reviewTopic' && sentences.length) return this.openReview(sentences, false, step)
-        this.openStep = step
-        this.$nextTick(() => document.querySelector('.step-body')?.closest('li').scrollIntoView({ behavior: 'smooth' }))
+        if (step === 'send' && !this.todayTake) step = 'speak'
+        voice.silence()
+        this.stepKey = step
+        this.readingIndex = -1
+        this.showText = false
+        if (step === 'review' && this.dueToday.length) this.openReview(this.dueToday, true, step)
+        else if (step === 'speak' && !this.todayTake) this.openSpeak(topicId, day)
+        else if (step === 'send' && this.todayTake.stuckCount == null) this.openSend(this.todayTake)
+        else if (step === 'speakAgain') this.openSpeak(topicId, day, false)
+        else if (step === 'grammar') this.openGrammarDrill(topicId, step)
+        else if (step === 'reviewTopic' && sentences.length) this.openReview(sentences, false, step)
+        else this.overlay = 'step'
+        this.$nextTick(() => document.querySelector('.overlay')?.scrollTo(0, 0))
+    },
+    finishStep(step = this.stepKey) {
+        this.markStepDone(step)
+        this.goToNextStep()
+    },
+    goToNextStep() {
+        voice.silence()
+        if (this.nextStep) return this.runStep(this.nextStep.key)
+        this.overlay = 'finished'
+    },
+    /** Buổi sẽ học lần sau, để màn hình cuối buổi nói trước. */
+    get upcomingSession() {
+        return core.remainingSessions(schedule, this.spokenTakes)[0] ?? null
     },
     /** Lần nói ngày 1 hoặc 3 gần nhất chưa dán kết quả, không tính buổi đang mở. */
     get awaitingFeedback() {
@@ -196,8 +231,7 @@ Alpine.data('app', () => ({
     studyNow(what = true) {
         this.choice = what
         local.set('choice', { date: this.today, what })
-        this.openStep = undefined
-        scrollTo(0, 0)
+        if (this.plan.kind === 'session') this.startSession()
     },
     calendarDays: [],
     openCalendar() {
@@ -219,12 +253,16 @@ Alpine.data('app', () => ({
         return this.reviewCard?.topicId ?? this.plan.session?.topicId ?? 1
     },
     get overlayTone() {
-        const pick = { speak: () => this.recording.topicId, review: () => (this.reviewCard ? this.reviewTopicId : 5), handsFree: () => this.handsFree.items[this.handsFree.i].topicId, topic: () => this.openTopicId }[this.overlay]
+        if (this.overlay === 'step' || this.overlay === 'send') return this.inSession ? this.todayTone : ''
+        const pick = {
+            speak: () => this.recording.topicId, review: () => (this.reviewCard ? this.reviewTopicId : 5), finished: () => this.plan.session.topicId,
+            handsFree: () => this.handsFree.items[this.handsFree.i].topicId, topic: () => this.openTopicId,
+        }[this.overlay]
         return pick ? 'poster ' + this.topicTone(pick()) : ''
     },
     /** Thanh trạng thái của điện thoại lấy đúng màu đang phủ mép trên màn hình. */
     tintStatusBar() {
-        const tone = this.overlayTone.replace('poster ', '') || (!this.overlay && this.ready && (this.screen === 'home' ? this.todayTone : this.openedLesson ? this.lessonTone(this.openedLesson.id) : ''))
+        const tone = (this.overlayTone.startsWith('poster ') && this.overlayTone.slice(7)) || (!this.overlay && this.ready && (this.screen === 'home' ? this.todayTone : this.openedLesson ? this.lessonTone(this.openedLesson.id) : ''))
         const base = ['#ffffff', '#10143a']
         document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => (m.content = tone ? TONE_COLORS[tone.at(-1)] : base[i]))
     },
@@ -248,14 +286,12 @@ Alpine.data('app', () => ({
     get passedCount() {
         return this.allTopics.filter((d) => d.status === 'passed').length
     },
-    /** Dải nói của lần đầu và lần mới nhất, để đặt cạnh nhau mà so. */
-    stripsOf(topicId) {
-        const graded = this.spokenTakes.filter((t) => t.topicId === topicId && t.stuckCount != null)
-        const first = graded.find((t) => t.kind === 1)
-        const latest = graded.at(-1)
-        return [first && ['Ngày đầu', first], latest && latest !== first && ['Mới nhất', latest]]
-            .filter(Boolean)
-            .map(([name, t]) => ({ label: name, stuckCount: t.stuckCount, spoken: Math.min(100, (t.seconds / core.targetSeconds(t.topicId, t.kind)) * 100), segments: core.speechSegments(t) }))
+    /** Các lần nói của một đề, để thấy số chỗ bí giảm dần. */
+    historyOf(topicId) {
+        return this.spokenTakes.filter((t) => t.topicId === topicId).map((t) => ({
+            id: t.id, label: t.kind === 'recheck' ? 'Kiểm lại' : 'Ngày ' + t.kind, date: this.shortDate(t.date), length: this.clock(t.seconds),
+            stuck: t.stuckCount == null ? 'chưa sửa' : `bí ${t.stuckCount} chỗ`,
+        }))
     },
     STATUS_LABELS: { new: 'Chưa luyện', practicing: 'Đang luyện', passed: 'Đạt', retry: 'Cần quay lại' },
     async swapTopic(id, name) {
@@ -316,9 +352,10 @@ Alpine.data('app', () => ({
         this.recording.active = false
         if (persist && seconds < 5) return (this.recording.error = 'Mới nói chưa tới 5 giây nên không lưu. Thử lại nhé.')
         const t = persist && (await this.saveTake({ blob, seconds, topicId, kind, stuckCount, stuckAt: [...stuckAt], date: this.today }))
+        if (!persist) return this.finishStep('speakAgain')
+        if (this.inSession) return this.goToNextStep()
         this.overlay = null
-        if (!persist && this.plan.session) this.markStepDone('speakAgain')
-        if (t && t.stuckCount == null) this.openSend(t)
+        if (t.stuckCount == null) this.openSend(t)
     },
     async saveTake({ blob, seconds, topicId, kind, stuckCount, stuckAt, date }) {
         const selfCounted = kind === 2 || kind === 'recheck'
@@ -335,7 +372,6 @@ Alpine.data('app', () => ({
         // Mỗi đề chỉ giữ bản đầu và bản cuối.
         for (const old of this.spokenTakes.filter((x) => x.topicId === topicId).slice(1, -1)) await store.deleteAudio(old.id)
         if (kind === 2) await this.addSentences(topicId)
-        this.openStep = undefined
         if (kind === 'recheck') this.celebrateIfPassed(topicId)
         return t
     },
@@ -348,17 +384,20 @@ Alpine.data('app', () => ({
         if (!(await this.ask('Bỏ lần nói này?', 'Bản ghi bị xoá và buổi học tính là chưa nói.', 'Bỏ lần nói'))) return
         await this.save({ takes: [{ ...t, discarded: true }] })
         await store.deleteAudio(t.id)
+        if (this.inSession) this.runStep('speak')
     },
 
     // ---------- Gemini ----------
     feedback: null,
     async openSend(t) {
-        this.feedback = { take: t, text: '', error: '', typing: false, ideas: '', hasFile: false, copied: false }
+        this.feedback = { take: t, text: '', error: '', typing: false, ideas: '', hasFile: false, canShare: false, phase: 1, saved: null }
         this.overlay = 'send'
         // Chuẩn bị file từ trước: trình duyệt chỉ cho chia sẻ ngay lúc bấm.
         const audio = await store.getAudio(t.id)
         shareFile = audio && audioFile(audio.blob, `topic-${t.topicId}-day-${t.kind}`)
         this.feedback.hasFile = !!shareFile
+        // Bảng chia sẻ của máy tính không có Gemini, nên chỉ dùng trên điện thoại.
+        this.feedback.canShare = !!shareFile && matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [shareFile] })
     },
     feedbackPrompt(typed) {
         const { topicId, kind } = this.feedback.take
@@ -367,13 +406,13 @@ Alpine.data('app', () => ({
     async sendToGemini() {
         // Không await trước share(), nếu không trình duyệt coi như không còn trong lần bấm.
         const copied = copyText(this.feedbackPrompt())
-        const outcome = await store.share(shareFile)
-        this.feedback.copied = await copied
-        if (!this.feedback.copied) return this.notify('Chưa chép được prompt. Bấm Chép prompt.')
-        this.notify(outcome === 'downloaded' ? 'Đã tải file và chép prompt. Gắn file vào Gemini rồi dán.' : 'Đã chép prompt. Dán vào Gemini rồi gửi.')
+        const outcome = this.feedback.canShare ? await store.share(shareFile) : store.download(shareFile)
+        if (outcome === 'cancelled') return
+        this.feedback.phase = 2
+        this.notify((await copied) ? 'Đã chép lời nhắn. Dán vào Gemini rồi gửi.' : 'Chưa chép được lời nhắn. Bấm Chép lại lời nhắn.')
     },
     async copyPrompt(text) {
-        this.notify((await copyText(text)) ? 'Đã chép prompt.' : 'Trình duyệt không cho chép.')
+        this.notify((await copyText(text)) ? 'Đã chép lời nhắn.' : 'Trình duyệt không cho chép.')
     },
     copyTypedPrompt() {
         const ideas = this.feedback.ideas.split('\n').map((s) => s.trim()).filter(Boolean)
@@ -398,9 +437,10 @@ Alpine.data('app', () => ({
         if (t.kind === 1) byStore.topics = [{ ...this.topicOf(t.topicId), passage: parsed.passage, questions: parsed.questions, words: parsed.words.slice(0, 4), stuckSentences: parsed.sentences.slice(0, 4), listenAnswers: null }]
         await this.save(byStore)
         if (t.kind === 1) await this.addSentences(t.topicId, true)
-        this.openStep = undefined
-        this.overlay = null
-        this.notify('Đã lưu kết quả.')
+        // Cho xem câu sửa ngay, rồi mới sang bước sau.
+        this.feedback.saved = fresh
+        this.overlay = 'step'
+        if (!this.inSession) this.stepKey = 'send'
         this.celebrateIfPassed(t.topicId)
     },
     confetti: false,
@@ -459,6 +499,9 @@ Alpine.data('app', () => ({
     },
     openGrammarDrill(id, step) {
         this.openReview(this.cardOf(id).examples.map(([vi, en]) => ({ vi, en, topicId: Math.min(id, 15) })), false, step)
+    },
+    get savedTake() {
+        return this.inSession ? this.todayTake : this.feedback?.saved
     },
     get reviewCard() {
         return this.review?.cards[this.review.i]
