@@ -1,57 +1,55 @@
 # EnglishGym
 
-Tool tự luyện tiếng Anh cho dev web: nói hoặc viết theo tình huống công việc, AI gợi ý lỗi, bạn duyệt lại,
-lỗi đã duyệt được lưu vào sổ để ôn và làm lại.
+Web tĩnh để luyện nói 15 đề trong 12 tuần, từ 4/1 đến 28/3/2027. Không server, không đăng nhập, không bước build. Dữ liệu nằm trong IndexedDB trên máy.
 
-## Công nghệ
-
-- **Nuxt 4** (Vue 3, TypeScript), chạy dạng SPA
-- **Nuxt UI 4** + **Tailwind CSS 4** cho giao diện, icon Lucide, font Inter (có bộ tiếng Việt), sáng/tối
-- **Nitro** `server/api` cho backend
-- **Drizzle ORM** + **Turso / SQLite**
-- **Gemini API** (`@google/genai`) để chép lời và gợi ý lỗi
-- **Zod** để validate dữ liệu và đầu ra của AI
-- **Dexie** (IndexedDB) lưu audio và bản nháp trên máy
-- **Vitest**, **Prettier**
-
-## Tính năng
-
-- **Hôm nay**: đề nói và đề viết mỗi ngày, số bài đã làm, lỗi trọng tâm tuần
-- **Luyện nói**: ghi âm 1–2 phút, nghe lại, nộp để nhận bản chép lời và gợi ý lỗi
-- **Luyện viết**: viết bài, nhận gợi ý lỗi, sửa và nộp phiên bản mới
-- **Duyệt lỗi**: sửa bản chép lời, bỏ tick hoặc sửa lỗi AI đề xuất, tự chấm độ trôi chảy, xem tốc độ nói và số lỗi
-- **Sổ lỗi**: lọc theo nói/viết, sửa, gộp, tách lỗi, chọn lỗi trọng tâm tuần
-- **Xuất / nhập dữ liệu**: JSON để sao lưu, CSV sổ lỗi, CSV cho Anki
-- **Dự phòng**: khi Gemini lỗi hoặc hết quota, dán JSON chấm bằng AI khác hoặc tự duyệt không cần AI; bài chưa gửi được giữ trên máy để gửi lại
-- **Kho đề**: thêm, sửa, tắt đề, gắn tag, nhập từ JSON/CSV, đề TOEIC có bấm giờ chuẩn bị và trả lời
-- **Ôn lỗi**: thẻ ôn từ chính câu mình từng sai, lịch giãn cách FSRS; kiểm tra tuần với những lỗi hay sai nhất
-- **Streak và lịch**: chuỗi ngày luyện, mục tiêu 5 ngày mỗi tuần, lịch tháng, điểm danh ngày tự học bằng sách
-- **Tiến bộ**: biểu đồ theo tuần (lỗi/100 từ, tái phạm lỗi trọng tâm, tốc độ nói, tỉ lệ tự bắt được lỗi, tỉ lệ nhớ), bài đối chứng hằng tháng
-- **Tự tìm lỗi trước khi xem AI** và **so sánh các phiên bản** của cùng một đề
-
-## Cách chạy
-
-Yêu cầu Node.js 24 trở lên.
+## Chạy
 
 ```sh
-npm install
-cp .env.example .env        # điền GEMINI_API_KEY và SESSION_SECRET
-npm run db:migrate          # tạo database
-npm run db:seed             # nạp đề mẫu
-npm run user:create -- you@example.com "mat-khau-it-nhat-8-ky-tu"
-npm run dev                 # mở http://localhost:3000
+npx serve -l tcp://localhost:3000   # mở thử trên máy, đừng mở thẳng index.html
+node --test core.test.js           # test phần logic
 ```
 
-Các lệnh khác:
+Đưa lên Vercel: tạo dự án từ repo này, Framework chọn Other, để trống Build Command và Output Directory.
+Ghi âm trên điện thoại cần HTTPS nên phải thử qua bản trên Vercel.
+
+## File
+
+| File | Việc |
+| --- | --- |
+| `index.html`, `style.css` | 4 màn hình và các lớp phủ (nói, ôn câu, gửi Gemini, rảnh tay, cả lịch) |
+| `app.js` | Trạng thái và nút bấm (Alpine) |
+| `core.js` | Logic thuần: chọn buổi, lịch ôn, tiến độ, streak, tách kết quả Gemini, lọc câu, so từ, ghép bản sao |
+| `store.js` | IndexedDB, ghi âm, lưu và mở bản sao, chia sẻ file |
+| `recorder.js`, `voice.js` | Ghi âm. Đọc câu, nói để máy nghe, rảnh tay |
+| `grammar.js` | 15 thẻ và 60 câu luyện nói |
+| `lich.json` | Lịch 84 ngày |
+| `kho/` | 9 thẻ còn lại (`bai/`) và câu trắc nghiệm (`cau/`), web chỉ đọc |
+| `tranh.svg` | Tranh áp phích của 15 đề, tự vẽ. Màu lấy từ `--a`, `--b`, `--c` của tấm đang chứa nó |
+| `icons.svg`, `font/` | Icon Lucide (ISC), font Lexend và Dela Gothic One (OFL), chép sẵn để chạy khi mất mạng |
+| `sw.js` | Lấy từ mạng trước, mất mạng thì dùng bản đã lưu |
+
+## Quy tắc dễ quên
+
+- Trạng thái đề, ngày đạt và streak đều tính từ các lần nói (`take`), không lưu riêng.
+- Bỏ một lần nói hay một câu hỏi thì đánh dấu `daBo`, không xoá, để mở bản sao cũ không làm nó hiện lại.
+- Mỗi mục có `sua` là lần sửa cuối. Mở bản sao thì mục mới hơn thắng.
+- `navigator.share()` phải được gọi ngay trong lần bấm, đừng `await` gì trước nó.
+- Thêm file mới cho web thì thêm vào danh sách trong `sw.js` và tăng số của tên kho trong file đó.
+
+## Thêm câu trắc nghiệm
+
+Làm trong `tools/cao`, cài một lần bằng `npm install`.
 
 ```sh
-npm test                    # chạy test
-npm run typecheck           # kiểm tra kiểu
-npm run build               # build production
-npm run db:backup           # sao lưu JSON thẳng từ DATABASE_URL, không giới hạn dung lượng
-npm run db:restore -- <file.json>   # nhập lại file sao lưu (giữ dữ liệu đang có)
-npm run db:backfill-cards   # tạo thẻ ôn cho các lỗi đã duyệt trước khi có tính năng ôn (chạy một lần)
+node 1-tai.mjs               # tải VOA và Tatoeba vào raw/, file có rồi thì bỏ qua
+node 2-tach.mjs              # tách bài giảng
+node 3-kiem-the.mjs          # kiểm thẻ trong kho/bai với bài gốc
+node 4-tao-cau.mjs           # tạo câu
+node 5-loc.mjs               # lọc
+node 6-duyet.mjs xuat 5 6    # ghi prompt duyệt cho bài 5 và 6 vào lam/duyet/
+node 6-duyet.mjs doc         # đọc các file .tra.txt, câu đạt vào da-duyet.json
+node 7-xuat.mjs              # ghi ra kho/
+npm test
 ```
 
-Kiến trúc và luồng dữ liệu: [ARCHITECTURE.md](ARCHITECTURE.md). Phạm vi và trạng thái tính năng:
-[docs/review-fixes.md](docs/review-fixes.md) (phần B), mục tiêu ban đầu: [docs/plan.md](docs/plan.md).
+Nguồn: VOA Learning English (phạm vi công cộng) và Tatoeba (CC BY 2.0 France).
