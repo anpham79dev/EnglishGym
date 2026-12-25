@@ -1,0 +1,33 @@
+{
+    "so": 23,
+    "ten": "Too và enough",
+    "tuViet": true,
+    "congThuc": "too + tính từ. Tính từ + enough. Enough + danh từ. Phía sau có thể thêm to + động từ gốc.",
+    "dungKhi": "nói quá mức cần thiết, hoặc đủ hay chưa đủ.",
+    "haySai": "“enough big” phải là “big enough”. “This laptop is too expensive” là đắt quá mức, khác với very expensive là rất đắt.",
+    "cau": [
+        [
+            "Cái laptop này đắt quá.",
+            "This laptop is too expensive."
+        ],
+        [
+            "Màn hình không đủ lớn.",
+            "The screen is not big enough."
+        ],
+        [
+            "Hôm nay tôi không có đủ thời gian.",
+            "I don’t have enough time today."
+        ],
+        [
+            "Tôi quá mệt nên không học nổi.",
+            "I am too tired to study."
+        ]
+    ],
+    "focus": "too + adjective, adjective + enough, enough + noun",
+    "link": [
+        [
+            "Cách dùng enough",
+            "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/using-enough"
+        ]
+    ]
+}

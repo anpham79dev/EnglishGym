@@ -1,0 +1,36 @@
+{
+    "so": 20,
+    "ten": "Giới từ chỉ nơi chốn",
+    "congThuc": "in + nơi lớn như thành phố, khu phố. On + tên đường. At + địa chỉ hoặc điểm chính xác.",
+    "dungKhi": "nói một thứ ở đâu. Đi từ rộng đến hẹp là in, on, at.",
+    "haySai": "đi xe buýt, tàu hỏa, xe đạp thì dùng on, nhưng đi ô tô thì dùng in: “in a car”, không phải “on a car”.",
+    "cau": [
+        [
+            "VOA nằm ở Washington, D.C.",
+            "VOA is located in Washington, D.C."
+        ],
+        [
+            "Tổng thống Obama sống trên đại lộ Pennsylvania.",
+            "President Obama lives on Pennsylvania Avenue"
+        ],
+        [
+            "Hãy đến văn phòng tôi ở số 330 đại lộ Independence.",
+            "Come to my office at 330 Independence Avenue."
+        ],
+        [
+            "Tôi đi xe đạp đến đó.",
+            "I rode there on my bicycle."
+        ]
+    ],
+    "focus": "prepositions of place: in / on / at",
+    "link": [
+        [
+            "Giới từ nơi chốn",
+            "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/prepositions-place"
+        ],
+        [
+            "Bài gốc VOA",
+            "https://learningenglish.voanews.com/a/learn-prepositions-in-on-at/3073690.html"
+        ]
+    ]
+}

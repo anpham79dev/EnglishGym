@@ -1,0 +1,11 @@
+tools/
+docs/
+data/
+node_modules/
+.agents/
+.claude/
+.env
+CLAUDE.md
+README.md
+skills-lock.json
+*.test.js

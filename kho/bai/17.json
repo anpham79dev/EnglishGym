@@ -1,0 +1,37 @@
+{
+    "so": 17,
+    "ten": "Đại từ: I, me, my, mine",
+    "congThuc": "I, you, he, she, it, we, they là người làm, đứng trước động từ. Me, you, him, her, it, us, them là người nhận, đứng sau động từ hoặc sau to.",
+    "dungKhi": "nói về người mà không lặp lại tên.",
+    "haySai": "“Obama asked my brother and I some questions” phải là “Obama asked my brother and me some questions”. Bỏ người kia ra rồi đọc lại là biết: asked me, không phải asked I.",
+    "them": "My đứng trước danh từ: my book. Mine đứng một mình: this book is mine. (Phần này không có trong bài VOA.)",
+    "cau": [
+        [
+            "Tôi nói tiếng Anh.",
+            "I speak English"
+        ],
+        [
+            "Cô ấy đưa quyển sách cho tôi.",
+            "She gave the book to me."
+        ],
+        [
+            "Anh trai tôi và tôi đã đến Nhà Trắng.",
+            "My brother and I went to the White House."
+        ],
+        [
+            "Obama hỏi anh trai tôi và tôi vài câu.",
+            "Obama asked my brother and me some questions."
+        ]
+    ],
+    "focus": "pronouns: I / me / my / mine, he / him / his",
+    "link": [
+        [
+            "Đại từ và tính từ sở hữu",
+            "https://learnenglishteens.britishcouncil.org/grammar/a1-a2-grammar/personal-pronouns-possessives"
+        ],
+        [
+            "Bài gốc VOA",
+            "https://learningenglish.voanews.com/a/which-pronoun-is-correct-i-or-me/3472933.html"
+        ]
+    ]
+}

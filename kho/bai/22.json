@@ -1,0 +1,37 @@
+{
+    "so": 22,
+    "ten": "Từ chỉ mức thường xuyên",
+    "congThuc": "always đứng trước động từ thường, đứng sau be và sau trợ động từ như will, have.",
+    "dungKhi": "nói một việc xảy ra thường xuyên đến mức nào.",
+    "haySai": "“I eat always seafood” phải là “I always eat seafood”.",
+    "them": "Occasionally đứng được ở đầu, giữa hoặc cuối câu mà nghĩa không đổi. Always thì hầu như chỉ đứng giữa.",
+    "cau": [
+        [
+            "Tôi luôn ăn hải sản.",
+            "I always eat seafood."
+        ],
+        [
+            "Thỉnh thoảng tôi ăn hải sản.",
+            "I occasionally eat seafood."
+        ],
+        [
+            "Bố tôi luôn làm về muộn vào thứ Năm.",
+            "My father always works late on Thursdays."
+        ],
+        [
+            "Chúng ta sẽ luôn có Paris.",
+            "We'll always have Paris."
+        ]
+    ],
+    "focus": "position of frequency adverbs (always, usually, often, sometimes, never)",
+    "link": [
+        [
+            "Trạng từ tần suất",
+            "https://learnenglishteens.britishcouncil.org/grammar/a1-a2-grammar/adverbs-frequency"
+        ],
+        [
+            "Bài gốc VOA",
+            "https://learningenglish.voanews.com/a/everyday-grammar/3597426.html"
+        ]
+    ]
+}

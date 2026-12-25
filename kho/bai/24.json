@@ -1,0 +1,36 @@
+{
+    "so": 24,
+    "ten": "Kể lại lời người khác",
+    "congThuc": "người nói + said + (that) + câu được kể lại. Có that hay không đều được.",
+    "dungKhi": "báo cho người khác biết ai đó đã nói gì, mà không cần đúng từng chữ.",
+    "haySai": "giữ nguyên you khi kể lại là sai người. “You need to show lots of cars” kể lại thành “She said that we need to show lots of cars”.",
+    "cau": [
+        [
+            "Cô ấy nói chúng ta cần quay nhiều xe.",
+            "She said that we need to show lots of cars."
+        ],
+        [
+            "Cô ấy nói chúng ta cần phỏng vấn mọi người.",
+            "She said we need to interview people."
+        ],
+        [
+            "Penelope nói cô ấy muốn đi ăn trưa.",
+            "Penelope said she wants to go to lunch."
+        ],
+        [
+            "Nhưng tất cả họ đều nói họ thích ô tô.",
+            "But they all said they loved cars."
+        ]
+    ],
+    "focus": "reported speech with said (she said that ...)",
+    "link": [
+        [
+            "Câu tường thuật",
+            "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-statements"
+        ],
+        [
+            "Bài gốc VOA",
+            "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-20/4254704.html"
+        ]
+    ]
+}

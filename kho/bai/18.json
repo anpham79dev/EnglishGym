@@ -1,0 +1,36 @@
+{
+    "so": 18,
+    "ten": "Câu hỏi với what, where, when, why, how",
+    "congThuc": "từ để hỏi + trợ động từ (do, does, did, have, can) + chủ ngữ + động từ chính.",
+    "dungKhi": "cần câu trả lời cụ thể, không chỉ có hoặc không.",
+    "haySai": "“I don’t know where does he work” phải là “I don’t know where he works”. Khi câu hỏi nằm trong câu khác thì bỏ do, does, did.",
+    "cau": [
+        [
+            "Anh ấy làm việc ở đâu?",
+            "Where does he work?"
+        ],
+        [
+            "Cô ấy đã nói gì?",
+            "What did she say?"
+        ],
+        [
+            "Tôi không biết anh ấy làm ở đâu.",
+            "I don’t know where he works."
+        ],
+        [
+            "Tôi không nghe thấy cô ấy nói gì.",
+            "I didn’t hear what she said."
+        ]
+    ],
+    "focus": "wh- questions (where does he work, what did she say)",
+    "link": [
+        [
+            "Từ để hỏi",
+            "https://learnenglishteens.britishcouncil.org/grammar/a1-a2-grammar/question-words"
+        ],
+        [
+            "Bài gốc VOA",
+            "https://learningenglish.voanews.com/a/everyday-grammar-question-words/5513164.html"
+        ]
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "so": 21,
+    "ten": "Used to",
+    "congThuc": "used to + động từ gốc. Câu hỏi: did + chủ ngữ + use to + động từ gốc.",
+    "dungKhi": "kể việc trước đây hay làm hoặc từng đúng, còn bây giờ thì không.",
+    "haySai": "“What did you used to do?” phải là “What did you use to do?”, vì did đã báo quá khứ.",
+    "them": "Would cũng kể thói quen cũ, nhưng phải nói mốc thời gian trước, và không dùng với be, think, feel, see, understand.",
+    "cau": [
+        [
+            "Trước đây tôi hay hát.",
+            "I used to sing."
+        ],
+        [
+            "Hồi nhỏ, tôi hay hát với gia đình suốt.",
+            "When I was little, I used to sing all the time with my family."
+        ],
+        [
+            "Tôi từng là một người rất quan trọng.",
+            "I used to be a very important person"
+        ],
+        [
+            "Trước đây nó ở đối diện căng tin.",
+            "It used to be across from the cafeteria."
+        ]
+    ],
+    "focus": "used to + verb for past habits",
+    "link": [
+        [
+            "Các cách dùng used to",
+            "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2-grammar/different-uses-of-used-to"
+        ],
+        [
+            "Bài gốc VOA",
+            "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-16/4198066.html"
+        ]
+    ]
+}

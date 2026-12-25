@@ -1,0 +1,34 @@
+{
+    "so": 19,
+    "ten": "Some, any, much, many",
+    "tuViet": true,
+    "congThuc": "some dùng trong câu khẳng định, any dùng trong câu phủ định và câu hỏi. Many + danh từ đếm được số nhiều, much + danh từ không đếm được.",
+    "dungKhi": "nói có bao nhiêu mà không cần con số.",
+    "haySai": "“much friends” phải là “many friends”. “I don’t have some time” phải là “I don’t have any time”.",
+    "them": "Không đếm được: time, money, water, work, information, homework. Khi mời hoặc xin thì câu hỏi vẫn dùng some: Would you like some coffee?",
+    "cau": [
+        [
+            "Tôi có vài câu hỏi.",
+            "I have some questions."
+        ],
+        [
+            "Hôm nay tôi không có thời gian.",
+            "I don’t have any time today."
+        ],
+        [
+            "Bạn có nhiều bạn ở đây không?",
+            "Do you have many friends here?"
+        ],
+        [
+            "Chúng tôi không có nhiều tiền.",
+            "We don’t have much money."
+        ]
+    ],
+    "focus": "some / any, much / many with countable and uncountable nouns",
+    "link": [
+        [
+            "Đếm được và không đếm được",
+            "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/nouns-countable-uncountable"
+        ]
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "so": 16,
+    "ten": "Từ loại và bốn quy tắc gốc",
+    "tuViet": true,
+    "congThuc": "sau a, the, my, your là danh từ. Trước danh từ là tính từ. Tả cách làm một việc là trạng từ, thường có đuôi ly.",
+    "dungKhi": "chọn dạng từ đúng khi viết câu, và khi làm TOEIC Part 5.",
+    "haySai": "“I need your explain” phải là “I need your explanation”. “He works careful” phải là “He works carefully”.",
+    "cau": [
+        [
+            "Tôi cần lời giải thích của bạn.",
+            "I need your explanation."
+        ],
+        [
+            "Anh ấy làm việc cẩn thận.",
+            "He works carefully."
+        ],
+        [
+            "Hôm nay tôi mệt.",
+            "I am tired today."
+        ],
+        [
+            "Đây là một công cụ hữu ích.",
+            "This is a useful tool."
+        ]
+    ],
+    "focus": "word forms: noun, verb, adjective or adverb (use, useful, usefully)",
+    "link": [
+        [
+            "Trạng từ chỉ cách thức",
+            "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/adverbials-manner"
+        ]
+    ]
+}
