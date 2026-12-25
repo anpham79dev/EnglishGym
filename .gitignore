@@ -1,17 +1,9 @@
 node_modules
-.nuxt
-.output
 .vercel
-.data
 data/*.db*
 .env
-golden_samples/*
-!golden_samples/README.md
-*.tsbuildinfo
-
-# Local JSON backups (npm run db:backup)
 backups/
 
 # Dữ liệu thô khi cào bài
-tools/cao/raw/
-tools/cao/lam/
+tools/crawler/raw/
+tools/crawler/work/
