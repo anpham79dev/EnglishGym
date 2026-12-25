@@ -1,11 +1,11 @@
 {
-    "so": 16,
-    "ten": "Từ loại và bốn quy tắc gốc",
-    "tuViet": true,
-    "congThuc": "sau a, the, my, your là danh từ. Trước danh từ là tính từ. Tả cách làm một việc là trạng từ, thường có đuôi ly.",
-    "dungKhi": "chọn dạng từ đúng khi viết câu, và khi làm TOEIC Part 5.",
-    "haySai": "“I need your explain” phải là “I need your explanation”. “He works careful” phải là “He works carefully”.",
-    "cau": [
+    "id": 16,
+    "name": "Từ loại và bốn quy tắc gốc",
+    "selfWritten": true,
+    "formula": "sau a, the, my, your là danh từ. Trước danh từ là tính từ. Tả cách làm một việc là trạng từ, thường có đuôi ly.",
+    "usage": "chọn dạng từ đúng khi viết câu, và khi làm TOEIC Part 5.",
+    "pitfall": "“I need your explain” phải là “I need your explanation”. “He works careful” phải là “He works carefully”.",
+    "examples": [
         [
             "Tôi cần lời giải thích của bạn.",
             "I need your explanation."

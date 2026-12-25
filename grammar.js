@@ -1,29 +1,29 @@
-// 15 thẻ ngữ pháp và 60 câu luyện nói, viết sẵn. 9 bài còn lại nằm ở kho/bai/16.json đến 24.json.
-export const GOC = [
+// 15 thẻ ngữ pháp và 60 câu luyện nói, viết sẵn. 9 bài còn lại nằm ở content/lessons/16.json đến 24.json.
+export const CORE_RULES = [
     {
-        "ten": "Câu nào cũng phải có chủ ngữ và động từ.",
-        "y": "Tiếng Việt nói “Hôm nay mệt” được, tiếng Anh phải là “I am tired today”."
+        "name": "Câu nào cũng phải có chủ ngữ và động từ.",
+        "detail": "Tiếng Việt nói “Hôm nay mệt” được, tiếng Anh phải là “I am tired today”."
     },
     {
-        "ten": "Mỗi vế câu chỉ có một động từ được chia.",
-        "y": "“I am work” sai vì có cả “am” lẫn “work”. Đúng là “I work” hoặc “I am working”."
+        "name": "Mỗi vế câu chỉ có một động từ được chia.",
+        "detail": "“I am work” sai vì có cả “am” lẫn “work”. Đúng là “I work” hoặc “I am working”."
     },
     {
-        "ten": "Động từ cho biết thời gian.",
-        "y": "Tiếng Việt thêm “đã, đang, sẽ”, tiếng Anh đổi dạng động từ hoặc thêm từ đứng trước nó: worked, am working, will work."
+        "name": "Động từ cho biết thời gian.",
+        "detail": "Tiếng Việt thêm “đã, đang, sẽ”, tiếng Anh đổi dạng động từ hoặc thêm từ đứng trước nó: worked, am working, will work."
     },
     {
-        "ten": "Mỗi chỗ trong câu cần đúng loại từ.",
-        "y": "Sau a, the, my, your là danh từ, có thể thêm tính từ đứng trước danh từ đó. Tả cách làm một việc thì dùng trạng từ. “I need your explain” phải là “I need your explanation”. “He works careful” phải là “He works carefully”."
+        "name": "Mỗi chỗ trong câu cần đúng loại từ.",
+        "detail": "Sau a, the, my, your là danh từ, có thể thêm tính từ đứng trước danh từ đó. Tả cách làm một việc thì dùng trạng từ. “I need your explain” phải là “I need your explanation”. “He works careful” phải là “He works carefully”."
     }
 ]
 
-export const LOAI_TU = [["Danh từ (người, vật, việc)","tion, ment, ness, er","solution, improvement, developer"],["Động từ (hành động)","Thường là từ gốc của cả họ","solve, improve, develop"],["Tính từ (tả danh từ)","ful, ive, able, al","useful, effective, technical"],["Trạng từ (tả hành động)","ly","quickly, clearly, carefully"]]
+export const WORD_TYPES = [["Danh từ (người, vật, việc)","tion, ment, ness, er","solution, improvement, developer"],["Động từ (hành động)","Thường là từ gốc của cả họ","solve, improve, develop"],["Tính từ (tả danh từ)","ful, ive, able, al","useful, effective, technical"],["Trạng từ (tả hành động)","ly","quickly, clearly, carefully"]]
 
 // Số bài 1 đến 15 trùng số đề.
-export const NHOM = [["Gốc câu",[16,17,18]],["Danh từ",[3,19,20]],["Thì",[1,2,8,5,6,7,11,21]],["Động từ và cách tả",[4,9,22,23,12]],["Ghép câu",[10,13,14,15,24]]]
+export const LESSON_GROUPS = [["Gốc câu",[16,17,18]],["Danh từ",[3,19,20]],["Thì",[1,2,8,5,6,7,11,21]],["Động từ và cách tả",[4,9,22,23,12]],["Ghép câu",[10,13,14,15,24]]]
 
-export const TEN_THEM = {
+export const EXTRA_LESSON_NAMES = {
     "16": "Từ loại và bốn quy tắc gốc",
     "17": "Đại từ: I, me, my, mine",
     "18": "Câu hỏi với what, where, when, why, how",
@@ -35,7 +35,7 @@ export const TEN_THEM = {
     "24": "Kể lại lời người khác"
 }
 
-export const DE_DU_PHONG = [
+export const SPARE_TOPICS = [
     [
         "Một lần trễ hạn hoặc hiểu sai yêu cầu",
         "a time I missed a deadline or misunderstood a request"
@@ -58,15 +58,15 @@ export const DE_DU_PHONG = [
     ]
 ]
 
-export const THE = [
+export const CARDS = [
     {
-        "so": 1,
-        "ten": "To be và hiện tại đơn",
+        "id": 1,
+        "name": "To be và hiện tại đơn",
         "en": "introducing myself",
-        "congThuc": "I am, you are, he is + nghề hoặc tính chất. I work, I live, I study + phần còn lại.",
-        "dungKhi": "nói điều đang đúng về mình.",
-        "haySai": "“I am work at a company” phải là “I work at a company”. “I am developer” phải là “I am a developer”.",
-        "cau": [
+        "formula": "I am, you are, he is + nghề hoặc tính chất. I work, I live, I study + phần còn lại.",
+        "usage": "nói điều đang đúng về mình.",
+        "pitfall": "“I am work at a company” phải là “I work at a company”. “I am developer” phải là “I am a developer”.",
+        "examples": [
             [
                 "Tôi là lập trình viên web.",
                 "I am a web developer."
@@ -93,13 +93,13 @@ export const THE = [
         ]
     },
     {
-        "so": 2,
-        "ten": "He/she, phủ định, câu hỏi",
+        "id": 2,
+        "name": "He/she, phủ định, câu hỏi",
         "en": "my job and a working day",
-        "congThuc": "he, she, it + động từ thêm s, vài từ thêm es như goes, riêng have đổi thành has. Phủ định là I don’t work, he doesn’t work. Câu hỏi là Do you work? Does he work?",
-        "dungKhi": "nói việc lặp lại. Hay đi với always, usually, sometimes.",
-        "haySai": "“My boss like it” phải là “My boss likes it”. “He doesn’t likes” phải là “He doesn’t like”, vì đã có does thì động từ không thêm s nữa.",
-        "cau": [
+        "formula": "he, she, it + động từ thêm s, vài từ thêm es như goes, riêng have đổi thành has. Phủ định là I don’t work, he doesn’t work. Câu hỏi là Do you work? Does he work?",
+        "usage": "nói việc lặp lại. Hay đi với always, usually, sometimes.",
+        "pitfall": "“My boss like it” phải là “My boss likes it”. “He doesn’t likes” phải là “He doesn’t like”, vì đã có does thì động từ không thêm s nữa.",
+        "examples": [
             [
                 "Tôi thường bắt đầu làm lúc 8 giờ.",
                 "I usually start work at eight."
@@ -126,13 +126,13 @@ export const THE = [
         ]
     },
     {
-        "so": 3,
-        "ten": "There is, số nhiều, a và the",
+        "id": 3,
+        "name": "There is, số nhiều, a và the",
         "en": "the place where I live, or my hometown",
-        "congThuc": "there is + một thứ, there are + nhiều thứ. Nói về một thứ đếm được thì phải có a, an, the, my hoặc this đứng trước. Nói về nhiều thứ thì thêm s.",
-        "dungKhi": "kể ở một nơi có gì. Nhắc lần đầu dùng a, nhắc lại dùng the.",
-        "haySai": "“Have a market near my house” phải là “There is a market near my house”. “Many shop” phải là “many shops”.",
-        "cau": [
+        "formula": "there is + một thứ, there are + nhiều thứ. Nói về một thứ đếm được thì phải có a, an, the, my hoặc this đứng trước. Nói về nhiều thứ thì thêm s.",
+        "usage": "kể ở một nơi có gì. Nhắc lần đầu dùng a, nhắc lại dùng the.",
+        "pitfall": "“Have a market near my house” phải là “There is a market near my house”. “Many shop” phải là “many shops”.",
+        "examples": [
             [
                 "Gần nhà tôi có một cái chợ.",
                 "There is a market near my house."
@@ -163,13 +163,13 @@ export const THE = [
         ]
     },
     {
-        "so": 4,
-        "ten": "Hai động từ đi liền nhau",
+        "id": 4,
+        "name": "Hai động từ đi liền nhau",
         "en": "my weekend",
-        "congThuc": "want, need, plan + to + động từ. Enjoy, finish + động từ thêm ing. Like dùng được cả hai kiểu.",
-        "dungKhi": "nói sở thích, dự định, việc cần làm.",
-        "haySai": "“I want learn English” phải là “I want to learn English”. “I enjoy to play games” phải là “I enjoy playing games”.",
-        "cau": [
+        "formula": "want, need, plan + to + động từ. Enjoy, finish + động từ thêm ing. Like dùng được cả hai kiểu.",
+        "usage": "nói sở thích, dự định, việc cần làm.",
+        "pitfall": "“I want learn English” phải là “I want to learn English”. “I enjoy to play games” phải là “I enjoy playing games”.",
+        "examples": [
             [
                 "Tôi muốn ngủ thêm vào thứ Bảy.",
                 "I want to sleep more on Saturday."
@@ -196,14 +196,14 @@ export const THE = [
         ]
     },
     {
-        "so": 5,
-        "ten": "Quá khứ đơn",
+        "id": 5,
+        "name": "Quá khứ đơn",
         "en": "the time my team won a prize at a hackathon in 2023",
-        "congThuc": "động từ thêm ed như joined, worked, hoặc đổi hẳn dạng như won, made. Be đổi thành was hoặc were.",
-        "dungKhi": "việc đã xong, thường có mốc như in 2023, yesterday, last week.",
-        "haySai": "“In 2023 we win” phải là “In 2023 we won”. “I was joined” phải là “I joined”.",
-        "them": "15 động từ đổi dạng cần nhớ trước: be was/were, have had, do did, go went, get got, make made, take took, see saw, come came, know knew, think thought, say said, find found, write wrote, win won.",
-        "cau": [
+        "formula": "động từ thêm ed như joined, worked, hoặc đổi hẳn dạng như won, made. Be đổi thành was hoặc were.",
+        "usage": "việc đã xong, thường có mốc như in 2023, yesterday, last week.",
+        "pitfall": "“In 2023 we win” phải là “In 2023 we won”. “I was joined” phải là “I joined”.",
+        "note": "15 động từ đổi dạng cần nhớ trước: be was/were, have had, do did, go went, get got, make made, take took, see saw, come came, know knew, think thought, say said, find found, write wrote, win won.",
+        "examples": [
             [
                 "Năm 2023 đội tôi tham gia một cuộc hackathon.",
                 "In 2023, my team joined a hackathon."
@@ -234,13 +234,13 @@ export const THE = [
         ]
     },
     {
-        "so": 6,
-        "ten": "Quá khứ phủ định, câu hỏi, in on at",
+        "id": 6,
+        "name": "Quá khứ phủ định, câu hỏi, in on at",
         "en": "a trip I remember",
-        "congThuc": "I didn’t + động từ gốc. Did you + động từ gốc? In đi với tháng và năm, on đi với ngày, at đi với giờ.",
-        "dungKhi": "kể chuyện không xảy ra hoặc hỏi lại chuyện đã qua.",
-        "haySai": "“I didn’t went” phải là “I didn’t go”, vì did đã báo quá khứ rồi. “In Monday” phải là “on Monday”.",
-        "cau": [
+        "formula": "I didn’t + động từ gốc. Did you + động từ gốc? In đi với tháng và năm, on đi với ngày, at đi với giờ.",
+        "usage": "kể chuyện không xảy ra hoặc hỏi lại chuyện đã qua.",
+        "pitfall": "“I didn’t went” phải là “I didn’t go”, vì did đã báo quá khứ rồi. “In Monday” phải là “on Monday”.",
+        "examples": [
             [
                 "Chúng tôi đi vào tháng 4.",
                 "We went in April."
@@ -267,13 +267,13 @@ export const THE = [
         ]
     },
     {
-        "so": 7,
-        "ten": "Đang làm thì chuyện khác xảy ra",
+        "id": 7,
+        "name": "Đang làm thì chuyện khác xảy ra",
         "en": "a difficult bug I fixed",
-        "congThuc": "was hoặc were + động từ thêm ing cho việc đang diễn ra. Việc chen vào dùng quá khứ đơn. Nối bằng when hoặc while.",
-        "dungKhi": "kể lúc đang làm gì thì gặp lỗi.",
-        "haySai": "“I was fix it” phải là “I was fixing it”. “While I test” phải là “While I was testing”.",
-        "cau": [
+        "formula": "was hoặc were + động từ thêm ing cho việc đang diễn ra. Việc chen vào dùng quá khứ đơn. Nối bằng when hoặc while.",
+        "usage": "kể lúc đang làm gì thì gặp lỗi.",
+        "pitfall": "“I was fix it” phải là “I was fixing it”. “While I test” phải là “While I was testing”.",
+        "examples": [
             [
                 "Tôi đang test thì trang bị sập.",
                 "I was testing when the page crashed."
@@ -300,13 +300,13 @@ export const THE = [
         ]
     },
     {
-        "so": 8,
-        "ten": "Đang làm và sẽ làm",
+        "id": 8,
+        "name": "Đang làm và sẽ làm",
         "en": "my progress at work and where I am stuck",
-        "congThuc": "am, is, are + động từ thêm ing cho việc đang làm. Will + động từ gốc cho lời hứa hoặc việc vừa quyết. Be going to + động từ gốc cho việc đã định sẵn.",
-        "dungKhi": "họp hằng ngày, nhắn tin cho trưởng nhóm.",
-        "haySai": "“I doing the login page” phải là “I am doing the login page”. “I will to finish” phải là “I will finish”.",
-        "cau": [
+        "formula": "am, is, are + động từ thêm ing cho việc đang làm. Will + động từ gốc cho lời hứa hoặc việc vừa quyết. Be going to + động từ gốc cho việc đã định sẵn.",
+        "usage": "họp hằng ngày, nhắn tin cho trưởng nhóm.",
+        "pitfall": "“I doing the login page” phải là “I am doing the login page”. “I will to finish” phải là “I will finish”.",
+        "examples": [
             [
                 "Tôi đang làm trang đăng nhập.",
                 "I am working on the login page."
@@ -337,13 +337,13 @@ export const THE = [
         ]
     },
     {
-        "so": 9,
-        "ten": "Can, should, have to, good at",
+        "id": 9,
+        "name": "Can, should, have to, good at",
         "en": "my strengths and weaknesses",
-        "congThuc": "can, should + động từ gốc. Have to + động từ gốc. Good at, bad at + động từ thêm ing.",
-        "dungKhi": "nói làm được gì, nên làm gì, bắt buộc phải làm gì.",
-        "haySai": "“I can to fix it” phải là “I can fix it”. “I am good at fix bugs” phải là “I am good at fixing bugs”.",
-        "cau": [
+        "formula": "can, should + động từ gốc. Have to + động từ gốc. Good at, bad at + động từ thêm ing.",
+        "usage": "nói làm được gì, nên làm gì, bắt buộc phải làm gì.",
+        "pitfall": "“I can to fix it” phải là “I can fix it”. “I am good at fix bugs” phải là “I am good at fixing bugs”.",
+        "examples": [
             [
                 "Tôi có thể học công cụ mới khá nhanh.",
                 "I can learn new tools quite quickly."
@@ -370,13 +370,13 @@ export const THE = [
         ]
     },
     {
-        "so": 10,
-        "ten": "Because, so, to",
+        "id": 10,
+        "name": "Because, so, to",
         "en": "why I chose web development",
-        "congThuc": "kết quả + because + lý do. Lý do + so + kết quả. To + động từ gốc để nói mục đích.",
-        "dungKhi": "giải thích lý do, rất hay gặp khi phỏng vấn.",
-        "haySai": "đừng dùng cả because và so trong một câu như “vì … nên” của tiếng Việt. “For get a job” phải là “to get a job”.",
-        "cau": [
+        "formula": "kết quả + because + lý do. Lý do + so + kết quả. To + động từ gốc để nói mục đích.",
+        "usage": "giải thích lý do, rất hay gặp khi phỏng vấn.",
+        "pitfall": "đừng dùng cả because và so trong một câu như “vì … nên” của tiếng Việt. “For get a job” phải là “to get a job”.",
+        "examples": [
             [
                 "Tôi chọn làm web vì thấy được kết quả nhanh.",
                 "I chose web development because I could see results quickly."
@@ -407,14 +407,14 @@ export const THE = [
         ]
     },
     {
-        "so": 11,
-        "ten": "Hiện tại hoàn thành",
+        "id": 11,
+        "name": "Hiện tại hoàn thành",
         "en": "a project I built myself",
-        "congThuc": "have hoặc has + dạng thứ ba của động từ. For + khoảng thời gian, since + mốc bắt đầu.",
-        "dungKhi": "việc đã làm mà không nói rõ lúc nào, hoặc việc bắt đầu từ trước và còn kéo dài. Có mốc như last month thì quay về quá khứ đơn.",
-        "haySai": "“I have built it last month” phải là “I built it last month”. “I work on it for two months” phải là “I have worked on it for two months”.",
-        "them": "Dạng thứ ba: thường giống dạng thêm ed. Vài từ phải nhớ: built, made, done, written, seen, sent.",
-        "cau": [
+        "formula": "have hoặc has + dạng thứ ba của động từ. For + khoảng thời gian, since + mốc bắt đầu.",
+        "usage": "việc đã làm mà không nói rõ lúc nào, hoặc việc bắt đầu từ trước và còn kéo dài. Có mốc như last month thì quay về quá khứ đơn.",
+        "pitfall": "“I have built it last month” phải là “I built it last month”. “I work on it for two months” phải là “I have worked on it for two months”.",
+        "note": "Dạng thứ ba: thường giống dạng thêm ed. Vài từ phải nhớ: built, made, done, written, seen, sent.",
+        "examples": [
             [
                 "Tôi đã làm ba web nhỏ.",
                 "I have built three small web apps."
@@ -441,13 +441,13 @@ export const THE = [
         ]
     },
     {
-        "so": 12,
-        "ten": "So sánh",
+        "id": 12,
+        "name": "So sánh",
         "en": "using AI when I code",
-        "congThuc": "từ ngắn thêm er + than, từ dài dùng more + từ đó + than. Hơn tất cả thì dùng the fastest, the most useful.",
-        "dungKhi": "so hai cách làm, hai công cụ, trước và sau.",
-        "haySai": "“more faster” phải là “faster”. “Good than” phải là “better than”.",
-        "cau": [
+        "formula": "từ ngắn thêm er + than, từ dài dùng more + từ đó + than. Hơn tất cả thì dùng the fastest, the most useful.",
+        "usage": "so hai cách làm, hai công cụ, trước và sau.",
+        "pitfall": "“more faster” phải là “faster”. “Good than” phải là “better than”.",
+        "examples": [
             [
                 "Viết code với AI nhanh hơn.",
                 "Coding with AI is faster."
@@ -474,13 +474,13 @@ export const THE = [
         ]
     },
     {
-        "so": 13,
-        "ten": "Who và that",
+        "id": 13,
+        "name": "Who và that",
         "en": "a movie, a game or a book I like",
-        "congThuc": "người + who + động từ. Vật + that + động từ. Nếu người khác làm việc đó thì vật + that + người làm + động từ, như the book that I read.",
-        "dungKhi": "nói rõ người nào, vật nào trong một câu thay vì hai câu rời.",
-        "haySai": "“A game it has many characters” phải là “a game that has many characters”.",
-        "cau": [
+        "formula": "người + who + động từ. Vật + that + động từ. Nếu người khác làm việc đó thì vật + that + người làm + động từ, như the book that I read.",
+        "usage": "nói rõ người nào, vật nào trong một câu thay vì hai câu rời.",
+        "pitfall": "“A game it has many characters” phải là “a game that has many characters”.",
+        "examples": [
             [
                 "Đó là một game có nhiều nhân vật.",
                 "It is a game that has many characters."
@@ -507,13 +507,13 @@ export const THE = [
         ]
     },
     {
-        "so": 14,
-        "ten": "Câu với if",
+        "id": 14,
+        "name": "Câu với if",
         "en": "explaining Vue to a beginner",
-        "congThuc": "if + hiện tại đơn, vế kia cũng hiện tại đơn khi điều đó luôn đúng. If + hiện tại đơn, vế kia dùng will khi nói về kết quả sắp tới.",
-        "dungKhi": "giải thích cách một thứ hoạt động.",
-        "haySai": "“If the data will change” phải là “If the data changes”. Sau if không dùng will.",
-        "cau": [
+        "formula": "if + hiện tại đơn, vế kia cũng hiện tại đơn khi điều đó luôn đúng. If + hiện tại đơn, vế kia dùng will khi nói về kết quả sắp tới.",
+        "usage": "giải thích cách một thứ hoạt động.",
+        "pitfall": "“If the data will change” phải là “If the data changes”. Sau if không dùng will.",
+        "examples": [
             [
                 "Nếu dữ liệu đổi, Vue cập nhật trang.",
                 "If the data changes, Vue updates the page."
@@ -540,13 +540,13 @@ export const THE = [
         ]
     },
     {
-        "so": 15,
-        "ten": "Câu bị động",
+        "id": 15,
+        "name": "Câu bị động",
         "en": "how a request goes from the browser to the database",
-        "congThuc": "am, is, are + dạng thứ ba của động từ. Chuyện quá khứ dùng was, were. Thêm by nếu cần nói ai làm.",
-        "dungKhi": "quan tâm chuyện gì xảy ra hơn là ai làm. Tài liệu kỹ thuật dùng rất nhiều.",
-        "haySai": "“The request is send” phải là “The request is sent”. “Data saved in the database” phải là “The data is saved in the database”.",
-        "cau": [
+        "formula": "am, is, are + dạng thứ ba của động từ. Chuyện quá khứ dùng was, were. Thêm by nếu cần nói ai làm.",
+        "usage": "quan tâm chuyện gì xảy ra hơn là ai làm. Tài liệu kỹ thuật dùng rất nhiều.",
+        "pitfall": "“The request is send” phải là “The request is sent”. “Data saved in the database” phải là “The data is saved in the database”.",
+        "examples": [
             [
                 "Request được gửi tới server.",
                 "The request is sent to the server."

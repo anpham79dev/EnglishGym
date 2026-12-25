@@ -1,0 +1,390 @@
+[
+ {
+  "id": "04-05f77b1c",
+  "lesson": 4,
+  "text": "I need [...] to Tom.",
+  "options": [
+   "speaking",
+   "to speak",
+   "spoke",
+   "speak"
+  ],
+  "answer": 1,
+  "explanation": "Sau need là to + động từ gốc.",
+  "translation": "Tôi có chuyện cần nói với Tom.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #2387736 (CK) & #9715139 (dotheduyet1999)"
+ },
+ {
+  "id": "04-17041d9c",
+  "lesson": 4,
+  "text": "I don't want [...] TV.",
+  "options": [
+   "watching",
+   "watch",
+   "watched",
+   "to watch"
+  ],
+  "answer": 3,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi không muốn xem TV.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #4394697 (beeccy) & #13726787 (leucammieuvu)"
+ },
+ {
+  "id": "04-2a30bfac",
+  "lesson": 4,
+  "text": "I wanted [...] pizza.",
+  "options": [
+   "to eat",
+   "eating",
+   "eat",
+   "ate"
+  ],
+  "answer": 0,
+  "explanation": "Sau wanted là to + động từ gốc.",
+  "translation": "Tui muốn ăn pizza.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #8071454 (CK) & #11475765 (OneJanuary)"
+ },
+ {
+  "id": "04-37c9d63f",
+  "lesson": 4,
+  "text": "We need [...] big.",
+  "options": [
+   "think",
+   "to think",
+   "thought",
+   "thinking"
+  ],
+  "answer": 1,
+  "explanation": "Sau need là to + động từ gốc.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #5008963 (CK) & #6285770 (moriole)"
+ },
+ {
+  "id": "04-4f073681",
+  "lesson": 4,
+  "text": "I wanted [...] more.",
+  "options": [
+   "said",
+   "say",
+   "to say",
+   "saying"
+  ],
+  "answer": 2,
+  "explanation": "Sau wanted là to + động từ gốc.",
+  "translation": "Mình vẫn muốn nói tiếp.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #5938360 (CK) & #6275369 (moriole)"
+ },
+ {
+  "id": "04-510b17b8",
+  "lesson": 4,
+  "text": "I want [...] you.",
+  "options": [
+   "met",
+   "meeting",
+   "to meet",
+   "meet"
+  ],
+  "answer": 2,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn gặp bạn.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #8040698 (CK) & #8964479 (dotheduyet1999)"
+ },
+ {
+  "id": "04-63952e12",
+  "lesson": 4,
+  "text": "I want [...] to her.",
+  "options": [
+   "to talk",
+   "talking",
+   "talk",
+   "talked"
+  ],
+  "answer": 0,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn nói chuyện với cô.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #261129 (CK) & #3015492 (tucm)"
+ },
+ {
+  "id": "04-648314cb",
+  "lesson": 4,
+  "text": "I want [...] the world.",
+  "options": [
+   "change",
+   "to change",
+   "changed",
+   "changing"
+  ],
+  "answer": 1,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn thay đổi thế giới.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #1814749 (sysko) & #9031479 (dotheduyet1999)"
+ },
+ {
+  "id": "04-6f2f1bdf",
+  "lesson": 4,
+  "text": "We need [...] to you.",
+  "options": [
+   "to talk",
+   "talking",
+   "talked",
+   "talk"
+  ],
+  "answer": 0,
+  "explanation": "Sau need là to + động từ gốc.",
+  "translation": "Chúng tôi cần nói chuyện với bạn.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #3181203 (CK) & #8995670 (dotheduyet1999)"
+ },
+ {
+  "id": "04-75b95038",
+  "lesson": 4,
+  "text": "I want [...] her.",
+  "options": [
+   "marry",
+   "marrying",
+   "married",
+   "to marry"
+  ],
+  "answer": 3,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn lấy cô ấy.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #321937 (CK) & #8975275 (dotheduyet1999)"
+ },
+ {
+  "id": "04-873d0dc3",
+  "lesson": 4,
+  "text": "We hope [...] on time.",
+  "options": [
+   "arriving",
+   "arrive",
+   "arrived",
+   "to arrive"
+  ],
+  "answer": 3,
+  "explanation": "Sau hope là to + động từ gốc.",
+  "translation": "Chúng tôi hy vọng là sẽ đến đúng giờ.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #1098803 (CM) & #3467879 (tucm)"
+ },
+ {
+  "id": "04-8878fa5c",
+  "lesson": 4,
+  "text": "I need [...] now.",
+  "options": [
+   "to sleep",
+   "sleeping",
+   "slept",
+   "sleep"
+  ],
+  "answer": 0,
+  "explanation": "Sau need là to + động từ gốc.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #3290766 (CM) & #6275457 (moriole)"
+ },
+ {
+  "id": "04-89ce3b48",
+  "lesson": 4,
+  "text": "We need [...] bigger.",
+  "options": [
+   "thinking",
+   "think",
+   "thought",
+   "to think"
+  ],
+  "answer": 3,
+  "explanation": "Sau need là to + động từ gốc.",
+  "translation": "Bọn mình cần nghĩ lớn hơn.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #10459896 (cheesr) & #6285770 (moriole)"
+ },
+ {
+  "id": "04-8bf264be",
+  "lesson": 4,
+  "text": "I want [...] you again.",
+  "options": [
+   "to see",
+   "see",
+   "seeing",
+   "saw"
+  ],
+  "answer": 0,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn được gặp lại bạn thêm một lần nữa.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #17494 (CK) & #8978236 (dotheduyet1999)"
+ },
+ {
+  "id": "04-8ff94c46",
+  "lesson": 4,
+  "text": "I want [...] forever.",
+  "options": [
+   "living",
+   "to live",
+   "lived",
+   "live"
+  ],
+  "answer": 1,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn sống mãi mãi.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #256167 (CK) & #11291151 (chaule3)"
+ },
+ {
+  "id": "04-94a169e1",
+  "lesson": 4,
+  "text": "Do you enjoy [...]?",
+  "options": [
+   "studying",
+   "study",
+   "to study",
+   "studied"
+  ],
+  "answer": 0,
+  "explanation": "Sau enjoy là động từ thêm ing.",
+  "translation": "Bạn có thích học không?",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #4109712 (CK) & #13666268 (leucammieuvu)"
+ },
+ {
+  "id": "04-9c3e4c11",
+  "lesson": 4,
+  "text": "We want [...] going.",
+  "options": [
+   "to keep",
+   "kept",
+   "keeping",
+   "keep"
+  ],
+  "answer": 0,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Chúng tôi muốn đi tiếp.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #5747920 (CM) & #9000346 (dotheduyet1999)"
+ },
+ {
+  "id": "04-a4765ef4",
+  "lesson": 4,
+  "text": "I want [...] a story.",
+  "options": [
+   "to hear",
+   "hear",
+   "heard",
+   "hearing"
+  ],
+  "answer": 0,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn nghe một câu chuyện.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #4829387 (Hybrid) & #11264957 (chaule3)"
+ },
+ {
+  "id": "04-a9479aea",
+  "lesson": 4,
+  "text": "I want [...] ahead.",
+  "options": [
+   "to move",
+   "move",
+   "moving",
+   "moved"
+  ],
+  "answer": 0,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn tiến về phía trước.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #5753325 (CM) & #11445141 (chaule3)"
+ },
+ {
+  "id": "04-ae2ea809",
+  "lesson": 4,
+  "text": "I wanted [...] golf.",
+  "options": [
+   "to play",
+   "play",
+   "playing",
+   "played"
+  ],
+  "answer": 0,
+  "explanation": "Sau wanted là to + động từ gốc.",
+  "translation": "Tôi đã muốn chơi gôn.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #8071473 (CK) & #9013905 (dotheduyet1999)"
+ },
+ {
+  "id": "04-b89e6611",
+  "lesson": 4,
+  "text": "I want [...] my hair.",
+  "options": [
+   "washed",
+   "wash",
+   "washing",
+   "to wash"
+  ],
+  "answer": 3,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn gội đầu.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #656800 (janmato) & #8997690 (dotheduyet1999)"
+ },
+ {
+  "id": "04-c435859e",
+  "lesson": 4,
+  "text": "I want [...] with you.",
+  "options": [
+   "go",
+   "going",
+   "to go",
+   "went"
+  ],
+  "answer": 2,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn đi cùng với bạn.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #28972 (CK) & #510221 (autuno)"
+ },
+ {
+  "id": "04-d2354ff6",
+  "lesson": 4,
+  "text": "I wanted [...] it.",
+  "options": [
+   "buying",
+   "buy",
+   "to buy",
+   "bought"
+  ],
+  "answer": 2,
+  "explanation": "Sau wanted là to + động từ gốc.",
+  "translation": "Tôi đã muốn mua nó.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #5858310 (CK) & #11412653 (chaule3)"
+ },
+ {
+  "id": "04-d301c3f1",
+  "lesson": 4,
+  "text": "I want [...] checkers.",
+  "options": [
+   "playing",
+   "to play",
+   "play",
+   "played"
+  ],
+  "answer": 1,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tôi muốn chơi cờ đam.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #8045299 (CK) & #8956041 (dotheduyet1999)"
+ },
+ {
+  "id": "04-d476bb0a",
+  "lesson": 4,
+  "text": "I want [...] you, Tom.",
+  "options": [
+   "thanked",
+   "thank",
+   "thanking",
+   "to thank"
+  ],
+  "answer": 3,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Tớ muốn cảm ơn cậu, Tom.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #2012147 (CK) & #6275743 (moriole)"
+ },
+ {
+  "id": "04-ee511a7d",
+  "lesson": 4,
+  "text": "Do you want [...] out?",
+  "options": [
+   "to go",
+   "went",
+   "going",
+   "go"
+  ],
+  "answer": 0,
+  "explanation": "Sau want là to + động từ gốc.",
+  "translation": "Bạn có muốn đi ra ngoài không?",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #3333927 (CK) & #10703684 (quoctrong018)"
+ }
+]

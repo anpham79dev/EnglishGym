@@ -1,10 +1,10 @@
 {
-    "so": 20,
-    "ten": "Giới từ chỉ nơi chốn",
-    "congThuc": "in + nơi lớn như thành phố, khu phố. On + tên đường. At + địa chỉ hoặc điểm chính xác.",
-    "dungKhi": "nói một thứ ở đâu. Đi từ rộng đến hẹp là in, on, at.",
-    "haySai": "đi xe buýt, tàu hỏa, xe đạp thì dùng on, nhưng đi ô tô thì dùng in: “in a car”, không phải “on a car”.",
-    "cau": [
+    "id": 20,
+    "name": "Giới từ chỉ nơi chốn",
+    "formula": "in + nơi lớn như thành phố, khu phố. On + tên đường. At + địa chỉ hoặc điểm chính xác.",
+    "usage": "nói một thứ ở đâu. Đi từ rộng đến hẹp là in, on, at.",
+    "pitfall": "đi xe buýt, tàu hỏa, xe đạp thì dùng on, nhưng đi ô tô thì dùng in: “in a car”, không phải “on a car”.",
+    "examples": [
         [
             "VOA nằm ở Washington, D.C.",
             "VOA is located in Washington, D.C."

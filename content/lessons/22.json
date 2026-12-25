@@ -1,11 +1,11 @@
 {
-    "so": 22,
-    "ten": "Từ chỉ mức thường xuyên",
-    "congThuc": "always đứng trước động từ thường, đứng sau be và sau trợ động từ như will, have.",
-    "dungKhi": "nói một việc xảy ra thường xuyên đến mức nào.",
-    "haySai": "“I eat always seafood” phải là “I always eat seafood”.",
-    "them": "Occasionally đứng được ở đầu, giữa hoặc cuối câu mà nghĩa không đổi. Always thì hầu như chỉ đứng giữa.",
-    "cau": [
+    "id": 22,
+    "name": "Từ chỉ mức thường xuyên",
+    "formula": "always đứng trước động từ thường, đứng sau be và sau trợ động từ như will, have.",
+    "usage": "nói một việc xảy ra thường xuyên đến mức nào.",
+    "pitfall": "“I eat always seafood” phải là “I always eat seafood”.",
+    "note": "Occasionally đứng được ở đầu, giữa hoặc cuối câu mà nghĩa không đổi. Always thì hầu như chỉ đứng giữa.",
+    "examples": [
         [
             "Tôi luôn ăn hải sản.",
             "I always eat seafood."

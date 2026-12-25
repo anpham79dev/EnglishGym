@@ -1,76 +1,76 @@
 // Đọc câu, nói để máy nghe, rảnh tay. Dùng giọng và bộ nhận dạng có sẵn trong trình duyệt.
-const loa = window.speechSynthesis
-const giong = (lang) => {
-    const ds = loa?.getVoices().filter((v) => v.lang.replace('_', '-').startsWith(lang)) ?? []
-    return ds.find((v) => /google|natural|samantha/i.test(v.name)) ?? ds[0]
+const synth = window.speechSynthesis
+const voiceFor = (lang) => {
+    const voices = synth?.getVoices().filter((v) => v.lang.replace('_', '-').startsWith(lang)) ?? []
+    return voices.find((v) => /google|natural|samantha/i.test(v.name)) ?? voices[0]
 }
-export const coGiongViet = () => !!giong('vi')
-export const khiCoGiong = (viec) => loa?.addEventListener?.('voiceschanged', viec)
-export const cho = (ms) => new Promise((r) => setTimeout(r, ms))
+export const hasVietVoice = () => !!voiceFor('vi')
+export const onVoicesReady = (callback) => synth?.addEventListener?.('voiceschanged', callback)
+export const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
-let luot = 0
-export function im() {
-    luot++
-    loa?.cancel()
+let turn = 0
+export function silence() {
+    turn++
+    synth?.cancel()
 }
-const docMot = (chu, lang, toc) =>
-    new Promise((xong) => {
-        if (!loa) return xong()
-        const u = new SpeechSynthesisUtterance(chu)
-        Object.assign(u, { lang, rate: toc, voice: giong(lang.slice(0, 2) === 'vi' ? 'vi' : 'en-US') ?? null })
-        u.onend = u.onerror = xong
-        loa.speak(u)
+const speakOne = (text, lang, rate) =>
+    new Promise((done) => {
+        if (!synth) return done()
+        const u = new SpeechSynthesisUtterance(text)
+        Object.assign(u, { lang, rate, voice: voiceFor(lang.slice(0, 2) === 'vi' ? 'vi' : 'en-US') ?? null })
+        u.onend = u.onerror = done
+        synth.speak(u)
     })
 
 /** Đọc lần lượt từng câu, báo câu đang đọc để tô sáng. Gọi lần mới thì lần cũ tự dừng. */
-export async function doc(cau, { tu = 0, khiDoc = () => {}, toc = 0.95 } = {}) {
-    im()
-    const toi = luot
-    for (let i = tu; i < cau.length && toi === luot; i++) {
-        khiDoc(i)
-        await docMot(cau[i], 'en-US', toc)
+export async function speak(sentences, { from = 0, onRead = () => {}, rate = 0.95 } = {}) {
+    silence()
+    const mine = turn
+    for (let i = from; i < sentences.length && mine === turn; i++) {
+        onRead(i)
+        await speakOne(sentences[i], 'en-US', rate)
     }
-    if (toi === luot) khiDoc(-1)
-    return toi === luot
+    if (mine === turn) onRead(-1)
+    return mine === turn
 }
 
 /** Rảnh tay: đọc tiếng Việt, chờ 4 giây, đọc tiếng Anh hai lần. */
-export async function ranhTay(ds, tu, khiDoc) {
-    im()
-    const toi = luot
-    const buoc = [
-        (c) => docMot(c.vi, 'vi-VN', 1),
-        () => cho(4000),
-        (c) => (khiDoc(null, true), docMot(c.en, 'en-US', 0.95)),
-        () => cho(700),
-        (c) => docMot(c.en, 'en-US', 0.95),
-        () => cho(1200),
+export async function handsFree(items, from, onRead) {
+    silence()
+    const mine = turn
+    const steps = [
+        (c) => speakOne(c.vi, 'vi-VN', 1),
+        () => wait(4000),
+        (c) => (onRead(null, true), speakOne(c.en, 'en-US', 0.95)),
+        () => wait(700),
+        (c) => speakOne(c.en, 'en-US', 0.95),
+        () => wait(1200),
     ]
-    for (let i = tu; i < ds.length; i++) {
-        khiDoc(i, false)
-        for (const b of buoc) {
-            await b(ds[i])
-            if (toi !== luot) return false
+    for (let i = from; i < items.length; i++) {
+        onRead(i, false)
+        for (const step of steps) {
+            await step(items[i])
+            if (mine !== turn) return false
         }
     }
     return true
 }
 
-const May = window.SpeechRecognition ?? window.webkitSpeechRecognition
-export const coMayNghe = !!May
+const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition
+export const canListen = !!Recognition
 /** Nghe một câu tiếng Anh. Không nghe ra gì thì báo lỗi. */
-export const ngheNoi = () =>
-    new Promise((ok, loi) => {
-        im()
-        const m = new May()
-        Object.assign(m, { lang: 'en-US', interimResults: false, maxAlternatives: 1 })
-        let chu = ''
-        let ma = ''
-        m.onresult = (e) => (chu = [...e.results].map((r) => r[0].transcript).join(' '))
-        m.onerror = (e) => (ma = e.error)
-        m.onend = () =>
-            chu
-                ? ok(chu)
-                : loi(new Error(ma === 'not-allowed' ? 'Micro đang bị chặn.' : 'Máy chưa nghe ra, thử nói lại.'))
-        m.start()
+export const listen = () =>
+    new Promise((ok, fail) => {
+        silence()
+        const recognizer = new Recognition()
+        Object.assign(recognizer, { lang: 'en-US', interimResults: false, maxAlternatives: 1 })
+        let text = ''
+        let errorCode = ''
+        recognizer.onresult = (e) => (text = [...e.results].map((r) => r[0].transcript).join(' '))
+        recognizer.onerror = (e) => (errorCode = e.error)
+        recognizer.onend = () =>
+            text
+                ? ok(text)
+                : fail(new Error(errorCode === 'not-allowed' ? 'Micro đang bị chặn.' : 'Máy chưa nghe ra, thử nói lại.'))
+        recognizer.start()
     })

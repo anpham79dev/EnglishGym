@@ -1,10 +1,10 @@
 {
-    "so": 24,
-    "ten": "Kể lại lời người khác",
-    "congThuc": "người nói + said + (that) + câu được kể lại. Có that hay không đều được.",
-    "dungKhi": "báo cho người khác biết ai đó đã nói gì, mà không cần đúng từng chữ.",
-    "haySai": "giữ nguyên you khi kể lại là sai người. “You need to show lots of cars” kể lại thành “She said that we need to show lots of cars”.",
-    "cau": [
+    "id": 24,
+    "name": "Kể lại lời người khác",
+    "formula": "người nói + said + (that) + câu được kể lại. Có that hay không đều được.",
+    "usage": "báo cho người khác biết ai đó đã nói gì, mà không cần đúng từng chữ.",
+    "pitfall": "giữ nguyên you khi kể lại là sai người. “You need to show lots of cars” kể lại thành “She said that we need to show lots of cars”.",
+    "examples": [
         [
             "Cô ấy nói chúng ta cần quay nhiều xe.",
             "She said that we need to show lots of cars."

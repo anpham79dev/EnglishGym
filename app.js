@@ -1,624 +1,624 @@
 import Alpine from './alpine.js'
-import * as c from './core.js'
-import * as kho from './store.js'
-import * as v from './voice.js'
-import { ghiAm, fileAm } from './recorder.js'
-import { THE, GOC, LOAI_TU, NHOM, TEN_THEM, DE_DU_PHONG } from './grammar.js'
+import * as core from './core.js'
+import * as store from './store.js'
+import * as voice from './voice.js'
+import { recordAudio, audioFile } from './recorder.js'
+import { CARDS, CORE_RULES, WORD_TYPES, LESSON_GROUPS, EXTRA_LESSON_NAMES, SPARE_TOPICS } from './grammar.js'
 
-const lich = await (await fetch('lich.json')).json()
-const VIEC = {
-    1: ['on', 'the', 'noi', 'gui', 'noiLai'],
-    2: ['on', 'nghe', 'doc', 'nguPhap', 'noi'],
-    3: ['nghe', 'onDe', 'noi', 'gui'],
+const schedule = await (await fetch('schedule.json')).json()
+const STEP_KEYS = {
+    1: ['review', 'card', 'speak', 'send', 'speakAgain'],
+    2: ['review', 'listen', 'read', 'grammar', 'speak'],
+    3: ['listen', 'reviewTopic', 'speak', 'send'],
 }
-const nho = {
-    lay: (k) => JSON.parse(localStorage.getItem('eg:' + k) ?? 'null'),
-    giu: (k, x) => localStorage.setItem('eg:' + k, JSON.stringify(x)),
+const local = {
+    get: (k) => JSON.parse(localStorage.getItem('eg:' + k) ?? 'null'),
+    set: (k, x) => localStorage.setItem('eg:' + k, JSON.stringify(x)),
 }
-const chep = (chu) =>
-    navigator.clipboard?.writeText(chu).then(() => true, () => false) ?? Promise.resolve(false)
+const copyText = (text) =>
+    navigator.clipboard?.writeText(text).then(() => true, () => false) ?? Promise.resolve(false)
 
-const MAU = ['#d8371f', '#ffc629', '#1d4ed8', '#ff9cc0', '#06754a']
-const vachTrong = () => Array.from({ length: 60 }, () => ({ cao: 6, bi: false }))
+const TONE_COLORS = ['#d8371f', '#ffc629', '#1d4ed8', '#ff9cc0', '#06754a']
+const emptyBars = () => Array.from({ length: 60 }, () => ({ height: 6, stuck: false }))
 
 // Những thứ không cần Alpine theo dõi
-let dungGhi = null
-let fileGui = null
-let khoaManHinh = null
+let stopRecorder = null
+let shareFile = null
+let wakeLock = null
 
-Alpine.data('web', () => ({
+Alpine.data('app', () => ({
     // ---------- Dữ liệu ----------
-    topic: [], take: [], sentence: [], question: [],
-    man: 'homNay', ngay: c.homNayMay(), sanSang: false, tin: '', chon: null,
-    moBuoc: null, phu: null, // phu: lớp phủ đang mở: noi, on, gui, lich, ranhTay, xemDe
-    GOC, LOAI_TU, NHOM, DE_DU_PHONG, coMayNghe: v.coMayNghe, coGiongViet: v.coGiongViet(),
+    topics: [], takes: [], sentences: [], questions: [],
+    screen: 'home', today: core.localToday(), ready: false, toast: '', choice: null,
+    openStep: null, overlay: null, // overlay: speak, review, send, calendar, handsFree, topic
+    CORE_RULES, WORD_TYPES, LESSON_GROUPS, SPARE_TOPICS, canListen: voice.canListen, hasVietVoice: voice.hasVietVoice(),
 
-    MAN: [['homNay', 'Hôm nay', 'house'], ['de', 'Đề', 'target'], ['nguPhap', 'Ngữ pháp', 'book-open'], ['cau', 'Câu', 'library']],
-    ICON: {
-        on: 'layers', the: 'book-open', noi: 'mic', gui: 'send', noiLai: 'repeat',
-        nghe: 'headphones', doc: 'book-text', nguPhap: 'pencil-line', onDe: 'layers',
+    SCREENS: [['home', 'Hôm nay', 'house'], ['topics', 'Đề', 'target'], ['grammar', 'Ngữ pháp', 'book-open'], ['sentences', 'Câu', 'library']],
+    STEP_ICONS: {
+        review: 'layers', card: 'book-open', speak: 'mic', send: 'send', speakAgain: 'repeat',
+        listen: 'headphones', read: 'book-text', grammar: 'pencil-line', reviewTopic: 'layers',
     },
-    O_LICH: { daHoc: 'Đã học', sapToi: 'Sắp tới', nghi: 'Nghỉ', lo: 'Lỡ' },
+    CALENDAR_LEGEND: { done: 'Đã học', upcoming: 'Sắp tới', rest: 'Nghỉ', missed: 'Lỡ' },
 
     async init() {
-        this.$watch('phu', (p) => document.documentElement.classList.toggle('khoaCuon', !!p))
-        Object.assign(this, await kho.docHet())
-        const chon = nho.lay('chon')
-        if (chon?.ngay === this.ngay) this.chon = chon.gi
-        this.raDe = nho.lay('raDe')
-        this.banNhap = (await kho.layAm('nhap')) ?? null
-        this.sanSang = true
-        v.khiCoGiong(() => (this.coGiongViet = v.coGiongViet()))
+        this.$watch('overlay', (p) => document.documentElement.classList.toggle('no-scroll', !!p))
+        Object.assign(this, await store.readAll())
+        const choice = local.get('choice')
+        if (choice?.date === this.today) this.choice = choice.what
+        this.quizDraft = local.get('quizDraft')
+        this.draft = (await store.getAudio('draft')) ?? null
+        this.ready = true
+        voice.onVoicesReady(() => (this.hasVietVoice = voice.hasVietVoice()))
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden) return this.dungRanhTay()
-            if (!this.phu) this.ngay = c.homNayMay()
+            if (document.hidden) return this.pauseHandsFree()
+            if (!this.overlay) this.today = core.localToday()
         })
     },
-    bao(tin) {
-        this.tin = tin
-        clearTimeout(this._hen)
-        this._hen = setTimeout(() => (this.tin = ''), 5000)
+    notify(message) {
+        this.toast = message
+        clearTimeout(this._toastTimer)
+        this._toastTimer = setTimeout(() => (this.toast = ''), 5000)
     },
-    async ghi(theoKho) {
+    async save(byStore) {
         try {
-            await kho.luu(theoKho)
+            await store.save(byStore)
         } catch (e) {
-            this.bao('Không lưu được: ' + e.message)
+            this.notify('Không lưu được: ' + e.message)
             throw e
         }
-        for (const [k, ds] of Object.entries(theoKho)) {
-            const moi = new Map(ds.map((m) => [m.id, m]))
-            this[k] = [...this[k].filter((m) => !moi.has(m.id)), ...ds]
+        for (const [k, items] of Object.entries(byStore)) {
+            const fresh = new Map(items.map((m) => [m.id, m]))
+            this[k] = [...this[k].filter((m) => !fresh.has(m.id)), ...items]
         }
     },
-    sang(man) {
-        v.im()
-        this.man = man
-        this.baiMo = null
+    goTo(screen) {
+        voice.silence()
+        this.screen = screen
+        this.openedLesson = null
         scrollTo(0, 0)
     },
-    dong() {
-        v.im()
-        this.phu = null
-        this.ngay = c.homNayMay()
+    close() {
+        voice.silence()
+        this.overlay = null
+        this.today = core.localToday()
     },
 
     // ---------- Hôm nay ----------
-    get noi_() {
-        return this.take.filter((t) => !t.daBo).sort((a, b) => a.luc - b.luc)
+    get spokenTakes() {
+        return this.takes.filter((t) => !t.discarded).sort((a, b) => a.createdAt - b.createdAt)
     },
-    get hn() {
-        return c.buoiNay(lich, this.noi_, this.ngay, this.chon)
+    get plan() {
+        return core.todayPlan(schedule, this.spokenTakes, this.today, this.choice)
     },
-    get cacBuoc() {
-        const { de, ngay } = this.hn.buoi
-        return lich.buoc[ngay].map((ten, i) => ({
-            viec: VIEC[ngay][i],
-            ten: ten.replace(/, [^,]*phút$/, ''),
-            phut: (ngay === 3 && de < 6 ? ten.replace('2 phút', '1 phút') : ten).match(/[^,]*phút$/)?.[0].trim(),
+    get steps() {
+        const { topicId, day } = this.plan.session
+        return schedule.steps[day].map((name, i) => ({
+            key: STEP_KEYS[day][i],
+            name: name.replace(/, [^,]*phút$/, ''),
+            minutes: (day === 3 && topicId < 6 ? name.replace('2 phút', '1 phút') : name).match(/[^,]*phút$/)?.[0].trim(),
         }))
     },
-    get takeNay() {
-        const { de, ngay } = this.hn.buoi
-        return this.noi_.filter((t) => t.ngay === this.ngay && t.de === de && t.loai === ngay).at(-1)
+    get todayTake() {
+        const { topicId, day } = this.plan.session
+        return this.spokenTakes.filter((t) => t.date === this.today && t.topicId === topicId && t.kind === day).at(-1)
     },
-    xongBuoc(viec) {
-        if (viec === 'on') return !this.denHan.length
-        if (viec === 'noi') return !!this.takeNay
-        if (viec === 'gui') return this.takeNay?.soBi != null
-        if (viec === 'nghe') return this.hn.buoi.ngay === 2 && this.de(this.hn.buoi.de).nghe?.length === 2
+    isStepDone(step) {
+        if (step === 'review') return !this.dueToday.length
+        if (step === 'speak') return !!this.todayTake
+        if (step === 'send') return this.todayTake?.stuckCount != null
+        if (step === 'listen') return this.plan.session.day === 2 && this.topicOf(this.plan.session.topicId).listenAnswers?.length === 2
         return false
     },
     /** Lần nói ngày 1 hoặc 3 gần nhất chưa dán kết quả, không tính buổi đang mở. */
-    get choDan() {
-        return this.noi_.filter((t) => [1, 3].includes(t.loai) && t.soBi == null && t.ngay < this.ngay).at(-1)
+    get awaitingFeedback() {
+        return this.spokenTakes.filter((t) => [1, 3].includes(t.kind) && t.stuckCount == null && t.date < this.today).at(-1)
     },
-    get kiemLai() {
-        const nay = this.noi_.filter((t) => t.ngay === this.ngay && t.loai === 'kiemLai').at(-1)
-        if (this.hn.kieu === 'cua' || this.hn.kieu === 'chuaBatDau') return null
-        if (nay) return { de: nay.de, xong: nay }
-        if (this.hn.buoi?.ngay !== 2 && c.conLai(lich, this.noi_).length) return null
-        const dat = {}
-        for (let i = 1; i <= 15; i++) if (this.tienDo(i).ngayDat) dat[i] = this.tienDo(i).ngayDat
-        const de = c.deCanKiemLai(this.noi_, dat, this.ngay)
-        return de ? { de } : null
+    get recheck() {
+        const done = this.spokenTakes.filter((t) => t.date === this.today && t.kind === 'recheck').at(-1)
+        if (this.plan.kind === 'gate' || this.plan.kind === 'notStarted') return null
+        if (done) return { topicId: done.topicId, done }
+        if (this.plan.session?.day !== 2 && core.remainingSessions(schedule, this.spokenTakes).length) return null
+        const passedDates = {}
+        for (let i = 1; i <= 15; i++) if (this.progressOf(i).passedOn) passedDates[i] = this.progressOf(i).passedOn
+        const topicId = core.topicToRecheck(this.spokenTakes, passedDates, this.today)
+        return topicId ? { topicId } : null
     },
-    get chuoi() {
-        return c.chuoiTuan(this.noi_, this.ngay, lich)
+    get streak() {
+        return core.weekStreak(this.spokenTakes, this.today, schedule)
     },
-    get tuan() {
-        const dau = c.thuHai(this.ngay)
-        return ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((thu, i) => {
-            const ngay = c.congNgay(dau, i)
-            return { thu, ngay, noi: this.noi_.some((t) => t.ngay === ngay) }
+    get week() {
+        const monday = core.mondayOf(this.today)
+        return ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((weekday, i) => {
+            const date = core.addDays(monday, i)
+            return { weekday, date, spoken: this.spokenTakes.some((t) => t.date === date) }
         })
     },
-    mucTieu: c.mucTieu,
-    get soCua() {
-        return c.soCua(lich, this.noi_, this.sentence.filter((s) => s.loai === 'nguPhap'), this.ngay)
+    targetSeconds: core.targetSeconds,
+    get gate() {
+        return core.gateStats(schedule, this.spokenTakes, this.sentences.filter((s) => s.kind === 'grammar'), this.today)
     },
-    get deCua3() {
-        return c.chonDe(this.ngay).map((de) => ({ de, take: this.soCua.noi.find((t) => t.de === de) }))
+    get gate3Topics() {
+        return core.pickTopics(this.today).map((topicId) => ({ topicId, take: this.gate.spoken.find((t) => t.topicId === topicId) }))
     },
-    get cua2() {
-        return this.ngay < '2027-02-01'
+    get isGate2() {
+        return this.today < '2027-02-01'
     },
-    get vuaDat() {
-        return this.cacDe.find((d) => d.ngayDat === this.ngay)
+    get justPassed() {
+        return this.allTopics.find((d) => d.passedOn === this.today)
     },
-    get nhacBanSao() {
-        const luc = nho.lay('banSao') ?? this.noi_[0]?.luc
-        return this.man && luc && Date.now() - luc > 6.5 * 864e5
+    get backupDue() {
+        const since = local.get('lastBackup') ?? this.spokenTakes[0]?.createdAt
+        return this.screen && since && Date.now() - since > 6.5 * 864e5
     },
-    get conBuoi() {
-        return c.conLai(lich, this.noi_).length > 0
+    get hasSessionsLeft() {
+        return core.remainingSessions(schedule, this.spokenTakes).length > 0
     },
-    hocLuon(gi = true) {
-        this.chon = gi
-        nho.giu('chon', { ngay: this.ngay, gi })
+    studyNow(what = true) {
+        this.choice = what
+        local.set('choice', { date: this.today, what })
     },
-    oLich: [],
-    moLich() {
-        this.oLich = c.caLich(lich, this.noi_, this.ngay)
-        this.phu = 'lich'
+    calendarDays: [],
+    openCalendar() {
+        this.calendarDays = core.buildCalendar(schedule, this.spokenTakes, this.today)
+        this.overlay = 'calendar'
     },
 
     // ---------- Áp phích ----------
     /** Màu xếp lệch hàng để hai tấm cạnh nhau không trùng, cả khi xếp 2 cột lẫn 5 cột. */
-    mauDe: (id) => 'm' + [0, 1, 2, 3, 4, 2, 3, 4, 0, 1, 4, 0, 1, 2, 3][id - 1],
-    mauBai: (so) => 'm' + NHOM.findIndex(([, ds]) => ds.includes(so)),
-    get mauNay() {
-        return this.hn.buoi && this.hn.kieu === 'buoi' ? this.mauDe(this.hn.buoi.de) : { cua: 'm2', chuaBatDau: 'm0', hetBuoi: 'm4' }[this.hn.kieu] ?? 'm3'
+    topicTone: (id) => 'tone' + [0, 1, 2, 3, 4, 2, 3, 4, 0, 1, 4, 0, 1, 2, 3][id - 1],
+    lessonTone: (id) => 'tone' + LESSON_GROUPS.findIndex(([, items]) => items.includes(id)),
+    get todayTone() {
+        return this.plan.session && this.plan.kind === 'session' ? this.topicTone(this.plan.session.topicId) : { gate: 'tone2', notStarted: 'tone0', finished: 'tone4' }[this.plan.kind] ?? 'tone3'
     },
-    get tranhNay() {
-        return this.hn.buoi && this.hn.kieu === 'buoi' ? this.hn.buoi.de : { cua: 'cua', chuaBatDau: 1, hetBuoi: 5 }[this.hn.kieu] ?? 'nghi'
+    get todayArt() {
+        return this.plan.session && this.plan.kind === 'session' ? this.plan.session.topicId : { gate: 'gate', notStarted: 1, finished: 5 }[this.plan.kind] ?? 'rest'
     },
-    get deOn() {
-        return this.theOn?.de ?? this.hn.buoi?.de ?? 1
+    get reviewTopicId() {
+        return this.reviewCard?.topicId ?? this.plan.session?.topicId ?? 1
     },
-    get mauPhu() {
-        const de = { noi: () => this.n.de, on: () => (this.theOn ? this.deOn : 5), ranhTay: () => this.r.ds[this.r.i].de, xemDe: () => this.deMo }[this.phu]
-        return de ? 'ap ' + this.mauDe(de()) : ''
+    get overlayTone() {
+        const pick = { speak: () => this.recording.topicId, review: () => (this.reviewCard ? this.reviewTopicId : 5), handsFree: () => this.handsFree.items[this.handsFree.i].topicId, topic: () => this.openTopicId }[this.overlay]
+        return pick ? 'poster ' + this.topicTone(pick()) : ''
     },
     /** Thanh trạng thái của điện thoại lấy đúng màu đang phủ mép trên màn hình. */
-    toThanh() {
-        const mau = this.mauPhu.slice(3) || (!this.phu && this.sanSang && (this.man === 'homNay' ? this.mauNay : this.baiMo ? this.mauBai(this.baiMo.so) : ''))
-        const goc = ['#ffffff', '#10143a']
-        document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => (m.content = mau ? MAU[mau[1]] : goc[i]))
+    tintStatusBar() {
+        const tone = this.overlayTone.replace('poster ', '') || (!this.overlay && this.ready && (this.screen === 'home' ? this.todayTone : this.openedLesson ? this.lessonTone(this.openedLesson.id) : ''))
+        const base = ['#ffffff', '#10143a']
+        document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => (m.content = tone ? TONE_COLORS[tone.at(-1)] : base[i]))
     },
 
     // ---------- Đề ----------
-    de(id) {
-        const t = this.topic.find((x) => x.id === id)
-        return { id, ten: lich.tenDe[id], en: THE[id - 1].en, ...t }
+    topicOf(id) {
+        const t = this.topics.find((x) => x.id === id)
+        return { id, name: schedule.topicNames[id], en: CARDS[id - 1].en, ...t }
     },
-    tienDo(id) {
-        return c.tienDo(this.noi_, id)
+    progressOf(id) {
+        return core.topicProgress(this.spokenTakes, id)
     },
-    get cacDe() {
-        return Array.from({ length: 15 }, (_, i) => ({ ...this.de(i + 1), ...this.tienDo(i + 1) }))
+    get allTopics() {
+        return Array.from({ length: 15 }, (_, i) => ({ ...this.topicOf(i + 1), ...this.progressOf(i + 1) }))
     },
-    deMo: null,
-    moDe(id) {
-        this.deMo = id
-        this.phu = 'xemDe'
+    openTopicId: null,
+    openTopic(id) {
+        this.openTopicId = id
+        this.overlay = 'topic'
     },
-    get soDat() {
-        return this.cacDe.filter((d) => d.trangThai === 'dat').length
+    get passedCount() {
+        return this.allTopics.filter((d) => d.status === 'passed').length
     },
     /** Dải nói của lần đầu và lần mới nhất, để đặt cạnh nhau mà so. */
-    daiCua(de) {
-        const co = this.noi_.filter((t) => t.de === de && t.soBi != null)
-        const dau = co.find((t) => t.loai === 1)
-        const cuoi = co.at(-1)
-        return [dau && ['Ngày đầu', dau], cuoi && cuoi !== dau && ['Mới nhất', cuoi]]
+    stripsOf(topicId) {
+        const graded = this.spokenTakes.filter((t) => t.topicId === topicId && t.stuckCount != null)
+        const first = graded.find((t) => t.kind === 1)
+        const latest = graded.at(-1)
+        return [first && ['Ngày đầu', first], latest && latest !== first && ['Mới nhất', latest]]
             .filter(Boolean)
-            .map(([ten, t]) => ({ ten, soBi: t.soBi, het: Math.min(100, (t.giay / c.mucTieu(t.de, t.loai)) * 100), manh: c.manhDai(t) }))
+            .map(([name, t]) => ({ label: name, stuckCount: t.stuckCount, spoken: Math.min(100, (t.seconds / core.targetSeconds(t.topicId, t.kind)) * 100), segments: core.speechSegments(t) }))
     },
-    TRANG_THAI: { chuaLuyen: 'Chưa luyện', dangLuyen: 'Đang luyện', dat: 'Đạt', quayLai: 'Cần quay lại' },
-    async thayDe(id, ten) {
-        const moi = DE_DU_PHONG.find((d) => d[0] === ten)
-        await this.ghi({ topic: [{ ...this.de(id), ten: ten || lich.tenDe[id], en: moi?.[1] ?? THE[id - 1].en }] })
+    STATUS_LABELS: { new: 'Chưa luyện', practicing: 'Đang luyện', passed: 'Đạt', retry: 'Cần quay lại' },
+    async swapTopic(id, name) {
+        const fresh = SPARE_TOPICS.find((d) => d[0] === name)
+        await this.save({ topics: [{ ...this.topicOf(id), name: name || schedule.topicNames[id], en: fresh?.[1] ?? CARDS[id - 1].en }] })
     },
-    async ngheLai(de, dau) {
-        const ds = this.noi_.filter((t) => t.de === de)
-        for (const t of dau ? ds : ds.reverse()) {
-            const am = await kho.layAm(t.id)
-            if (!am) continue
-            v.im()
-            this._may?.pause()
-            this._may = new Audio(URL.createObjectURL(am.blob))
-            return this._may.play()
+    async playTake(topicId, fromFirst) {
+        const takes = this.spokenTakes.filter((t) => t.topicId === topicId)
+        for (const t of fromFirst ? takes : takes.reverse()) {
+            const audio = await store.getAudio(t.id)
+            if (!audio) continue
+            voice.silence()
+            this._player?.pause()
+            this._player = new Audio(URL.createObjectURL(audio.blob))
+            return this._player.play()
         }
-        this.bao('Máy này không có bản ghi của đề này.')
+        this.notify('Máy này không có bản ghi của đề này.')
     },
 
     // ---------- Nói và ghi âm ----------
-    n: null, banNhap: null,
-    moNoi(de, loai, luu = true) {
-        this.n = { de, loai, luu, toiDa: c.mucTieu(de, loai), giay: 0, bi: 0, viBi: [], dang: false, loi: '', vach: vachTrong() }
-        this.phu = 'noi'
-        v.im()
+    recording: null, draft: null,
+    openSpeak(topicId, kind, persist = true) {
+        this.recording = { topicId, kind, persist, maxSeconds: core.targetSeconds(topicId, kind), seconds: 0, stuckCount: 0, stuckAt: [], active: false, error: '', bars: emptyBars() }
+        this.overlay = 'speak'
+        voice.silence()
     },
-    async batDau() {
-        const n = this.n
-        n.loi = ''
-        Object.assign(n, { bi: 0, viBi: [], giay: 0, vach: vachTrong() })
+    async startRecording() {
+        const n = this.recording
+        n.error = ''
+        Object.assign(n, { stuckCount: 0, stuckAt: [], seconds: 0, bars: emptyBars() })
         navigator.storage?.persist?.()
-        const { de, loai } = n
+        const { topicId, kind } = n
         try {
-            dungGhi = await ghiAm({
-                toiDa: n.toiDa,
-                moiGiay: (g, to) => {
-                    const v = this.n.vach[Math.min(59, Math.floor((g / n.toiDa) * 60))]
-                    this.n.giay = Math.floor(g)
-                    v.cao = Math.max(v.cao, 12 + to * 88)
+            stopRecorder = await recordAudio({
+                maxSeconds: n.maxSeconds,
+                onTick: (elapsed, loudness) => {
+                    const bar = this.recording.bars[Math.min(59, Math.floor((elapsed / n.maxSeconds) * 60))]
+                    this.recording.seconds = Math.floor(elapsed)
+                    bar.height = Math.max(bar.height, 12 + loudness * 88)
                 },
-                luuTam: (blob, giay) => n.luu && kho.luuAm('nhap', { blob, giay, de, loai, bi: this.n.bi, viBi: [...this.n.viBi], ngay: this.ngay }).catch(() => {}),
-                xong: (blob, giay) => this.noiXong(blob, giay),
+                onAutosave: (blob, seconds) => n.persist && store.saveAudio('draft', { blob, seconds, topicId, kind, stuckCount: this.recording.stuckCount, stuckAt: [...this.recording.stuckAt], date: this.today }).catch(() => {}),
+                onDone: (blob, seconds) => this.onRecorded(blob, seconds),
             })
-            this.n.dang = true
+            this.recording.active = true
         } catch (e) {
-            this.n.loi = e.message
+            this.recording.error = e.message
         }
     },
-    dungNoi: () => dungGhi?.(),
-    bamBi() {
-        const n = this.n
-        n.bi++
-        n.viBi.push(n.giay)
-        n.vach[Math.min(59, Math.floor((n.giay / n.toiDa) * 60))].bi = true
+    stopRecording: () => stopRecorder?.(),
+    markStuck() {
+        const n = this.recording
+        n.stuckCount++
+        n.stuckAt.push(n.seconds)
+        n.bars[Math.min(59, Math.floor((n.seconds / n.maxSeconds) * 60))].stuck = true
     },
-    async noiXong(blob, giay) {
-        const { de, loai, luu, bi, viBi } = this.n
-        this.n.dang = false
-        if (luu && giay < 5) return (this.n.loi = 'Mới nói chưa tới 5 giây nên không lưu. Thử lại nhé.')
-        const t = luu && (await this.luuLanNoi({ blob, giay, de, loai, bi, viBi: [...viBi], ngay: this.ngay }))
-        this.phu = null
-        if (t && t.soBi == null) this.moGui(t)
+    async onRecorded(blob, seconds) {
+        const { topicId, kind, persist, stuckCount, stuckAt } = this.recording
+        this.recording.active = false
+        if (persist && seconds < 5) return (this.recording.error = 'Mới nói chưa tới 5 giây nên không lưu. Thử lại nhé.')
+        const t = persist && (await this.saveTake({ blob, seconds, topicId, kind, stuckCount, stuckAt: [...stuckAt], date: this.today }))
+        this.overlay = null
+        if (t && t.stuckCount == null) this.openSend(t)
     },
-    async luuLanNoi({ blob, giay, de, loai, bi, viBi, ngay }) {
-        const tuDem = loai === 2 || loai === 'kiemLai'
-        const nghe = loai === 2 && this.de(de).nghe ? this.de(de).nghe.filter(Boolean).length : null
+    async saveTake({ blob, seconds, topicId, kind, stuckCount, stuckAt, date }) {
+        const selfCounted = kind === 2 || kind === 'recheck'
+        const listenScore = kind === 2 && this.topicOf(topicId).listenAnswers ? this.topicOf(topicId).listenAnswers.filter(Boolean).length : null
         const t = {
-            id: crypto.randomUUID(), de, loai, ngay, luc: Date.now(),
-            giay: Math.round(giay), soBi: tuDem ? bi : null, nghe, ...(tuDem && viBi && { viBi }),
+            id: crypto.randomUUID(), topicId, kind, date, createdAt: Date.now(),
+            seconds: Math.round(seconds), stuckCount: selfCounted ? stuckCount : null, listenScore, ...(selfCounted && stuckAt && { stuckAt }),
         }
         // Giữ ghi âm trước, để lỡ lỗi giữa chừng thì vẫn còn bản nháp.
-        await kho.luuAm(t.id, { blob, giay })
-        await this.ghi({ take: [t] })
-        await kho.xoaAm('nhap')
-        this.banNhap = null
+        await store.saveAudio(t.id, { blob, seconds })
+        await this.save({ takes: [t] })
+        await store.deleteAudio('draft')
+        this.draft = null
         // Mỗi đề chỉ giữ bản đầu và bản cuối.
-        for (const cu of this.noi_.filter((x) => x.de === de).slice(1, -1)) await kho.xoaAm(cu.id)
-        if (loai === 2) await this.themCau(de)
-        this.moBuoc = 'gui'
-        if (loai === 'kiemLai') this.xemDat(de)
+        for (const old of this.spokenTakes.filter((x) => x.topicId === topicId).slice(1, -1)) await store.deleteAudio(old.id)
+        if (kind === 2) await this.addSentences(topicId)
+        this.openStep = 'send'
+        if (kind === 'recheck') this.celebrateIfPassed(topicId)
         return t
     },
-    async cuuNhap(giu) {
-        if (giu) await this.luuLanNoi(this.banNhap)
-        else await kho.xoaAm('nhap')
-        this.banNhap = null
+    async resolveDraft(keep) {
+        if (keep) await this.saveTake(this.draft)
+        else await store.deleteAudio('draft')
+        this.draft = null
     },
-    async boLanNoi(t) {
-        if (!(await this.hoiLai('Bỏ lần nói này?', 'Bản ghi bị xoá và buổi học tính là chưa nói.', 'Bỏ lần nói'))) return
-        await this.ghi({ take: [{ ...t, daBo: true }] })
-        await kho.xoaAm(t.id)
+    async discardTake(t) {
+        if (!(await this.ask('Bỏ lần nói này?', 'Bản ghi bị xoá và buổi học tính là chưa nói.', 'Bỏ lần nói'))) return
+        await this.save({ takes: [{ ...t, discarded: true }] })
+        await store.deleteAudio(t.id)
     },
 
     // ---------- Gemini ----------
-    g: null,
-    async moGui(t) {
-        this.g = { take: t, chu: '', loi: '', goTay: false, y: '', coFile: false, daChep: false }
-        this.phu = 'gui'
+    feedback: null,
+    async openSend(t) {
+        this.feedback = { take: t, text: '', error: '', typing: false, ideas: '', hasFile: false, copied: false }
+        this.overlay = 'send'
         // Chuẩn bị file từ trước: trình duyệt chỉ cho chia sẻ ngay lúc bấm.
-        const am = await kho.layAm(t.id)
-        fileGui = am && fileAm(am.blob, `de-${t.de}-ngay-${t.loai}`)
-        this.g.coFile = !!fileGui
+        const audio = await store.getAudio(t.id)
+        shareFile = audio && audioFile(audio.blob, `topic-${t.topicId}-day-${t.kind}`)
+        this.feedback.hasFile = !!shareFile
     },
-    prompt(bi) {
-        const { de, loai } = this.g.take
-        return c.promptGui(THE[de - 1].focus, loai === 1, bi)
+    feedbackPrompt(typed) {
+        const { topicId, kind } = this.feedback.take
+        return core.promptFeedback(CARDS[topicId - 1].focus, kind === 1, typed)
     },
-    async guiGemini() {
-        // Không await trước chiaSe, nếu không trình duyệt coi như không còn trong lần bấm.
-        const daChep = chep(this.prompt())
-        const kq = await kho.chiaSe(fileGui)
-        this.g.daChep = await daChep
-        if (!this.g.daChep) return this.bao('Chưa chép được prompt. Bấm Chép prompt.')
-        this.bao(kq === 'taiVe' ? 'Đã tải file và chép prompt. Gắn file vào Gemini rồi dán.' : 'Đã chép prompt. Dán vào Gemini rồi gửi.')
+    async sendToGemini() {
+        // Không await trước share(), nếu không trình duyệt coi như không còn trong lần bấm.
+        const copied = copyText(this.feedbackPrompt())
+        const outcome = await store.share(shareFile)
+        this.feedback.copied = await copied
+        if (!this.feedback.copied) return this.notify('Chưa chép được prompt. Bấm Chép prompt.')
+        this.notify(outcome === 'downloaded' ? 'Đã tải file và chép prompt. Gắn file vào Gemini rồi dán.' : 'Đã chép prompt. Dán vào Gemini rồi gửi.')
     },
-    async chepPrompt(chu) {
-        this.bao((await chep(chu)) ? 'Đã chép prompt.' : 'Trình duyệt không cho chép.')
+    async copyPrompt(text) {
+        this.notify((await copyText(text)) ? 'Đã chép prompt.' : 'Trình duyệt không cho chép.')
     },
-    chepGoTay() {
-        const y = this.g.y.split('\n').map((s) => s.trim()).filter(Boolean)
-        if (!y.length) return this.bao('Gõ ít nhất một chỗ bí.')
-        this.chepPrompt(this.prompt({ de: this.de(this.g.take.de).en, y }))
+    copyTypedPrompt() {
+        const ideas = this.feedback.ideas.split('\n').map((s) => s.trim()).filter(Boolean)
+        if (!ideas.length) return this.notify('Gõ ít nhất một chỗ bí.')
+        this.copyPrompt(this.feedbackPrompt({ topic: this.topicOf(this.feedback.take.topicId).en, ideas }))
     },
-    async dan() {
-        const chu = await navigator.clipboard?.readText?.().catch(() => '')
-        if (chu) this.g.chu = chu
-        if (!this.g.chu.trim()) return (this.g.loi = 'Chưa có gì để đọc. Dán câu trả lời vào ô bên dưới rồi bấm Lưu.')
-        await this.luuKetQua()
+    async pasteFeedback() {
+        const text = await navigator.clipboard?.readText?.().catch(() => '')
+        if (text) this.feedback.text = text
+        if (!this.feedback.text.trim()) return (this.feedback.error = 'Chưa có gì để đọc. Dán câu trả lời vào ô bên dưới rồi bấm Lưu.')
+        await this.saveFeedback()
     },
-    async luuKetQua() {
-        const t = this.g.take
-        const k = c.tachKetQua(this.g.chu, t.loai === 1)
-        if (k.thieu.length) {
-            this.g.loi = `Chưa đọc được phần ${k.thieu.join(', ')}. Sửa trong ô bên dưới hoặc chép lại từ Gemini. Chưa lưu gì.`
+    async saveFeedback() {
+        const t = this.feedback.take
+        const parsed = core.parseFeedback(this.feedback.text, t.kind === 1)
+        if (parsed.missing.length) {
+            this.feedback.error = `Chưa đọc được phần ${parsed.missing.join(', ')}. Sửa trong ô bên dưới hoặc chép lại từ Gemini. Chưa lưu gì.`
             return
         }
-        const moi = { ...t, soBi: k.soBi, transcript: k.transcript, loi: k.loi.slice(0, 2), cau: k.cau }
-        const theoKho = { take: [moi] }
-        if (t.loai === 1) theoKho.topic = [{ ...this.de(t.de), bai: k.bai, hoi: k.hoi, tu: k.tu.slice(0, 4), bi: k.cau.slice(0, 4), nghe: null }]
-        await this.ghi(theoKho)
-        if (t.loai === 1) await this.themCau(t.de, true)
-        this.moBuoc = t.loai === 1 ? 'noiLai' : 'gui'
-        this.phu = null
-        this.bao('Đã lưu kết quả.')
-        this.xemDat(t.de)
+        const fresh = { ...t, stuckCount: parsed.stuckCount, transcript: parsed.transcript, mistakes: parsed.mistakes.slice(0, 2), sentences: parsed.sentences }
+        const byStore = { takes: [fresh] }
+        if (t.kind === 1) byStore.topics = [{ ...this.topicOf(t.topicId), passage: parsed.passage, questions: parsed.questions, words: parsed.words.slice(0, 4), stuckSentences: parsed.sentences.slice(0, 4), listenAnswers: null }]
+        await this.save(byStore)
+        if (t.kind === 1) await this.addSentences(t.topicId, true)
+        this.openStep = t.kind === 1 ? 'speakAgain' : 'send'
+        this.overlay = null
+        this.notify('Đã lưu kết quả.')
+        this.celebrateIfPassed(t.topicId)
     },
-    phaoGiay: false,
-    xemDat(de) {
-        if (this.tienDo(de).ngayDat !== this.ngay) return
-        this.phaoGiay = true
-        setTimeout(() => (this.phaoGiay = false), 3500)
+    confetti: false,
+    celebrateIfPassed(topicId) {
+        if (this.progressOf(topicId).passedOn !== this.today) return
+        this.confetti = true
+        setTimeout(() => (this.confetti = false), 3500)
     },
 
     // ---------- Câu ----------
-    tim: '', sua: null,
+    query: '', editing: null,
     /** Chỗ bí vào khi dán kết quả ngày 1, ngữ pháp và từ mới vào khi xong ngày 2. */
-    async themCau(de, thayMoi = false) {
-        const t = this.de(de)
-        const ds = (t.bi ?? []).map((x, i) => ({ ...x, id: `${de}-bi-${i}`, loai: 'bi' }))
-        if (this.noi_.some((x) => x.de === de && x.loai === 2)) {
-            THE[de - 1].cau.forEach(([vi, en], i) => ds.push({ id: `${de}-np-${i}`, loai: 'nguPhap', vi, en }))
-            t.tu?.forEach((x, i) => ds.push({ ...x, id: `${de}-tu-${i}`, loai: 'tu' }))
+    async addSentences(topicId, replace = false) {
+        const t = this.topicOf(topicId)
+        const items = (t.stuckSentences ?? []).map((x, i) => ({ ...x, id: `${topicId}-gap-${i}`, kind: 'stuck' }))
+        if (this.spokenTakes.some((x) => x.topicId === topicId && x.kind === 2)) {
+            CARDS[topicId - 1].examples.forEach(([vi, en], i) => items.push({ id: `${topicId}-grammar-${i}`, kind: 'grammar', vi, en }))
+            t.words?.forEach((x, i) => items.push({ ...x, id: `${topicId}-word-${i}`, kind: 'word' }))
         }
-        const moi = ds.filter((x) => {
-            const cu = this.sentence.find((s) => s.id === x.id)
-            return !cu || (thayMoi && !cu.lan)
+        const fresh = items.filter((x) => {
+            const old = this.sentences.find((s) => s.id === x.id)
+            return !old || (replace && !old.reviewCount)
         })
-        await this.ghi({ sentence: moi.map((x) => c.cauMoi({ ...x, de }, c.homNayMay())) })
+        await this.save({ sentences: fresh.map((x) => core.newSentence({ ...x, topicId }, core.localToday())) })
     },
-    LOAI: { bi: 'Chỗ bí', nguPhap: 'Ngữ pháp', tu: 'Từ mới' },
-    get denHan() {
-        return c.canOn(this.sentence, this.ngay)
+    SENTENCE_KINDS: { stuck: 'Chỗ bí', grammar: 'Ngữ pháp', word: 'Từ mới' },
+    get dueToday() {
+        return core.dueSentences(this.sentences, this.today)
     },
-    get cauTim() {
-        const q = this.tim.toLowerCase().trim()
-        return this.sentence
+    get foundSentences() {
+        const q = this.query.toLowerCase().trim()
+        return this.sentences
             .filter((s) => !q || (s.vi + ' ' + s.en).toLowerCase().includes(q))
-            .sort((a, b) => a.an - b.an || b.de - a.de || (a.id < b.id ? -1 : 1))
+            .sort((a, b) => a.hidden - b.hidden || b.topicId - a.topicId || (a.id < b.id ? -1 : 1))
     },
-    cauDe(de) {
-        return this.sentence.filter((s) => s.de === de && !s.an)
+    sentencesOf(topicId) {
+        return this.sentences.filter((s) => s.topicId === topicId && !s.hidden)
     },
-    henOn(s) {
-        if (s.an) return 'Đang ẩn'
-        return s.hen ? `Ôn ngày ${this.ngayVN(s.hen)}` : 'Đã thuộc'
+    dueLabel(s) {
+        if (s.hidden) return 'Đang ẩn'
+        return s.dueDate ? `Ôn ngày ${this.shortDate(s.dueDate)}` : 'Đã thuộc'
     },
-    luuCau(s, o) {
-        this.sua = null
-        return this.ghi({ sentence: [{ ...Alpine.raw(s), ...o }] })
+    updateSentence(s, o) {
+        this.editing = null
+        return this.save({ sentences: [{ ...Alpine.raw(s), ...o }] })
     },
-    tuCua: (en) => en.split(/\s+/).map((tu) => ({ tu, tra: tu.replace(/[’‘]/g, "'").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') })),
-    youglish: (tu) => `https://youglish.com/pronounce/${encodeURIComponent(tu)}/english/us`,
-    docCau: (en) => v.doc([en]),
+    wordsOf: (en) => en.split(/\s+/).map((word) => ({ word, lookup: word.replace(/[’‘]/g, "'").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') })),
+    youglish: (word) => `https://youglish.com/pronounce/${encodeURIComponent(word)}/english/us`,
+    speakSentence: (en) => voice.speak([en]),
 
-    // Lật thẻ. cham = false là chỉ luyện, không đổi lịch ôn.
-    o: null,
-    moOn(ds, cham) {
-        this.o = { ds: ds.map((s) => ({ ...s })), i: 0, lat: false, cham, nghe: null, dangNghe: false, loi: '' }
-        this.phu = 'on'
+    // Lật thẻ. graded = false là chỉ luyện, không đổi lịch ôn.
+    review: null,
+    openReview(sentences, graded) {
+        this.review = { cards: sentences.map((s) => ({ ...s })), i: 0, flipped: false, graded, heard: null, listening: false, error: '' }
+        this.overlay = 'review'
     },
-    moNguPhap(so) {
-        this.moOn(this.the(so).cau.map(([vi, en]) => ({ vi, en, de: Math.min(so, 15) })), false)
+    openGrammarDrill(id) {
+        this.openReview(this.cardOf(id).examples.map(([vi, en]) => ({ vi, en, topicId: Math.min(id, 15) })), false)
     },
-    get theOn() {
-        return this.o?.ds[this.o.i]
+    get reviewCard() {
+        return this.review?.cards[this.review.i]
     },
-    async cham(dung) {
-        const s = this.sentence.find((x) => x.id === this.theOn.id)
-        if (this.o.cham) await this.ghi({ sentence: [c.chamCau(Alpine.raw(s), dung, this.ngay)] })
-        v.im()
-        Object.assign(this.o, { i: this.o.i + 1, lat: false, nghe: null, loi: '' })
+    async gradeCard(correct) {
+        const s = this.sentences.find((x) => x.id === this.reviewCard.id)
+        if (this.review.graded) await this.save({ sentences: [core.gradeSentence(Alpine.raw(s), correct, this.today)] })
+        voice.silence()
+        Object.assign(this.review, { i: this.review.i + 1, flipped: false, heard: null, error: '' })
     },
-    async noiThu() {
-        const o = this.o
-        o.dangNghe = true
-        o.loi = ''
+    async trySpeaking() {
+        const review = this.review
+        review.listening = true
+        review.error = ''
         try {
-            o.nghe = c.soTu(this.theOn.en, await v.ngheNoi())
-            o.lat = true
+            review.heard = core.compareWords(this.reviewCard.en, await voice.listen())
+            review.flipped = true
         } catch (e) {
-            o.loi = e.message
+            review.error = e.message
         }
-        o.dangNghe = false
+        review.listening = false
     },
 
     // ---------- Rảnh tay ----------
-    r: null,
-    get cauRanhTay() {
-        const han = this.denHan
-        const them = this.hn.buoi ? this.cauDe(this.hn.buoi.de).filter((s) => !han.includes(s)) : []
-        return [...han, ...them]
+    handsFree: null,
+    get handsFreeSentences() {
+        const due = this.dueToday
+        const more = this.plan.session ? this.sentencesOf(this.plan.session.topicId).filter((s) => !due.includes(s)) : []
+        return [...due, ...more]
     },
-    async batRanhTay(tu = 0) {
-        if (!tu) this.r = { ds: this.cauRanhTay.map((s) => ({ vi: s.vi, en: s.en, de: s.de })), i: 0, hien: false, dang: true }
-        this.phu = 'ranhTay'
-        this.r.dang = true
-        khoaManHinh = await navigator.wakeLock?.request('screen').catch(() => null)
-        const het = await v.ranhTay(this.r.ds, tu, (i, hien) => {
-            if (i != null) this.r.i = i
-            this.r.hien = hien
+    async startHandsFree(from = 0) {
+        if (!from) this.handsFree = { items: this.handsFreeSentences.map((s) => ({ vi: s.vi, en: s.en, topicId: s.topicId })), i: 0, revealed: false, playing: true }
+        this.overlay = 'handsFree'
+        this.handsFree.playing = true
+        wakeLock = await navigator.wakeLock?.request('screen').catch(() => null)
+        const finished = await voice.handsFree(this.handsFree.items, from, (i, revealed) => {
+            if (i != null) this.handsFree.i = i
+            this.handsFree.revealed = revealed
         })
-        if (het) this.dungRanhTay()
+        if (finished) this.pauseHandsFree()
     },
-    dungRanhTay() {
-        if (!this.r?.dang) return
-        this.r.dang = false
-        v.im()
-        khoaManHinh?.release()
+    pauseHandsFree() {
+        if (!this.handsFree?.playing) return
+        this.handsFree.playing = false
+        voice.silence()
+        wakeLock?.release()
     },
 
     // ---------- Nghe đọc ----------
-    cauDoc: -1, hienChu: false,
-    baiCua(de) {
-        return c.tachCau(this.de(de).bai ?? '')
+    readingIndex: -1, showText: false,
+    passageOf(topicId) {
+        return core.splitSentences(this.topicOf(topicId).passage ?? '')
     },
-    ngheBai(de, tu = 0) {
-        return v.doc(this.baiCua(de), { tu, khiDoc: (i) => (this.cauDoc = i) })
+    playPassage(topicId, from = 0) {
+        return voice.speak(this.passageOf(topicId), { from, onRead: (i) => (this.readingIndex = i) })
     },
-    im: v.im,
-    async chamNghe(de, i, dung) {
-        const nghe = [...(this.de(de).nghe ?? [])]
-        nghe[i] = dung
-        const theoKho = { topic: [{ ...this.de(de), nghe }] }
-        const t = this.takeNay
-        if (t?.loai === 2) theoKho.take = [{ ...t, nghe: nghe.filter(Boolean).length }]
-        await this.ghi(theoKho)
+    silence: voice.silence,
+    async gradeListening(topicId, i, correct) {
+        const answers = [...(this.topicOf(topicId).listenAnswers ?? [])]
+        answers[i] = correct
+        const byStore = { topics: [{ ...this.topicOf(topicId), listenAnswers: answers }] }
+        const t = this.todayTake
+        if (t?.kind === 2) byStore.takes = [{ ...t, listenScore: answers.filter(Boolean).length }]
+        await this.save(byStore)
     },
 
     // ---------- Kho ngữ pháp ----------
-    baiMo: null, theThem: {}, q: null, raDe: null, chuDe: '', loiDe: '',
-    the(so) {
-        return THE[so - 1] ?? this.theThem[so] ?? { so, ten: TEN_THEM[so], cau: [], link: [] }
+    openedLesson: null, extraCards: {}, quiz: null, quizDraft: null, quizPaste: '', quizError: '',
+    cardOf(id) {
+        return CARDS[id - 1] ?? this.extraCards[id] ?? { id, name: EXTRA_LESSON_NAMES[id], examples: [], link: [] }
     },
-    get khoaBaiTap() {
-        return this.hn.kieu === 'buoi' && !this.hn.xong
+    get quizLocked() {
+        return this.plan.kind === 'session' && !this.plan.done
     },
-    tiLe(so) {
-        const ds = this.question.filter((x) => x.bai === so && x.lan && !x.daBo)
-        const lan = ds.reduce((s, x) => s + x.lan, 0)
-        return lan ? Math.round((ds.reduce((s, x) => s + x.lanDung, 0) / lan) * 100) : null
+    accuracy(id) {
+        const questions = this.questions.filter((x) => x.lesson === id && x.attempts && !x.discarded)
+        const attempts = questions.reduce((s, x) => s + x.attempts, 0)
+        return attempts ? Math.round((questions.reduce((s, x) => s + x.correctCount, 0) / attempts) * 100) : null
     },
-    async moBai(so) {
-        const tai = (loai) =>
-            fetch(`kho/${loai}/${String(so).padStart(2, '0')}.json`).then((r) => (r.ok ? r.json() : null), () => null)
-        if (so > 15) this.theThem[so] ??= (await tai('bai')) ?? undefined
-        this.q = null
-        this.baiMo = { so, ds: (await tai('cau')) ?? [] }
+    async openLesson(id) {
+        const load = (folder) =>
+            fetch(`content/${folder}/${String(id).padStart(2, '0')}.json`).then((r) => (r.ok ? r.json() : null), () => null)
+        if (id > 15) this.extraCards[id] ??= (await load('lessons')) ?? undefined
+        this.quiz = null
+        this.openedLesson = { id, questions: (await load('questions')) ?? [] }
         scrollTo(0, 0)
     },
     /** Câu trong kho ghép với lịch sử làm bài, thêm các câu lấy bằng nút Lấy bài mới. */
-    get cauBai() {
-        const { so, ds } = this.baiMo
-        const cua = new Map(this.question.filter((x) => x.bai === so).map((x) => [x.id, x]))
-        const trongKho = ds.map((x) => ({ ...x, ...cua.get(x.id) }))
-        const co = new Set(ds.map((x) => x.id))
-        return [...trongKho, ...[...cua.values()].filter((x) => x.cau && !co.has(x.id))]
+    get lessonQuestions() {
+        const { id, questions } = this.openedLesson
+        const history = new Map(this.questions.filter((x) => x.lesson === id).map((x) => [x.id, x]))
+        const bundled = questions.map((x) => ({ ...x, ...history.get(x.id) }))
+        const known = new Set(questions.map((x) => x.id))
+        return [...bundled, ...[...history.values()].filter((x) => x.text && !known.has(x.id))]
     },
-    lamBai() {
-        const ds = c.chonCau(this.cauBai)
-        this.q = { ds, i: 0, chon: null, dung: 0 }
+    startQuiz() {
+        const questions = core.pickQuestions(this.lessonQuestions)
+        this.quiz = { questions, i: 0, picked: null, correct: 0 }
     },
-    get cauHoi() {
-        return this.q?.ds[this.q.i]
+    get currentQuestion() {
+        return this.quiz?.questions[this.quiz.i]
     },
-    async traLoi(j) {
-        if (this.q.chon != null) return
-        const x = this.cauHoi
-        const dung = j === x.dung
-        this.q.chon = j
-        if (dung) this.q.dung++
-        await this.ghi({ question: [{ ...x, lan: (x.lan ?? 0) + 1, lanDung: (x.lanDung ?? 0) + dung, cuoiDung: dung }] })
+    async answerQuestion(j) {
+        if (this.quiz.picked != null) return
+        const x = this.currentQuestion
+        const correct = j === x.answer
+        this.quiz.picked = j
+        if (correct) this.quiz.correct++
+        await this.save({ questions: [{ ...x, attempts: (x.attempts ?? 0) + 1, correctCount: (x.correctCount ?? 0) + correct, lastCorrect: correct }] })
     },
-    cauKe() {
-        this.q.i++
-        this.q.chon = null
+    nextQuestion() {
+        this.quiz.i++
+        this.quiz.picked = null
     },
-    async boCau() {
-        await this.ghi({ question: [{ ...this.cauHoi, daBo: true }] })
-        this.cauKe()
+    async discardQuestion() {
+        await this.save({ questions: [{ ...this.currentQuestion, discarded: true }] })
+        this.nextQuestion()
     },
     /** Không chỉ định bài thì chọn bài hay làm sai nhất. */
-    async layBaiMoi(so) {
-        so ??= Array.from({ length: 24 }, (_, i) => i + 1)
-            .filter((x) => this.tiLe(x) != null)
-            .sort((a, b) => this.tiLe(a) - this.tiLe(b))[0] ?? this.hn.buoi?.de ?? 1
-        if (this.baiMo?.so !== so) await this.moBai(so)
-        this.giuRaDe({ bai: so, ds: null })
+    async getNewQuestions(id) {
+        id ??= Array.from({ length: 24 }, (_, i) => i + 1)
+            .filter((x) => this.accuracy(x) != null)
+            .sort((a, b) => this.accuracy(a) - this.accuracy(b))[0] ?? this.plan.session?.topicId ?? 1
+        if (this.openedLesson?.id !== id) await this.openLesson(id)
+        this.setQuizDraft({ lesson: id, questions: null })
     },
-    giuRaDe(x) {
-        this.raDe = x
-        this.chuDe = this.loiDe = ''
-        nho.giu('raDe', x)
+    setQuizDraft(x) {
+        this.quizDraft = x
+        this.quizPaste = this.quizError = ''
+        local.set('quizDraft', x)
     },
-    chepRaDe() {
-        const daCo = this.cauBai.map((x) => x.cau).slice(-40)
-        this.chepPrompt(c.promptRaDe(this.the(this.raDe.bai).focus, daCo))
+    copyMakeQuiz() {
+        const existing = this.lessonQuestions.map((x) => x.text).slice(-40)
+        this.copyPrompt(core.promptMakeQuiz(this.cardOf(this.quizDraft.lesson).focus, existing))
     },
-    chepDuyet() {
-        this.chepPrompt(c.promptDuyet(this.raDe.ds))
+    copySolveQuiz() {
+        this.copyPrompt(core.promptSolveQuiz(this.quizDraft.questions))
     },
-    locDe() {
-        const { tot, bo } = c.locDe(this.chuDe, this.raDe.bai, this.cauBai.map((x) => x.id))
-        if (!tot.length) return (this.loiDe = 'Không có câu nào dùng được. Kiểm lại phần đã dán, hoặc bảo Gemini ra đề lại.')
-        this.giuRaDe({ ...this.raDe, ds: tot, bo })
+    filterQuiz() {
+        const { good, skipped } = core.parseQuiz(this.quizPaste, this.quizDraft.lesson, this.lessonQuestions.map((x) => x.id))
+        if (!good.length) return (this.quizError = 'Không có câu nào dùng được. Kiểm lại phần đã dán, hoặc bảo Gemini ra đề lại.')
+        this.setQuizDraft({ ...this.quizDraft, questions: good, skipped })
     },
-    async soDe() {
-        if (!Object.keys(c.docDuyet(this.chuDe)).length) return (this.loiDe = 'Chưa đọc được dòng nào dạng “1 B”.')
-        const giu = c.soDapAn(Alpine.raw(this.raDe.ds), this.chuDe)
-        await this.ghi({ question: giu.map((x) => ({ ...x, lan: 0, lanDung: 0 })) })
-        this.bao(`Thêm ${giu.length} câu, bỏ ${this.raDe.ds.length - giu.length + this.raDe.bo} câu.`)
-        this.giuRaDe(null)
+    async compareQuiz() {
+        if (!Object.keys(core.parseAnswers(this.quizPaste)).length) return (this.quizError = 'Chưa đọc được dòng nào dạng “1 B”.')
+        const kept = core.keepMatching(Alpine.raw(this.quizDraft.questions), this.quizPaste)
+        await this.save({ questions: kept.map((x) => ({ ...x, attempts: 0, correctCount: 0 })) })
+        this.notify(`Thêm ${kept.length} câu, bỏ ${this.quizDraft.questions.length - kept.length + this.quizDraft.skipped} câu.`)
+        this.setQuizDraft(null)
     },
 
     // ---------- Linh tinh ----------
-    hoi: null,
-    hoiLai(ten, y, nut) {
-        return new Promise((xong) => (this.hoi = { ten, y, nut, xong }))
+    dialog: null,
+    ask(title, message, action) {
+        return new Promise((resolve) => (this.dialog = { title, message, action, resolve }))
     },
-    traHoi(co) {
-        this.hoi.xong(co)
-        this.hoi = null
+    resolveDialog(accepted) {
+        this.dialog.resolve(accepted)
+        this.dialog = null
     },
-    get dangGhi() {
-        return this.phu === 'noi' && this.n.dang
+    get isRecording() {
+        return this.overlay === 'speak' && this.recording.active
     },
-    thoat() {
-        if (this.hoi) return this.traHoi(false)
-        if (!this.phu || this.dangGhi) return
-        if (this.phu === 'ranhTay') this.dungRanhTay()
-        this.dong()
+    dismiss() {
+        if (this.dialog) return this.resolveDialog(false)
+        if (!this.overlay || this.isRecording) return
+        if (this.overlay === 'handsFree') this.pauseHandsFree()
+        this.close()
     },
-    hoa: (s) => s && s[0].toUpperCase() + s.slice(1),
-    thuVN: (d) => {
+    capitalize: (s) => s && s[0].toUpperCase() + s.slice(1),
+    longDate: (d) => {
         const n = new Date(d + 'T00:00')
-        const thu = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'][n.getDay()]
-        return `${thu}, ${n.getDate()}/${n.getMonth() + 1}`
+        const weekday = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'][n.getDay()]
+        return `${weekday}, ${n.getDate()}/${n.getMonth() + 1}`
     },
-    mau: (id) => document.getElementById(id).innerHTML,
-    ngayVN: (d) => d.split('-').reverse().slice(0, 2).map(Number).join('/'),
-    dongHo: (g) => `${Math.floor(g / 60)}:${String(g % 60).padStart(2, '0')}`,
-    chepLive(de) {
-        this.chepPrompt(c.promptLive(this.de(de).en))
+    template: (id) => document.getElementById(id).innerHTML,
+    shortDate: (d) => d.split('-').reverse().slice(0, 2).map(Number).join('/'),
+    clock: (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`,
+    copyLivePrompt(topicId) {
+        this.copyPrompt(core.promptLive(this.topicOf(topicId).en))
     },
-    banSao: null,
-    async chuanBiBanSao() {
+    backupFile: null,
+    async prepareBackup() {
         // Hai chạm: chạm đầu tạo file, chạm sau mới mở bảng Chia sẻ được ngay.
-        this.banSao = Alpine.raw(await kho.taoBanSao())
+        this.backupFile = Alpine.raw(await store.createBackup())
     },
-    async luuBanSao() {
-        const kq = await kho.chiaSe(Alpine.raw(this.banSao))
-        if (kq === 'huy') return
-        nho.giu('banSao', Date.now())
-        this.banSao = null
-        this.bao(kq === 'taiVe' ? 'Đã tải bản sao về máy.' : 'Đã lưu bản sao.')
+    async saveBackup() {
+        const outcome = await store.share(Alpine.raw(this.backupFile))
+        if (outcome === 'cancelled') return
+        local.set('lastBackup', Date.now())
+        this.backupFile = null
+        this.notify(outcome === 'downloaded' ? 'Đã tải bản sao về máy.' : 'Đã lưu bản sao.')
     },
-    async moBanSao(ev) {
+    async openBackup(ev) {
         const file = ev.target.files[0]
         ev.target.value = ''
         if (!file) return
         try {
-            const so = await kho.moBanSao(file)
-            Object.assign(this, await kho.docHet())
-            this.bao(so ? `Đã thêm hoặc cập nhật ${so} mục.` : 'Trên máy đã có đủ, không có gì mới hơn.')
+            const count = await store.openBackup(file)
+            Object.assign(this, await store.readAll())
+            this.notify(count ? `Đã thêm hoặc cập nhật ${count} mục.` : 'Trên máy đã có đủ, không có gì mới hơn.')
         } catch (e) {
-            this.bao(e.message)
+            this.notify(e.message)
         }
     },
 }))

@@ -1,12 +1,12 @@
 {
-    "so": 19,
-    "ten": "Some, any, much, many",
-    "tuViet": true,
-    "congThuc": "some dùng trong câu khẳng định, any dùng trong câu phủ định và câu hỏi. Many + danh từ đếm được số nhiều, much + danh từ không đếm được.",
-    "dungKhi": "nói có bao nhiêu mà không cần con số.",
-    "haySai": "“much friends” phải là “many friends”. “I don’t have some time” phải là “I don’t have any time”.",
-    "them": "Không đếm được: time, money, water, work, information, homework. Khi mời hoặc xin thì câu hỏi vẫn dùng some: Would you like some coffee?",
-    "cau": [
+    "id": 19,
+    "name": "Some, any, much, many",
+    "selfWritten": true,
+    "formula": "some dùng trong câu khẳng định, any dùng trong câu phủ định và câu hỏi. Many + danh từ đếm được số nhiều, much + danh từ không đếm được.",
+    "usage": "nói có bao nhiêu mà không cần con số.",
+    "pitfall": "“much friends” phải là “many friends”. “I don’t have some time” phải là “I don’t have any time”.",
+    "note": "Không đếm được: time, money, water, work, information, homework. Khi mời hoặc xin thì câu hỏi vẫn dùng some: Would you like some coffee?",
+    "examples": [
         [
             "Tôi có vài câu hỏi.",
             "I have some questions."

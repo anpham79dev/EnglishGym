@@ -1,11 +1,11 @@
 {
-    "so": 21,
-    "ten": "Used to",
-    "congThuc": "used to + động từ gốc. Câu hỏi: did + chủ ngữ + use to + động từ gốc.",
-    "dungKhi": "kể việc trước đây hay làm hoặc từng đúng, còn bây giờ thì không.",
-    "haySai": "“What did you used to do?” phải là “What did you use to do?”, vì did đã báo quá khứ.",
-    "them": "Would cũng kể thói quen cũ, nhưng phải nói mốc thời gian trước, và không dùng với be, think, feel, see, understand.",
-    "cau": [
+    "id": 21,
+    "name": "Used to",
+    "formula": "used to + động từ gốc. Câu hỏi: did + chủ ngữ + use to + động từ gốc.",
+    "usage": "kể việc trước đây hay làm hoặc từng đúng, còn bây giờ thì không.",
+    "pitfall": "“What did you used to do?” phải là “What did you use to do?”, vì did đã báo quá khứ.",
+    "note": "Would cũng kể thói quen cũ, nhưng phải nói mốc thời gian trước, và không dùng với be, think, feel, see, understand.",
+    "examples": [
         [
             "Trước đây tôi hay hát.",
             "I used to sing."

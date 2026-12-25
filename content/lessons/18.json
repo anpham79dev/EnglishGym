@@ -1,10 +1,10 @@
 {
-    "so": 18,
-    "ten": "Câu hỏi với what, where, when, why, how",
-    "congThuc": "từ để hỏi + trợ động từ (do, does, did, have, can) + chủ ngữ + động từ chính.",
-    "dungKhi": "cần câu trả lời cụ thể, không chỉ có hoặc không.",
-    "haySai": "“I don’t know where does he work” phải là “I don’t know where he works”. Khi câu hỏi nằm trong câu khác thì bỏ do, does, did.",
-    "cau": [
+    "id": 18,
+    "name": "Câu hỏi với what, where, when, why, how",
+    "formula": "từ để hỏi + trợ động từ (do, does, did, have, can) + chủ ngữ + động từ chính.",
+    "usage": "cần câu trả lời cụ thể, không chỉ có hoặc không.",
+    "pitfall": "“I don’t know where does he work” phải là “I don’t know where he works”. Khi câu hỏi nằm trong câu khác thì bỏ do, does, did.",
+    "examples": [
         [
             "Anh ấy làm việc ở đâu?",
             "Where does he work?"

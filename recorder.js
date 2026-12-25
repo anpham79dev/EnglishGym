@@ -1,51 +1,51 @@
 // Ghi âm. Cứ 5 giây lưu tạm một lần, nên lỡ tắt web vẫn lấy lại được phần đã nói.
-const DANG = ['audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm', '']
-const LOI = {
+const FORMATS = ['audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm', '']
+const ERRORS = {
     NotAllowedError: 'Micro đang bị chặn. Mở cài đặt trang web và cho phép micro.',
     NotFoundError: 'Không tìm thấy micro.',
 }
 
-export async function ghiAm({ toiDa, moiGiay, luuTam, xong }) {
+export async function recordAudio({ maxSeconds, onTick, onAutosave, onDone }) {
     if (!window.MediaRecorder || !navigator.mediaDevices) throw new Error('Trình duyệt này không ghi âm được.')
     const mic = await navigator.mediaDevices
         .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
         .catch((e) => {
-            throw new Error(LOI[e.name] ?? `Không mở được micro (${e.name}).`)
+            throw new Error(ERRORS[e.name] ?? `Không mở được micro (${e.name}).`)
         })
-    const mimeType = DANG.find((d) => !d || MediaRecorder.isTypeSupported(d))
-    const may = new MediaRecorder(mic, { ...(mimeType && { mimeType }), audioBitsPerSecond: 32000 })
-    const manh = []
-    const bat = Date.now()
-    const giay = () => Math.min(toiDa, (Date.now() - bat) / 1000)
+    const mimeType = FORMATS.find((d) => !d || MediaRecorder.isTypeSupported(d))
+    const recorder = new MediaRecorder(mic, { ...(mimeType && { mimeType }), audioBitsPerSecond: 32000 })
+    const chunks = []
+    const startedAt = Date.now()
+    const elapsed = () => Math.min(maxSeconds, (Date.now() - startedAt) / 1000)
     // Bỏ phần ";codecs=" vì bảng Chia sẻ chỉ nhận kiểu gốc.
-    const gop = () => new Blob(manh, { type: (may.mimeType || 'audio/webm').split(';')[0] })
-    const dung = () => may.state !== 'inactive' && may.stop()
+    const mergeChunks = () => new Blob(chunks, { type: (recorder.mimeType || 'audio/webm').split(';')[0] })
+    const stop = () => recorder.state !== 'inactive' && recorder.stop()
     // Đo độ to để vẽ dải nói, nhìn là biết micro có nghe được không.
     const ctx = window.AudioContext && new AudioContext()
-    const loc = ctx?.createAnalyser()
-    if (loc) ctx.createMediaStreamSource(mic).connect(loc)
-    const mau = new Uint8Array(loc?.fftSize ?? 0).fill(128)
-    const doTo = () => {
-        loc?.getByteTimeDomainData(mau)
-        return Math.min(1, mau.reduce((m, x) => Math.max(m, Math.abs(x - 128)), 0) / 90)
+    const analyser = ctx?.createAnalyser()
+    if (analyser) ctx.createMediaStreamSource(mic).connect(analyser)
+    const samples = new Uint8Array(analyser?.fftSize ?? 0).fill(128)
+    const loudness = () => {
+        analyser?.getByteTimeDomainData(samples)
+        return Math.min(1, samples.reduce((m, x) => Math.max(m, Math.abs(x - 128)), 0) / 90)
     }
-    const nhip = setInterval(() => {
-        moiGiay(giay(), doTo())
-        if (giay() >= toiDa) dung()
+    const timer = setInterval(() => {
+        onTick(elapsed(), loudness())
+        if (elapsed() >= maxSeconds) stop()
     }, 100)
-    may.ondataavailable = (e) => {
-        if (e.data.size) manh.push(e.data)
-        if (manh.length % 5 === 0 && may.state === 'recording') luuTam(gop(), giay())
+    recorder.ondataavailable = (e) => {
+        if (e.data.size) chunks.push(e.data)
+        if (chunks.length % 5 === 0 && recorder.state === 'recording') onAutosave(mergeChunks(), elapsed())
     }
-    may.onstop = () => {
-        clearInterval(nhip)
+    recorder.onstop = () => {
+        clearInterval(timer)
         ctx?.close()
         mic.getTracks().forEach((t) => t.stop())
-        xong(gop(), Math.round(giay()))
+        onDone(mergeChunks(), Math.round(elapsed()))
     }
-    may.start(1000)
-    return dung
+    recorder.start(1000)
+    return stop
 }
 
-export const fileAm = (blob, ten) =>
-    new File([blob], ten + (blob.type.includes('mp4') ? '.m4a' : '.weba'), { type: blob.type })
+export const audioFile = (blob, name) =>
+    new File([blob], name + (blob.type.includes('mp4') ? '.m4a' : '.weba'), { type: blob.type })

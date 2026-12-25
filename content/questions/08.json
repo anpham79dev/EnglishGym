@@ -1,0 +1,389 @@
+[
+ {
+  "id": "08-22a05681",
+  "lesson": 8,
+  "text": "I'm [...] my weight.",
+  "options": [
+   "will watch",
+   "watches",
+   "watching",
+   "watch"
+  ],
+  "answer": 2,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tôi đang theo dõi cân nặng của mình.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #2546481 (CK) & #5526715 (truongap)"
+ },
+ {
+  "id": "08-2b2353d6",
+  "lesson": 8,
+  "text": "I was [...] here.",
+  "options": [
+   "play",
+   "will play",
+   "playing",
+   "plays"
+  ],
+  "answer": 2,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tôi đã chơi ở đây.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #2050558 (CK) & #3309263 (trieuho)"
+ },
+ {
+  "id": "08-3433a970",
+  "lesson": 8,
+  "text": "It's [...] to rain.",
+  "options": [
+   "beginning",
+   "will begin",
+   "begin",
+   "begins"
+  ],
+  "answer": 0,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Trời bắt đầu mưa.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #6356238 (CK) & #13376149 (leucammieuvu)"
+ },
+ {
+  "id": "08-36d9b0d1",
+  "lesson": 8,
+  "text": "Tom is [...] Mary.",
+  "options": [
+   "follow",
+   "following",
+   "will follow",
+   "follows"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tom đang đi theo Mary.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #1662449 (Amastan) & #9006266 (dotheduyet1999)"
+ },
+ {
+  "id": "08-3d76545e",
+  "lesson": 8,
+  "text": "I'm [...] to run.",
+  "options": [
+   "going",
+   "go",
+   "goes",
+   "will go"
+  ],
+  "answer": 0,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tớ chuẩn bị chạy.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #3024170 (CK) & #6285774 (moriole)"
+ },
+ {
+  "id": "08-456cce6e",
+  "lesson": 8,
+  "text": "I am [...] an apple.",
+  "options": [
+   "eats",
+   "eating",
+   "eat",
+   "will eat"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tôi đang ăn một quả táo.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #29612 (CK) & #8991260 (dotheduyet1999)"
+ },
+ {
+  "id": "08-48212698",
+  "lesson": 8,
+  "text": "She's [...] to swim.",
+  "options": [
+   "learn",
+   "learning",
+   "will learn",
+   "learns"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Cô ấy đang học bơi.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #722747 (szaby78) & #8943124 (dotheduyet1999)"
+ },
+ {
+  "id": "08-51927e5e",
+  "lesson": 8,
+  "text": "You're [...] me sick.",
+  "options": [
+   "make",
+   "will make",
+   "making",
+   "makes"
+  ],
+  "answer": 2,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Bạn đang làm tôi phát ốm đấy.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #3185581 (CK) & #11266536 (chaule3)"
+ },
+ {
+  "id": "08-58dd1a9c",
+  "lesson": 8,
+  "text": "Tom was [...] for it.",
+  "options": [
+   "asks",
+   "asking",
+   "will ask",
+   "ask"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #3439524 (CK) & #5148893 (truongap)"
+ },
+ {
+  "id": "08-5aaedb95",
+  "lesson": 8,
+  "text": "I wasn't [...] a hat.",
+  "options": [
+   "wears",
+   "wearing",
+   "wear",
+   "will wear"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Lúc đó tôi không đội mũ.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #5916647 (CK) & #9715732 (dotheduyet1999)"
+ },
+ {
+  "id": "08-64c55ab7",
+  "lesson": 8,
+  "text": "He's [...] cold feet.",
+  "options": [
+   "get",
+   "will get",
+   "gets",
+   "getting"
+  ],
+  "answer": 3,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #303271 (CK) & #8997695 (dotheduyet1999)"
+ },
+ {
+  "id": "08-684f0314",
+  "lesson": 8,
+  "text": "I'm [...] a letter.",
+  "options": [
+   "write",
+   "writes",
+   "writing",
+   "will write"
+  ],
+  "answer": 2,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tôi đang viết một bức thư.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #258458 (CK) & #8981764 (dotheduyet1999)"
+ },
+ {
+  "id": "08-75ca2083",
+  "lesson": 8,
+  "text": "Tom is [...] bananas.",
+  "options": [
+   "buying",
+   "buy",
+   "buys",
+   "will buy"
+  ],
+  "answer": 0,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tom đang mua chuối.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #5466722 (CK) & #13666164 (leucammieuvu)"
+ },
+ {
+  "id": "08-7ec21d16",
+  "lesson": 8,
+  "text": "It's [...] me crazy.",
+  "options": [
+   "driving",
+   "will drive",
+   "drive",
+   "drives"
+  ],
+  "answer": 0,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Cái này làm tôi phát điên mất!",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #2046 (CK) & #5890 (khoaharp)"
+ },
+ {
+  "id": "08-8b48dad3",
+  "lesson": 8,
+  "text": "He's [...] to cry.",
+  "options": [
+   "begin",
+   "will begin",
+   "beginning",
+   "begins"
+  ],
+  "answer": 2,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Anh ấy bắt đầu khóc.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #296497 (CK) & #10266651 (Alex_do)"
+ },
+ {
+  "id": "08-8ff2172a",
+  "lesson": 8,
+  "text": "I'm [...] to try.",
+  "options": [
+   "go",
+   "going",
+   "goes",
+   "will go"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tôi sẽ thử.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #1890995 (CK) & #3606826 (khoaharp)"
+ },
+ {
+  "id": "08-909a9e46",
+  "lesson": 8,
+  "text": "We are [...] TV.",
+  "options": [
+   "will watch",
+   "watch",
+   "watching",
+   "watches"
+  ],
+  "answer": 2,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Chúng tôi đang xem TV.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #248212 (CK) & #13608445 (leucammieuvu)"
+ },
+ {
+  "id": "08-946ad60b",
+  "lesson": 8,
+  "text": "We are [...] Arabic.",
+  "options": [
+   "will learn",
+   "learns",
+   "learn",
+   "learning"
+  ],
+  "answer": 3,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Chúng tôi đang học tiếng Ả rập.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #1134279 (CK) & #1554965 (trieuho)"
+ },
+ {
+  "id": "08-9fc3c646",
+  "lesson": 8,
+  "text": "Tom is [...] golf.",
+  "options": [
+   "will play",
+   "plays",
+   "play",
+   "playing"
+  ],
+  "answer": 3,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tom đang chơi golf.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #5583090 (CK) & #13666146 (leucammieuvu)"
+ },
+ {
+  "id": "08-a69cf51b",
+  "lesson": 8,
+  "text": "I am not [...] you.",
+  "options": [
+   "leaves",
+   "leaving",
+   "will leave",
+   "leave"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tôi không bỏ bạn mà đi đâu.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #852220 (piksea) & #1542934 (Aomori)"
+ },
+ {
+  "id": "08-aa192a8f",
+  "lesson": 8,
+  "text": "I'm [...] a book.",
+  "options": [
+   "will write",
+   "writes",
+   "write",
+   "writing"
+  ],
+  "answer": 3,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tôi đang viết một cuốn sách.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #2297251 (Hybrid) & #3606388 (khoaharp)"
+ },
+ {
+  "id": "08-adca2707",
+  "lesson": 8,
+  "text": "I'm [...] to go.",
+  "options": [
+   "go",
+   "going",
+   "goes",
+   "will go"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #1312 (axcutul) & #12528571 (thanhcona40)"
+ },
+ {
+  "id": "08-cea98263",
+  "lesson": 8,
+  "text": "I am [...] fruit.",
+  "options": [
+   "will eat",
+   "eating",
+   "eats",
+   "eat"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tôi đang ăn hoa quả.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #1484061 (Citrine) & #5772436 (yippe)"
+ },
+ {
+  "id": "08-dff7ba73",
+  "lesson": 8,
+  "text": "I'm [...] rice now.",
+  "options": [
+   "eat",
+   "will eat",
+   "eating",
+   "eats"
+  ],
+  "answer": 2,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tôi đang ăn cơm.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #1550010 (miflhanc) & #1550791 (trieuho)"
+ },
+ {
+  "id": "08-e169fa14",
+  "lesson": 8,
+  "text": "He is [...] cookies.",
+  "options": [
+   "will make",
+   "making",
+   "make",
+   "makes"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Anh ta đang làm bánh quy.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #289712 (CK) & #4789688 (tucm)"
+ },
+ {
+  "id": "08-ff7af7f2",
+  "lesson": 8,
+  "text": "Tom is [...] milk.",
+  "options": [
+   "drinks",
+   "drinking",
+   "drink",
+   "will drink"
+  ],
+  "answer": 1,
+  "explanation": "Có be đứng trước, việc đang diễn ra nên động từ thêm ing.",
+  "translation": "Tom đang uống sữa.",
+  "source": "CC-BY 2.0 (France) Attribution: tatoeba.org #5586246 (CK) & #13666143 (leucammieuvu)"
+ }
+]
