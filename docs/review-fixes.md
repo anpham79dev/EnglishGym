@@ -91,6 +91,31 @@ File có hai phần:
   - chọn Node 24 trên Vercel
 - Chưa thử trên điện thoại thật và Safari iOS (ghi âm, bấm giờ TOEIC, chạm từng từ ở bước tự tìm lỗi).
 
+## Kiểm tra đồng bộ tài liệu và code (19/11/2026)
+
+Đọc lại toàn bộ `server/`, `shared/`, các luồng chính ở `app/` và bốn file tài liệu. Trước khi sửa,
+`npm test` (70 test) và `npm run typecheck` đều qua; `drizzle-kit generate` báo schema khớp migration.
+
+**Bug đã sửa:**
+
+| # | Vấn đề | Đã làm |
+| --- | --- | --- |
+| D1 | Bài "Dán JSON" (N2) lưu nguyên chuỗi đã dán vào `ai_json`, nhưng màn duyệt đọc bằng `JSON.parse`. Dán có khối ```` ```json ```` hoặc câu dẫn (đúng trường hợp server chấp nhận) thì màn duyệt **không hiện lỗi nào**, bước tự tìm lỗi cũng bị bỏ | `parseStoredAiJson` trong `shared/utils/pasted.ts`: bài `pasted` đi qua `parsePastedResult` như lúc nộp. `useReviewForm` dùng hàm này. Có test |
+| D2 | Import đề CSV (N3) không đặt được giờ TOEIC (N8): header bị viết thường nên `prepS` thành `preps` và bị bỏ; cột `active` dạng chữ làm dòng bị loại. Hướng dẫn trên trang `/topics` cũng không nhắc hai trường này | `importTopics` nhận `prep_s`/`response_s` (và `preps`/`responses`), bỏ ô trống, đọc `active` (`false`/`0`/`no`/`off` là tắt). Hướng dẫn trang `/topics` ghi thêm các cột. Có test |
+| D3 | Trang `/quiz` hiện "Chưa xong" cho bài bỏ dở nhưng không có cách làm tiếp, trái với N6 | Nút "Làm tiếp" (`fetchQuiz`); nếu mọi thẻ đã chấm mà chưa chốt điểm thì chốt luôn |
+| D4 | Màn hình Hôm nay tính đầu ngày, đề xoay vòng và "Chủ nhật" theo múi giờ của máy, trong khi mọi chỗ khác theo giờ VN | `startOfToday`, `appDayIndex`, `isAppSunday` trong `useHelper.ts` dùng `shared/utils/streak.ts` |
+| D5 | Tách hết hit khỏi lỗi trọng tâm thì lỗi đó bị xoá, mất trọng tâm và `focus_log` vẫn mở | Trọng tâm chuyển sang kiểu lỗi đích như khi gộp. Có test |
+| D6 | Lỗi tự thêm hiện số "#1001" (dùng `issue_index`) ở thẻ lỗi, chỗ tô và thông báo thiếu trường | Hiện vị trí trong danh sách |
+| D7 | Lượt gọi bị chặn vì hết hạn mức vẫn tăng bộ đếm, nên Hôm nay có thể hiện "Gemini hôm nay: 12/10" | `getTodaySummary` kẹp số đã dùng ở mức giới hạn |
+
+**Tài liệu đã đồng bộ:** `ARCHITECTURE.md` (thư mục component, chế độ chấm không AI, bước tự tìm lỗi,
+tạo thẻ khi xác nhận, mục 4.4 mới cho ôn thẻ/kiểm tra/streak/thống kê, `AI_TIMEOUT`, `eg:settings`,
+thứ tự import đủ 9 bảng, sửa đề qua `/topics`, mục 11), `CLAUDE.md` (`parseStoredAiJson`, ngày theo giờ
+VN ở client, `topics.get` đã đi qua service), `README.md` (`db:backfill-cards`, link tài liệu),
+`plan.md` (Nuxt 4, ghi chú trỏ sang mô hình dữ liệu và API của phần B).
+
+Sau khi sửa: `npm test` 74 test qua, `npm run typecheck` qua.
+
 # Phần A. Review code
 
 Chưa chạy `npm test` và `npm run typecheck` lúc review (máy chưa cài `node_modules`). Số dòng trong link là theo commit trên, sửa xong thì có thể lệch.

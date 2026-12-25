@@ -58,7 +58,7 @@ Nuxt server/api (Vercel Functions)
 
 | Thành phần | Quyết định | Lý do |
 | --- | --- | --- |
-| Full-stack | Nuxt 3, Vue 3, TypeScript | Đúng stack bạn đang dùng. Khóa phiên bản khi khởi tạo |
+| Full-stack | Nuxt 4, Vue 3, TypeScript | Đúng stack bạn đang dùng. Khóa phiên bản khi khởi tạo |
 | API | Nuxt `server/api` trên Vercel Functions | Đủ cho app cá nhân |
 | Database | Turso + Drizzle, SQLite file khi dev | Dữ liệu nhỏ, deploy đơn giản |
 | AI | Gemini API, model Flash có hỗ trợ audio và structured output, chọn sau Buổi 0 | Tên model đặt trong biến `GEMINI_MODEL`, không hard-code |
@@ -185,6 +185,10 @@ Bài viết dùng schema riêng, bỏ trường `transcript`. `pattern_key_sugge
 
 Alpha chỉ cần 6 bảng. Gộp bài nói và bài viết vào một bảng `attempts` để ít code hơn.
 
+> Bảng dưới là phạm vi Alpha ban đầu. Code hiện tại đã thêm cột và bảng của phần B (`cards`,
+> `review_logs`, `quizzes`, `checkins`, `focus_log`, `attempts.source`…); mô hình dữ liệu đầy đủ ở
+> [ARCHITECTURE.md](../ARCHITECTURE.md) mục 3, lý do ở [review-fixes.md](review-fixes.md) phần B.
+
 | Bảng | Trường chính | Ghi chú |
 | --- | --- | --- |
 | `users` | id, email, password\_hash, created\_at | Một tài khoản duy nhất là bạn |
@@ -220,6 +224,10 @@ Alpha chỉ cần 6 bảng. Gộp bài nói và bài viết vào một bảng `a
 | `POST /api/import` | Nhập lại từ file xuất | Alpha |
 | `GET /api/stats` | KPI theo tuần | P1 |
 | `GET /api/cards/due`, `POST /api/cards/:id/review` | Ôn thẻ | P1 |
+
+Phần B đã thêm các endpoint kho đề (`/api/topics*`), điểm danh (`/api/checkins*`), lịch
+(`/api/calendar`), bài kiểm tra tuần (`/api/quizzes*`), nhóm phiên bản (`/api/attempts/groups/:groupId`)
+và `GET /api/today`. Danh sách đầy đủ nằm trong `server/api/`.
 
 **Xử lý lỗi:**
 

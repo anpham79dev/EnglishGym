@@ -50,4 +50,8 @@ npm run typecheck           # kiểm tra kiểu
 npm run build               # build production
 npm run db:backup           # sao lưu JSON thẳng từ DATABASE_URL, không giới hạn dung lượng
 npm run db:restore -- <file.json>   # nhập lại file sao lưu (giữ dữ liệu đang có)
+npm run db:backfill-cards   # tạo thẻ ôn cho các lỗi đã duyệt trước khi có tính năng ôn (chạy một lần)
 ```
+
+Kiến trúc và luồng dữ liệu: [ARCHITECTURE.md](ARCHITECTURE.md). Phạm vi và trạng thái tính năng:
+[docs/review-fixes.md](docs/review-fixes.md) (phần B), mục tiêu ban đầu: [docs/plan.md](docs/plan.md).

@@ -49,13 +49,13 @@ Nuxt 4 full-stack app in SPA mode (`ssr: false`), because MediaRecorder and Inde
   - `pasted.ts` (JSON pasted from another AI), `csv.ts` (topic import), `streak.ts` (app-time day keys, streak), `sentence.ts` (card front), `selfFind.ts` (N9 marks), `wordDiff.ts` (N10)
 
   Changing a prompt means bumping `PROMPT_VERSION` in `shared/constants/app.ts`. Every attempt stores `model` and `prompt_version`.
-- `server/api/*` routes stay thin: validate with Zod (`parseBody`/`parseQuery`/`validationError` in `server/utils/http.ts`), then call `server/services/*`. Routes that only read one table (`topics.get`, `auth/*`) may query directly. Routes use Nitro auto-imports; services and `server/utils` import h3 helpers and each other explicitly.
+- `server/api/*` routes stay thin: validate with Zod (`parseBody`/`parseQuery`/`validationError` in `server/utils/http.ts`), then call `server/services/*`. Routes that only read one table (`auth/*`) may query directly. Routes use Nitro auto-imports; services and `server/utils` import h3 helpers and each other explicitly.
 - `app/api/*` contains the client fetch functions, one file per domain (this layout follows the user's CRM project). Pages stay thin; feature components live in `app/components/<feature>/` and are auto-imported with a folder prefix (e.g. `<SpeakingRecorderPanel>`).
 - Feature map (spec and status in `docs/review-fixes.md`, part B):
   - grading modes `ai | manual | pasted` (`gradeModes.ts`); `attempts.source` records which one, and only `ai` touches Gemini or the quota
   - topic bank with tags, import, TOEIC timing `prep_s/response_s` (`topicService.ts`, `/topics`)
   - mistake notes; focus history in `focus_log` (`setFocusLog`)
-  - streak and calendar from confirmed attempts, card reviews and manual `checkins` (`streakService.ts`), all in app time
+  - streak and calendar from confirmed attempts, card reviews and manual `checkins` (`streakService.ts`), all in app time; the client uses `startOfToday`/`appDayIndex`/`isAppSunday` (`useHelper.ts`), never the device time zone
   - review cards (`cardService.ts`, ts-fsrs 6 / FSRS-7): one card per confirmed hit, created inside `confirmAttempt`; at most 3 active cards per pattern (`rebalanceCards` after confirm, merge, split, import); the server schedules, never the client
   - weekly quiz (`quizService.ts`), weekly stats and monthly benchmarks (`statsService.ts`, topics tagged `benchmark`), version compare (`getAttemptGroup`, `/compare/:groupId`), self-find step before AI suggestions (`ReviewSelfFind`, `mistake_hits.self_found`)
   - per-device preferences live in `useSettings()` (localStorage), never on the server
@@ -83,7 +83,7 @@ Nuxt 4 full-stack app in SPA mode (`ssr: false`), because MediaRecorder and Inde
    - The unique index on `mistake_hits(attempt_id, issue_index)` prevents double counting.
 
    `hit_count`, `first_seen` and `last_seen` are always recomputed from hits by `recomputeMistake`; never increment them by hand. User-added issues use `issue_index` 1000 and up. The same transaction creates a review card for each newly inserted hit.
-4. `ai_json` keeps Gemini's raw output and is never modified. User edits go to `final_transcript` and `mistake_hits`. `pattern_key` from the AI is only a suggestion; the user confirms it at review time.
+4. `ai_json` keeps the raw grader output (Gemini, or the verbatim paste for `pasted`) and is never modified; read it with `parseStoredAiJson`, not `JSON.parse`, because a paste may be wrapped in fences. User edits go to `final_transcript` and `mistake_hits`. `pattern_key` from the AI is only a suggestion; the user confirms it at review time.
 5. Review defaults (`app/composables/useReviewForm.ts`): an issue is pre-checked only if its quote matches the source and doesn't look like a rewrite (`assessIssue`). Highlighting only happens on an exact match, and AI text is never rendered as HTML.
 
 ### Client storage
